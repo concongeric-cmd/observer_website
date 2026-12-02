@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { articles } from '../data/content'
 import { countries } from '../data/countries'
-import { schools } from '../data/schools'
+import { filterSchools, schools } from '../data/schools'
 import useLanguage from '../hooks/useLanguage'
+import SearchInput from '../components/common/SearchInput'
 
 const base = import.meta.env.BASE_URL
 const countryImages = {
@@ -12,63 +13,33 @@ const countryImages = {
 }
 
 const illustrativeCaption = [
-  'æ•™è‚²çŽ¯å¢ƒç¤ºæ„ Â· éžçœŸå®žå›­æ‰€',
+  '教育环境示意 · 非真实园所',
   'Illustrative learning environment · not an actual school',
 ]
 
-const cp1252SpecialBytes = new Map([
-  [0x20ac, 0x80], [0x201a, 0x82], [0x0192, 0x83], [0x201e, 0x84],
-  [0x2026, 0x85], [0x2020, 0x86], [0x2021, 0x87], [0x02c6, 0x88],
-  [0x2030, 0x89], [0x0160, 0x8a], [0x2039, 0x8b], [0x0152, 0x8c],
-  [0x017d, 0x8e], [0x2018, 0x91], [0x2019, 0x92], [0x201c, 0x93],
-  [0x201d, 0x94], [0x2022, 0x95], [0x2013, 0x96], [0x2014, 0x97],
-  [0x02dc, 0x98], [0x2122, 0x99], [0x0161, 0x9a], [0x203a, 0x9b],
-  [0x0153, 0x9c], [0x017e, 0x9e], [0x0178, 0x9f],
-])
-
-function restoreLegacyText(value) {
-  if (typeof value !== 'string') return value
-  let restored = value
-  for (let pass = 0; pass < 3 && /[ÃÂäåæçèéã]/.test(restored); pass += 1) {
-    const bytes = []
-    for (const character of restored) {
-      const code = character.codePointAt(0)
-      if (code <= 0x7f || (code >= 0x80 && code <= 0xff)) bytes.push(code)
-      else if (cp1252SpecialBytes.has(code)) bytes.push(cp1252SpecialBytes.get(code))
-      else return restored
-    }
-    try {
-      restored = new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes))
-    } catch {
-      return restored
-    }
-  }
-  return restored
-}
-
 const profileSections = [
   [
-    'åŸºæœ¬ä¿¡æ¯ä¸ŽæœåŠ¡èŒƒå›´',
+    '基本信息与服务范围',
     'School essentials & scope',
-    'åœ°ç‚¹ã€åŽŸå§‹åç§°ã€æœºæž„ç±»åž‹ã€å¹´é¾„æ®µä¸ŽæœåŠ¡æ—¶é—´ã€‚',
+    '地点、原始名称、机构类型、年龄段与服务时间。',
     'Location, original name, provider type, age range and hours.',
   ],
   [
-    'æ•™è‚²æ–¹é’ˆä¸Žæ—¥å¸¸å®žè·µ',
+    '教育方针与日常实践',
     'Policy & daily practice',
-    'å›­æ‰€å…¬å¼€ç†å¿µã€æ•™å­¦ç­–ç•¥ä¸Žå·²å…¬å¸ƒçš„æ—¥å¸¸å®žè·µã€‚',
+    '园所公开理念、教学策略与已公布的日常实践。',
     'Published principles, classroom strategies and documented practice.',
   ],
   [
-    'ç»è¥ä¸Žå®¶åº­æœåŠ¡',
+    '经营与家庭服务',
     'Operations & family services',
-    'æ”¶è´¹ã€äººå‘˜è¯´æ˜Žã€æœåŠ¡å®‰æŽ’ä¸Žå®¶åº­æ²Ÿé€šã€‚',
+    '收费、人员说明、服务安排与家庭沟通。',
     'Published fees, staffing details, services and family touchpoints.',
   ],
   [
-    'åŽŸå§‹æ¥æºä¸Žè¯æ®è¾¹ç•Œ',
+    '原始来源与证据边界',
     'Sources & evidence limits',
-    'ä¿ç•™åŽŸå§‹å‡ºå¤„ã€æ\u00a0¸éªŒæ—¥æœŸä¸Žæœªå…¬å¼€çš„èµ„æ–™ç¼ºå£ã€‚',
+    '保留原始出处、核验日期与未公开的资料缺口。',
     'Original sources, checked dates and information gaps.',
   ],
 ]
@@ -82,10 +53,8 @@ function getLatestCheckedDate() {
 }
 
 export default function HomePage() {
-  const { pair: sourcePair, english, mode, setMode } = useLanguage()
-  const pair = (primary, secondary) => {
-    const zh = restoreLegacyText(primary)
-    const en = restoreLegacyText(secondary)
+  const { pair: sourcePair, text, english, mode, setMode } = useLanguage()
+  const pair = (zh, en) => {
     if (mode === 'bilingual') return sourcePair(zh, en)
     return <span lang={english ? 'en' : 'zh-CN'}>{english ? en : zh}</span>
   }
@@ -99,27 +68,13 @@ export default function HomePage() {
     [],
   )
 
-  const filteredSchools = useMemo(() => {
-    const term = query.normalize('NFKC').toLocaleLowerCase().trim()
-    return schools.filter((school) => {
-      if (countryFilter !== 'all' && school.country !== countryFilter) return false
-      if (approachFilter !== 'all' && school.approach !== approachFilter) return false
-      if (!term) return true
-      return [
-        school.code,
-        restoreLegacyText(school.original),
-        ...school.name.map(restoreLegacyText),
-        ...(school.aliases || []).map(restoreLegacyText),
-        ...school.location.map(restoreLegacyText),
-        ...school.approachLabel.map(restoreLegacyText),
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .normalize('NFKC')
-        .toLocaleLowerCase()
-        .includes(term)
-    })
-  }, [query, countryFilter, approachFilter])
+  const filteredSchools = useMemo(
+    () => filterSchools(
+      schools.filter((school) => countryFilter === 'all' || school.country === countryFilter),
+      { query, approach: approachFilter },
+    ),
+    [query, countryFilter, approachFilter],
+  )
 
   const sourceCount = schools.reduce(
     (count, school) => count + (school.sources?.length || 0),
@@ -135,9 +90,9 @@ export default function HomePage() {
   )
 
   const filterButtons = [
-    { id: 'all', label: [`å…¨éƒ¨æ\u00a0·æœ¬ (${schools.length})`, `All Profiles (${schools.length})`] },
-    { id: 'japan', label: [`æ—¥æœ¬ (${schoolCountByCountry.japan})`, `Japan (${schoolCountByCountry.japan})`] },
-    { id: 'united-states', label: [`ç¾Žå›½ (${schoolCountByCountry['united-states']})`, `United States (${schoolCountByCountry['united-states']})`] },
+    { id: 'all', label: [`全部样本 (${schools.length})`, `All Profiles (${schools.length})`] },
+    { id: 'japan', label: [`日本 (${schoolCountByCountry.japan})`, `Japan (${schoolCountByCountry.japan})`] },
+    { id: 'united-states', label: [`美国 (${schoolCountByCountry['united-states']})`, `United States (${schoolCountByCountry['united-states']})`] },
     ...approaches.map(([id, label]) => ({ id: `approach:${id}`, label })),
   ]
 
@@ -157,28 +112,28 @@ export default function HomePage() {
             </span>
             <h1 id="home-title">
               {pair(
-                'äº†è§£ç¾Žæ—¥å¹¼æ•™çš„åˆ¶åº¦ä¸Žæ—¥å¸¸ï¼Œ\nå¯å‘è‡ªå·±çš„åŠžå›­å®žè·µã€‚',
+                '了解美日幼教的制度与日常，\n启发自己的办园实践。',
                 'Wider perspectives. Better-informed practice.',
               )}
             </h1>
             <p className="home-opening-intro">
               {pair(
-                'ä¸ºå¹¼å„¿å›­ä¸¾åŠžè€…ã€å›­é•¿ä¸Žæ•™è‚²ç®¡ç†è€…ï¼Œæ•´ç†ç¾Žå›½å’Œæ—¥æœ¬çš„å›­æ‰€æ¡£æ¡ˆã€å›½å®¶ä¸Žåœ°æ–¹æ”¿ç­–ã€è¯¾ç¨‹å®žæ–½åŠç»è¥å®žè·µã€‚åŒºåˆ†å›­æ‰€è‡ªè¿°ä¸Žå®˜æ–¹èµ„æ–™ï¼Œä¿ç•™åŽŸå§‹å‡ºå¤„ã€‚',
+                '为幼儿园举办者、园长与教育管理者，整理美国和日本的园所档案、国家与地方政策、课程实施及经营实践。区分园所自述与官方资料，保留原始出处。',
                 'Helping early childhood leaders learn from schools in the US and Japan, with practical insights into teaching, daily routines, and school management.',
               )}
             </p>
             <div className="home-opening-actions">
               <a className="home-button home-button-primary" href="#school-directory">
-                {pair('æµè§ˆæ\u00a0·æœ¬å›­æ‰€', 'Explore sample schools')}
+                {pair('浏览样本园所', 'Explore sample schools')}
                 <span aria-hidden="true">→</span>
               </a>
               <a className="home-text-link" href="#country-portals">
-                {pair('æŒ‰å›½å®¶è¿›å…¥æ\u00a0ç›®', 'Browse country portals')}
+                {pair('按国家进入栏目', 'Browse country portals')}
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
             <div className="home-reading-mode">
-              <span>{pair('åŒè¯­é˜…è¯»', 'Bilingual reading')}</span>
+              <span>{pair('双语阅读', 'Bilingual reading')}</span>
               <div className="home-language-switch" role="group" aria-label="Select reading language mode">
                 {[
                   ['en', 'English'],
@@ -211,24 +166,24 @@ export default function HomePage() {
         </div>
         <div className="home-stat-strip" aria-label="Observer at a glance">
           <div className="home-stat">
-            <span>{pair('å›­æ‰€æ¡£æ¡ˆ', 'School profiles')}</span>
+            <span>{pair('园所档案', 'School profiles')}</span>
             <strong>{String(schools.length).padStart(2, '0')}</strong>
-            <small>{pair('åˆ†å¸ƒäºŽç¾Žå›½ä¸Žæ—¥æœ¬', 'Across the United States and Japan')}</small>
+            <small>{pair('分布于美国与日本', 'Across the United States and Japan')}</small>
           </div>
           <div className="home-stat">
-            <span>{pair('å›½å®¶æ\u00a0ç›®', 'Country portals')}</span>
+            <span>{pair('国家栏目', 'Country portals')}</span>
             <strong>{String(countries.length).padStart(2, '0')}</strong>
-            <small>{pair('ç‹¬ç«‹çš„å›½å®¶ä¸Žåœ°æ–¹èƒŒæ™¯', 'National and local context')}</small>
+            <small>{pair('独立的国家与地方背景', 'National and local context')}</small>
           </div>
           <div className="home-stat">
-            <span>{pair('å›­æ‰€åŽŸå§‹æ¥æº', 'School source links')}</span>
+            <span>{pair('园所原始来源', 'School source links')}</span>
             <strong>{String(sourceCount).padStart(2, '0')}</strong>
-            <small>{pair('æŒ‰æ¡£æ¡ˆè®°å½•', 'Listed in school profiles')}</small>
+            <small>{pair('按档案记录', 'Listed in school profiles')}</small>
           </div>
           <div className="home-stat">
-            <span>{pair('æ¡£æ¡ˆæ\u00a0¸éªŒæ—¥æœŸ', 'Latest profile check')}</span>
+            <span>{pair('档案核验日期', 'Latest profile check')}</span>
             <strong className="home-stat-date">{latestChecked || '—'}</strong>
-            <small>{pair('å›­æ‰€æ¡£æ¡ˆçš„æœ€æ–°æ\u00a0¸éªŒè®°å½•', 'Most recent date listed in a school profile')}</small>
+            <small>{pair('园所档案的最新核验记录', 'Most recent date listed in a school profile')}</small>
           </div>
         </div>
       </section>
@@ -239,13 +194,13 @@ export default function HomePage() {
             <span className="eyebrow">START WITH A COUNTRY</span>
             <h2 id="country-title">
               {pair(
-                'ä¸¤å›½åˆ¶åº¦è§†è§’ï¼Œç‹¬ç«‹ç›®å½•ä¸Žæ”¿ç­–è¯æ®',
+                '两国制度视角，独立目录与政策证据',
                 'Two national systems, structured for direct comparison.',
               )}
             </h2>
             <p>
               {pair(
-                'æ¯ä¸ªå›½å®¶æ\u00a0ç›®åŒºåˆ†å›­æ‰€å®žè·µä¸Žå›½å®¶æˆ–åœ°æ–¹åˆ¶åº¦ï¼Œä¾¿äºŽä»Žä¸ªæ¡ˆè¿›å…¥ï¼Œå†æŸ¥çœ‹ç›¸åº”çš„åˆ¶åº¦èƒŒæ™¯ã€‚',
+                '每个国家栏目区分园所实践与国家或地方制度，便于从个案进入，再查看相应的制度背景。',
                 'Each portal separates individual school practices from national or local frameworks, so you can move from a specific example to its wider context.',
               )}
             </p>
@@ -254,11 +209,11 @@ export default function HomePage() {
             {countries.map((country) => {
               const count = schools.filter((school) => school.country === country.slug).length
               const topicLinks = [
-                ['centres', ['å›­æ‰€ç›®å½•', 'School directory']],
+                ['centres', ['园所目录', 'School directory']],
                 ['sector', ['行业与政策', 'Sector & policy']],
-                ['curriculum', ['ç†å¿µä¸Žè¯¾ç¨‹', 'Curriculum']],
-                ['operations', ['ç»è¥ä¸Žç®¡ç†', 'Operations']],
-                ['types', ['æœºæž„ç±»åž‹', 'Provider types']],
+                ['curriculum', ['理念与课程', 'Curriculum']],
+                ['operations', ['经营与管理', 'Operations']],
+                ['types', ['机构类型', 'Provider types']],
               ]
               return (
                 <article className="home-country-card" key={country.slug}>
@@ -269,7 +224,7 @@ export default function HomePage() {
                   <div className="home-country-body">
                     <div className="home-country-kicker">
                       <span>{country.code}</span>
-                      <span>{pair(`${count} æ‰€æ\u00a0·æœ¬å›­æ‰€`, `${count} sample schools`)}</span>
+                      <span>{pair(`${count} 所样本园所`, `${count} sample schools`)}</span>
                     </div>
                     <h3>{pair(...country.title)}</h3>
                     <p className="home-country-description">{pair(...country.description)}</p>
@@ -284,7 +239,7 @@ export default function HomePage() {
                       ))}
                     </nav>
                     <Link className="home-country-cta" to={'/' + country.slug}>
-                      {pair(`è¿›å…¥${country.name[0]}æ\u00a0ç›®`, `Explore ${country.name[1]} portal`)}
+                      {pair(`进入${country.name[0]}栏目`, `Explore ${country.name[1]} portal`)}
                       <span aria-hidden="true">↗</span>
                     </Link>
                   </div>
@@ -301,21 +256,21 @@ export default function HomePage() {
             <div>
               <span className="eyebrow">SCHOOL DIRECTORY</span>
               <h2 id="directory-title">
-                {pair('æŒ‰åœ°åŒºä¸Žæ•™è‚²ç†å¿µæµè§ˆå›­æ‰€æ¡ˆä¾‹', 'Browse profiles by country and approach')}
+                {pair('按地区与教育理念浏览园所案例', 'Browse profiles by country and approach')}
               </h2>
             </div>
             <label className="home-search">
               <span aria-hidden="true">⌕</span>
-              <span className="sr-only">{pair('æœç´¢æ\u00a0·æœ¬å›­æ‰€', 'Search school profiles')}</span>
-              <input
+              <span className="sr-only">{pair('搜索样本园所', 'Search school profiles')}</span>
+              <SearchInput
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search school, location or approach…"
-                aria-label="Search school, location or approach"
+                onValueChange={setQuery}
+                placeholder={text('搜索园所、地区或教育理念…', 'Search school, location or approach…')}
+                aria-label={text('搜索园所、地区或教育理念', 'Search school, location or approach')}
               />
               {query && (
-                <button type="button" onClick={() => setQuery('')} aria-label="Clear search">×</button>
+                <button type="button" onClick={() => setQuery('')} aria-label={text('清除搜索', 'Clear search')}>×</button>
               )}
             </label>
           </div>
@@ -353,12 +308,12 @@ export default function HomePage() {
             </div>
             {(query || countryFilter !== 'all' || approachFilter !== 'all') && (
               <button className="home-filter-reset" type="button" onClick={resetFilters}>
-                {pair('é‡ç½®ç­›é€‰', 'Reset filters')}
+                {pair('重置筛选', 'Reset filters')}
               </button>
             )}
             <span className="home-result-count">
               {pair(
-                `æ˜¾ç¤º ${filteredSchools.length} / ${schools.length} æ‰€`,
+                `显示 ${filteredSchools.length} / ${schools.length} 所`,
                 `${filteredSchools.length} of ${schools.length} profiles`,
               )}
             </span>
@@ -379,14 +334,14 @@ export default function HomePage() {
                   </div>
                   <h3 id={`home-school-${school.id}`}>{pair(...school.name)}</h3>
                   <p className="home-school-original" lang={school.country === 'japan' ? 'ja' : undefined}>
-                    {school.original !== school.name[1] && <>{restoreLegacyText(school.original)} <span aria-hidden="true">·</span> </>}
+                    {school.original !== school.name[1] && <>{school.original} <span aria-hidden="true">·</span> </>}
                     {pair(...school.approachLabel)}
                   </p>
                   <p className="home-school-summary">{pair(...school.summary)}</p>
                   <div className="home-school-bottom">
-                    <span>{pair('æ\u00a0¸éªŒæ—¥æœŸ', 'Checked')} {school.checked}</span>
+                    <span>{pair('核验日期', 'Checked')} {school.checked}</span>
                     <span className="home-school-profile-link">
-                      {pair('æŸ¥çœ‹æ¡£æ¡ˆ', 'View profile')} <span aria-hidden="true">→</span>
+                      {pair('查看档案', 'View profile')} <span aria-hidden="true">→</span>
                     </span>
                   </div>
                 </Link>
@@ -394,13 +349,13 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="home-no-results">
-              <p>{pair('æœªæ‰¾åˆ°åŒ¹é…çš„å›­æ‰€æ¡£æ¡ˆ', 'No matching school profiles found')}</p>
-              <button type="button" onClick={resetFilters}>{pair('æ¸…é™¤ç­›é€‰', 'Clear filters')}</button>
+              <p>{pair('未找到匹配的园所档案', 'No matching school profiles found')}</p>
+              <button type="button" onClick={resetFilters}>{pair('清除筛选', 'Clear filters')}</button>
             </div>
           )}
           <p className="home-directory-note">
             {pair(
-              'è¿™æ˜¯æ\u00a0·æœ¬ç›®å½•ï¼Œå¹¶éžå…¨é¢åå½•æˆ–æŽ¨èæŽ’åã€‚æ¡£æ¡ˆæŒ‰åŽŸå§‹å‡ºå¤„æ•´ç†ï¼Œç¼ºå¤±ä¿¡æ¯ä¿ç•™ä¸ºæœªçŸ¥ã€‚',
+              '这是样本目录，并非全面名录或推荐排名。档案按原始出处整理，缺失信息保留为未知。',
               'This is a sample directory, not a comprehensive census or ranking. Profiles follow their cited sources; missing information remains unknown.',
             )}
           </p>
@@ -413,13 +368,13 @@ export default function HomePage() {
             <span className="eyebrow">HOW TO READ A SCHOOL PROFILE</span>
             <h2 id="profile-reading-title">
               {pair(
-                'ä¸€æ‰€å›­ï¼Œä¸æ­¢ä¸€ä¸ªåå­—ã€‚\nåŒºåˆ†æ—¥å¸¸å®žè·µä¸Žåˆ¶åº¦èƒŒæ™¯ã€‚',
+                '一所园，不止一个名字。\n区分日常实践与制度背景。',
                 'A school is more than a name.\nRead practice in its wider context.',
               )}
             </h2>
             <p className="home-context-intro">
               {pair(
-                'æ¯ä»½æ¡£æ¡ˆå›´ç»•å…·ä½“åœ°ç‚¹æˆ–å­¦å‰é¡¹ç›®æ•´ç†ï¼ŒåŒºåˆ†å›­æ‰€è‡ªå·±çš„æ•™è‚²æ–¹é’ˆä¸Žå›½å®¶æˆ–åœ°æ–¹æ”¿ç­–ã€‚',
+                '每份档案围绕具体地点或学前项目整理，区分园所自己的教育方针与国家或地方政策。',
                 'Each profile represents a specific site or early years programme. School statements are kept separate from national and local rules.',
               )}
             </p>
@@ -441,7 +396,7 @@ export default function HomePage() {
               </div>
               <div className="home-operations-content">
                 <span className="eyebrow">OPERATIONS & MANAGEMENT</span>
-                <h3>{pair('é¢å‘å›­é•¿çš„å®žè·µæ¡†æž¶', 'Field notes for centre directors')}</h3>
+                <h3>{pair('面向园长的实践框架', 'Field notes for centre directors')}</h3>
                 {latestArticles.map((article) => (
                   <Link className="home-article-link" to={`/japan/operations/${article.id}`} key={article.id}>
                     <span>

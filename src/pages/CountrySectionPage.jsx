@@ -10,8 +10,12 @@ import PedagogyCurriculumPage from '../components/country/PedagogyCurriculumPage
 import CountryEvidencePage from '../components/country/CountryEvidencePage'
 import { companyNames, companyPresentation } from '../data/companyPresentation'
 const CompanyDirectoryPage = lazy(() => import('./CompanyDirectoryPage'))
+const USCompanyDirectoryPage = lazy(() => import('./USCompanyPages'))
 const JapanResearchPage = lazy(() => import('./JapanResearchPage'))
 const JapanRegionsPage = lazy(() => import('./JapanRegionsPage'))
+const USIndustryPage = lazy(() => import('./USIndustryPage'))
+const USTechnologyPage = lazy(() => import('./USTechnologyPage'))
+const USIndustryTabEvidence = lazy(() => import('../components/research/USIndustryTabEvidence'))
 export default function CountrySectionPage() {
   const { sectionId } = useParams()
   const country = useCountry()
@@ -31,8 +35,23 @@ export default function CountrySectionPage() {
     return research(<JapanResearchPage />)
   if (country.slug === 'japan' && sectionId === 'regions')
     return research(<JapanRegionsPage />)
+  if (country.slug === 'united-states' && ['overview', 'regions'].includes(sectionId))
+    return research(<USIndustryPage view={sectionId} />)
   const section = sections.find((s) => s[0] === sectionId)
   if (!section) return <NotFoundPage />
+  if (country.slug === 'united-states') {
+    if (sectionId === 'technology') return research(<USTechnologyPage />)
+    if (sectionId === 'operations')
+      return research(<CountryEvidencePage sectionId="operations" showPageHeading />)
+    const evidence = research(<USIndustryTabEvidence section={sectionId} />)
+    const content = {
+      sector: <CountryEvidencePage sectionId="sector" showPageHeading researchContent={evidence} />,
+      types: <ProviderTypesPage researchContent={evidence} />,
+      curriculum: <PedagogyCurriculumPage researchContent={evidence} />,
+      companies: research(<USCompanyDirectoryPage researchContent={evidence} />),
+    }[sectionId]
+    if (content) return content
+  }
   if (country.slug === 'japan' && sectionId === 'sector')
     return (
       <>
@@ -50,15 +69,6 @@ export default function CountrySectionPage() {
       <>
         {research(<JapanResearchPage sectionId={sectionId} />)}
         {sectionId === 'types' && <ProviderTypesPage showPageHeading={false} />}
-        {sectionId === 'operations' && <ArticleList operations />}
-        {sectionId === 'technology' && (
-          <details className="research-earlier-notes">
-            <summary>
-              {pair('原有研究笔记与来源', 'Earlier research notes and sources')}
-            </summary>
-            <CountryEvidencePage sectionId={sectionId} />
-          </details>
-        )}
       </>
     )
   if (sectionId === 'types') return <ProviderTypesPage />
@@ -107,9 +117,11 @@ export default function CountrySectionPage() {
     <>
       {sectionId === 'sector' ||
       sectionId === 'companies' ||
-      sectionId === 'technology' ||
-      (sectionId === 'operations' && country.slug === 'united-states') ? (
-        <CountryEvidencePage sectionId={sectionId} />
+      sectionId === 'technology' ? (
+        <CountryEvidencePage
+          sectionId={sectionId}
+          showPageHeading={country.slug === 'united-states'}
+        />
       ) : sectionId === 'curriculum' ? (
         <PedagogyCurriculumPage />
       ) : sectionId === 'operations' && country.slug === 'japan' ? (

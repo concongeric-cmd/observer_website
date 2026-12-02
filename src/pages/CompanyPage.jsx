@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { japanCompanyReport as report } from '../data/japanCompanyReport'
 import { companyPresentation, companyRoles } from '../data/companyPresentation'
@@ -9,7 +10,16 @@ import CompanyReportContent, {
 import NotFoundPage from './NotFoundPage'
 import { bilingualCompanyBlocks } from '../data/companyBilingual'
 
+const USCompanyPage = lazy(() =>
+  import('./USCompanyPages').then((module) => ({ default: module.USCompanyPage })),
+)
+
 export default function CompanyPage() {
+  const country = useCountry()
+  return country.slug === 'united-states' ? <USCompanyPage /> : <JapanCompanyPage />
+}
+
+function JapanCompanyPage() {
   const { companyId } = useParams()
   const country = useCountry()
   const { search } = useLocation()
@@ -84,7 +94,7 @@ export default function CompanyPage() {
               )}
             />
           </section>
-          <CompanySources ids={company.sourceIds} open />
+          <CompanySources ids={company.sourceIds} />
         </div>
         <aside className="company-sidebar" aria-label="Company essentials">
           <section>

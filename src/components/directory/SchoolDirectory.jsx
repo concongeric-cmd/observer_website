@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router'
 import CustomSelect from '../common/CustomSelect'
+import SearchInput from '../common/SearchInput'
 import { filterSchools, schools } from '../../data/schools'
 import useLanguage from '../../hooks/useLanguage'
 import SchoolCard from './SchoolCard'
@@ -32,7 +33,7 @@ export default function SchoolDirectory({ country }) {
     setParams(
       (current) => {
         const next = new URLSearchParams(current)
-        if (!value || value === 'all') next.delete(key)
+        if (!value || (key !== 'q' && value === 'all')) next.delete(key)
         else next.set(key, value)
         return next
       },
@@ -40,7 +41,7 @@ export default function SchoolDirectory({ country }) {
     )
   return (
     <section className="directory-section" id="directory">
-      <div className="section-heading">
+      <div className="section-heading country-tab-heading">
         <div>
           <span className="eyebrow">EXPLORE THE SCHOOLS</span>
           <h2>{pair('园所目录', 'School directory')}</h2>
@@ -56,7 +57,7 @@ export default function SchoolDirectory({ country }) {
         <label className="directory-search">
           <span aria-hidden="true">⌕</span>
           <span className="sr-only">{pair('搜索园所', 'Search schools')}</span>
-          <input
+          <SearchInput
             aria-label={english ? 'Search schools' : '搜索园所'}
             placeholder={
               english
@@ -64,7 +65,7 @@ export default function SchoolDirectory({ country }) {
                 : '搜索名称、地区或教育理念…'
             }
             value={filters.query}
-            onChange={(e) => update('q', e.target.value)}
+            onValueChange={(value) => update('q', value)}
           />
         </label>
         <CustomSelect
@@ -92,8 +93,8 @@ export default function SchoolDirectory({ country }) {
         </button>
       </div>
       <div className="school-grid" aria-live="polite">
-        {results.map((s) => (
-          <SchoolCard key={s.id} school={s} />
+        {results.map((school, index) => (
+          <SchoolCard key={school.id} school={school} position={index + 1} />
         ))}
       </div>
       {!records.length ? (

@@ -115,6 +115,9 @@
 }
 .company-view-switch {
   display: flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-block-end: 14px;
   padding: 4px;
   border: 1px solid var(--company-line);
   border-radius: 10px;
@@ -214,6 +217,14 @@
   overflow-x: auto;
   margin-block: 20px;
 }
+.company-report-table caption {
+  padding: 10px 12px;
+  text-align: start;
+  font-weight: 650;
+}
+.company-original-figure { margin-block: 12px; }
+.company-original-figure summary { cursor: pointer; }
+.company-original-figure img { width: 100%; height: auto; margin-top: 12px; display: block; }
 .company-table-scroll table {
   width: 100%;
   min-width: 850px;
@@ -221,6 +232,12 @@
   text-align: left;
   font-size: 16px;
 }
+.company-table-scroll.company-report-table table { min-width: 42rem; }
+.company-table-scroll.company-report-table :is(th, td, caption) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.company-report-text > h3 { margin-block: 24px 8px; }
 .company-table-scroll :is(th, td) {
   padding: 14px 16px;
   border-bottom: 1px solid var(--company-line);
@@ -280,6 +297,18 @@
 .company-sources li {
   margin-block: 8px;
 }
+.company-source-sheet > summary {
+  color: var(--company-ink);
+  font-weight: 650;
+}
+.company-source-entry {
+  padding: 12px 0;
+  border-top: 1px solid var(--company-line);
+  scroll-margin-top: 24px;
+}
+.company-source-entry h3 { margin: 0 0 4px; font-size: 16px; }
+.company-source-entry ul { margin: 0; padding: 0; list-style: none; }
+.company-source-entry li { margin: 0; font-size: 14px; }
 .company-page.company-detail {
   width: min(90vw, 1280px);
   margin-inline: auto;
@@ -396,14 +425,6 @@
   margin: 20px 0;
   line-height: 1.85;
 }
-.company-citation {
-  display: inline-block;
-  margin-left: 5px;
-  color: #3d7156;
-  font-size: 14px;
-  text-decoration: underline;
-  scroll-margin-top: 25px;
-}
 .company-chart {
   margin: 28px 0;
   padding: 20px;
@@ -497,7 +518,7 @@
 .company-profiles .company-date { border-left-color: var(--company-line); }
 .company-profiles :is(.company-reset, .company-card-footer, .company-table-scroll a),
 .company-profiles .company-table-scroll td > span[aria-label='Main role'],
-.company-detail :is(.company-back, .company-citation, .company-sources a, .company-context a) {
+.company-detail :is(.company-back, .company-sources a, .company-context a) {
   color: var(--company-accent);
 }
 .company-profiles .company-directory-card:hover { border-color: var(--company-accent); }

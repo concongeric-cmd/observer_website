@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { Link } from 'react-router'
 import { countryResearch, researchSources } from '../../data/countryResearch'
 import { policyResources } from '../../data/policyResources'
@@ -5,13 +6,43 @@ import useCountry from '../../hooks/useCountry'
 import useLanguage from '../../hooks/useLanguage'
 import MissingData from '../common/MissingData'
 import DetailModalCard from '../common/DetailModalCard'
+const USOperationsChecklist = lazy(() => import('../research/USOperationsChecklist'))
+
+const evidenceHeadings = {
+  sector: {
+    eyebrow: ['了解他们的政策', 'UNDERSTAND THEIR POLICY'],
+    title: ['行业与政策', 'Sector and Policy'],
+  },
+  operations: {
+    eyebrow: ['园所的一日如何运转', 'WHAT KEEPS A CENTRE RUNNING'],
+    title: ['运营与管理', 'Operations & Management'],
+  },
+  technology: {
+    eyebrow: ['看见园所背后的工具', 'THE TOOLS BEHIND THE DAY'],
+    title: ['技术与服务', 'Technology & Services'],
+  },
+}
+
+function EvidenceHeading({ heading, titleVisible = true, note }) {
+  const { pair } = useLanguage()
+
+  return (
+    <header className="section-heading country-tab-heading">
+      <div>
+        <span className="eyebrow">{pair(...heading.eyebrow)}</span>
+        {titleVisible && <h2>{pair(...heading.title)}</h2>}
+      </div>
+      {note && <small>{note}</small>}
+    </header>
+  )
+}
 
 function SourceList({ sources, pair }) {
   const availableSources = (sources || [])
     .map((source) => typeof source === 'string' ? researchSources[source] : source)
     .filter((source) => source?.url)
   return (
-    <footer className="detail-modal-references">
+    <div className="detail-modal-references">
       <h3>{pair('参考资料：', 'References:')}</h3>
       {availableSources.length ? (
         <div className="evidence-sources">
@@ -22,7 +53,7 @@ function SourceList({ sources, pair }) {
           ))}
         </div>
       ) : <MissingData compact />}
-    </footer>
+    </div>
   )
 }
 
@@ -62,7 +93,12 @@ function PolicyResourcesSection({ resources, pair }) {
   )
 }
 
-export default function CountryEvidencePage({ sectionId, policyOnly = false }) {
+export default function CountryEvidencePage({
+  sectionId,
+  policyOnly = false,
+  showPageHeading = false,
+  researchContent,
+}) {
   const country = useCountry()
   const { pair } = useLanguage()
   const section = countryResearch[country.slug]?.[sectionId] || {}
@@ -76,33 +112,20 @@ export default function CountryEvidencePage({ sectionId, policyOnly = false }) {
         </section>
       )
     }
+    const blocks = section.blocks || []
     return (
       <section className="country-topic-content evidence-page evidence-sector">
-        <header className="evidence-intro">
-          <span className="eyebrow">{pair('行业概况', 'SECTOR SNAPSHOT')}</span>
-          <p>{section.summary?.some(Boolean) ? pair(...section.summary) : <MissingData />}</p>
-        </header>
+        <EvidenceHeading heading={evidenceHeadings.sector} titleVisible={showPageHeading} />
+        {researchContent}
         <div className="evidence-rows">
-          {!section.blocks?.length && <MissingData />}
-          {(section.blocks || []).map((block, index) => (
-            <DetailModalCard
-              className="evidence-row"
-              modalClassName="detail-modal-wide"
-              key={block.title?.[1] || index}
-              eyebrow={pair('重点 ' + String(index + 1).padStart(2, '0'), 'KEY POINT ' + String(index + 1).padStart(2, '0'))}
-              title={block.title?.some(Boolean) ? pair(...block.title) : <MissingData compact />}
-              summary={block.text?.some(Boolean) ? pair(...block.text) : <MissingData />}
-            >
-              <div className="detail-modal-reading">
-                <p>{block.text?.some(Boolean) ? pair(...block.text) : <MissingData />}</p>
-              </div>
-              <SourceList sources={block.sources} pair={pair} />
-            </DetailModalCard>
+          {!blocks.length && <MissingData />}
+          {blocks.map((block) => (
+            <article className="evidence-summary-card" key={block.title[1]}>
+              <h3>{pair(...block.title)}</h3>
+              <p>{pair(...block.text)}</p>
+            </article>
           ))}
         </div>
-        <p className="evidence-reviewed">
-          {pair('来源复核日期', 'Sources reviewed')}: {section.reviewed || <MissingData compact />}
-        </p>
         <PolicyResourcesSection resources={resources} pair={pair} />
         {country.slug === 'japan' && (
           <div className="evidence-report-link">
@@ -115,8 +138,24 @@ export default function CountryEvidencePage({ sectionId, policyOnly = false }) {
     )
   }
 
+  if (sectionId === 'operations' && country.slug === 'united-states') {
+    return (
+      <section className="country-topic-content evidence-page evidence-operations">
+        <EvidenceHeading
+          heading={evidenceHeadings.operations}
+          titleVisible={showPageHeading}
+          note={pair('进度保存在此浏览器中。', 'Progress is saved in this browser.')}
+        />
+        <USOperationsChecklist profiles={section.profiles} />
+      </section>
+    )
+  }
+
   return (
-      <section className="country-topic-content evidence-page evidence-profiles">
+    <section className="country-topic-content evidence-page evidence-profiles">
+      {showPageHeading && evidenceHeadings[sectionId] && (
+        <EvidenceHeading heading={evidenceHeadings[sectionId]} />
+      )}
       <div className="evidence-rows">
         {!section.profiles?.length && <MissingData />}
         {(section.profiles || []).map((profile, index) => (
@@ -146,6 +185,7 @@ export default function CountryEvidencePage({ sectionId, policyOnly = false }) {
           </article>
         ))}
       </div>
+      {researchContent}
       {section.note && (
         <p className="evidence-note">{pair(...section.note)}</p>
       )}

@@ -1286,7 +1286,7 @@ footer {
 
 .site-footer {
   display: grid;
-  grid-template-columns: minmax(260px, 0.85fr) minmax(520px, 1.5fr);
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.5fr);
   grid-template-rows: 1fr auto;
   align-items: start;
   gap: 28px 56px;

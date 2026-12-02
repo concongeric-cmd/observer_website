@@ -8,9 +8,13 @@ import {
   researchFigureMetadata,
 } from '../data/japanResearchPresentation'
 import ResearchNavigation from '../components/research/ResearchNavigation'
+import NationalDataHeader from '../components/research/NationalDataHeader'
 import { researchPath } from '../data/researchPath'
 import ResearchTopicList from '../components/research/ResearchTopicList'
 import ResearchChart from '../components/research/ResearchChart'
+import JapanOperationsDashboard from '../components/research/JapanOperationsDashboard'
+import OperationsFieldGuide from '../components/research/OperationsFieldGuide'
+import TechnologyBlueprint from '../components/research/TechnologyBlueprint'
 import DetailModalCard from '../components/common/DetailModalCard'
 import {
   ResearchBlocks,
@@ -49,13 +53,6 @@ function NationalSnapshot() {
           </div>
         ))}
       </dl>
-      <ResearchSourceLinks ids={['J01']} />
-      <p className="research-small">
-        {pair(
-          '容量减利用人数为369,661，是算术差额，不是可预约空位。',
-          'Capacity minus usage is 369,661. This arithmetic difference is not a count of bookable vacancies.',
-        )}
-      </p>
     </section>
   )
 }
@@ -184,7 +181,7 @@ function SectorResearchDashboard() {
 
   return (
     <section className="country-topic-content company-page research-page research-section sector-dashboard">
-      <header className="section-heading sector-directory-heading">
+      <header className="section-heading country-tab-heading sector-directory-heading">
         <div>
           <span className="eyebrow">{pair('了解他们的政策', 'UNDERSTAND THEIR POLICY')}</span>
           <h2>{pair('行业与政策', 'Sector and Policy')}</h2>
@@ -453,26 +450,8 @@ export default function JapanResearchPage({ sectionId, view }) {
     )
   if (section === 'overview')
     return (
-      <div className="research-page">
-        <header className="research-overview-header">
-          <span className="eyebrow">JAPAN · NATIONAL OVERVIEW</span>
-          <h1>
-            {pair(
-              '日本：全国与地区数据',
-              'Japan: national & regional data',
-            )}
-          </h1>
-          <p>
-            {pair(
-              '了解全国保育供给、人口变化，并比较47个都道府县的地区数据。',
-              'See national childcare provision and population trends, then compare local figures across 47 prefectures.',
-            )}
-          </p>
-          <p className="research-small">
-            {pair('报告核对基准日', 'Report research cutoff')}: {report.cutoff}
-          </p>
-        </header>
-        <ResearchNavigation />
+      <div className="country-topic-content research-page national-data-workspace">
+        <NationalDataHeader />
         <NationalSnapshot />
         <div className="research-chart-grid">
           <ResearchChart
@@ -518,40 +497,28 @@ export default function JapanResearchPage({ sectionId, view }) {
             ]}
           />
         </div>
-        <section className="research-editorial">
-          <h2>{pair('如何理解这些数据', 'Reading the data')}</h2>
-          <p>
-            {pair(
-              '机构类型决定资料的适用范围；地方数据帮助理解供给；园所档案记录具体实践。这三层资料可以互相联系，但不能互相替代。',
-              'Provider types define the scope, regional data describes provision, and school profiles document practice. Read these levels together while keeping their definitions distinct.',
-            )}
-          </p>
-        </section>
-        <h2>{pair('历史与制度时间线', 'History and system timeline')}</h2>
-        <OriginalLanguageNotice />
-        <ResearchBlocks
-          blocks={
-            report.topics.find((topic) => topic.id === 'volume-1-s8').blocks
-          }
-        />
-        <Link to="/japan/research/figures">
-          {pair('浏览全部25张报告图表', 'Browse all 25 report figures')} →
-        </Link>
-        <ResearchSources
-          ids={[
-            'J01',
-            'J02',
-            'J05',
-            'J10',
-            'J11',
-            'J12',
-            'J13',
-            'J14',
-            'J06',
-            'J07',
-            'J09',
-          ]}
-        />
+        <h2>{pair('参考资料', 'References')}</h2>
+        <div className="national-data-resources">
+          <DetailModalCard
+            eyebrow={pair('制度背景', 'SYSTEM CONTEXT')}
+            title={pair('历史与制度时间线', 'History and system timeline')}
+            summary={pair('了解日本保育制度的演变。', 'Trace the development of Japan’s childcare system.')}
+            modalClassName="detail-modal-wide"
+          >
+            <ResearchBlocks blocks={report.topics.find((topic) => topic.id === 'volume-1-s8').blocks} />
+          </DetailModalCard>
+          <DetailModalCard
+            eyebrow={pair('研究资料', 'RESEARCH MATERIALS')}
+            title={pair('数据来源与图表', 'Sources and figures')}
+            summary={pair('查看报告的资料口径、来源与图表。', 'Find the scope, sources, and figures behind the data.')}
+            modalClassName="detail-modal-wide"
+          >
+            <Link to="/japan/research/figures">
+              {pair('浏览全部25张报告图表', 'Browse all 25 report figures')}
+            </Link>
+            <ResearchSources ids={['J01', 'J02', 'J05', 'J10', 'J11', 'J12', 'J13', 'J14', 'J06', 'J07', 'J09']} />
+          </DetailModalCard>
+        </div>
       </div>
     )
   const guide = researchSections[section]
@@ -569,15 +536,24 @@ export default function JapanResearchPage({ sectionId, view }) {
         (section === 'technology' && topic.id === 'volume-4-s16'),
   )
         if (section === 'sector') return <SectorResearchDashboard />
+  if (section === 'technology')
+    return (
+      <TechnologyBlueprint
+        topics={topics}
+        renderTopic={(id) => <ResearchTopicDetails topicIds={[id]} />}
+      />
+    )
   return (
     <section className="country-topic-content company-page research-page research-section">
       {section === 'types' ? (
-        <header className="section-heading provider-types-heading">
+        <header className="section-heading country-tab-heading provider-types-heading">
           <div>
             <span className="eyebrow">{pair('了解各类机构', 'EXPLORE THE PROVIDERS')}</span>
             <h2>{pair('机构类型', 'Provider Types')}</h2>
           </div>
         </header>
+      ) : section === 'operations' ? (
+        <JapanOperationsDashboard />
       ) : (
         <header className="company-directory-intro">
           <div>
@@ -592,14 +568,6 @@ export default function JapanResearchPage({ sectionId, view }) {
         </header>
       )}
       <OriginalLanguageNotice />
-      {section === 'technology' && (
-        <div className="research-feature-links">
-          <Link to="/japan/companies/codmon">CoDMON</Link>
-          <Link to="/japan/companies/unifa">UniFa</Link>
-          <Link to="/japan/companies/sen">Sen</Link>
-          <Link to="/japan/companies/baby-job">BABY JOB</Link>
-        </div>
-      )}
       {section === 'types' ? (
         <section className="research-system-overview">
           <div className="research-certified-heading">
@@ -644,6 +612,11 @@ export default function JapanResearchPage({ sectionId, view }) {
             </article>
           </div>
         </section>
+      ) : section === 'operations' ? (
+        <OperationsFieldGuide
+          topics={topics}
+          renderTopic={(id) => <ResearchTopicDetails topicIds={[id]} />}
+        />
       ) : (
         <div className="research-reading-sections">
           {[...new Set(topics.map((topic) => topic.volume))].map((volume) => {

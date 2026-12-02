@@ -1,0 +1,2667 @@
+{
+  "checked": "2026-10-16",
+  "sections": [
+    {
+      "number": 1,
+      "title": "The Boundaries of Company Research: Who Operates Centers, and Who Charges Them Fees",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "U.S. early childhood education companies do not form a single line of business. The services one child receives may involve, all at once, a center operator that bears licensing responsibility, a franchisor headquarters that collects brand fees, a landlord that owns the building, a publisher that supplies the curriculum, a software platform that processes tuition, and an employer that pays. If all of these parties are called “kindergarten groups,” their revenue sources, operating risks, and educational responsibilities will be misunderstood. This volume takes fifteen core companies as its main thread and studies direct service, franchising, curriculum and assessment, operating software, and the teaching supply chain separately. Inclusion here does not indicate a quality ranking or a market-share ranking."
+        },
+        {
+          "type": "paragraph",
+          "text": "This volume uses four types of evidence: financial disclosures of listed companies; franchise disclosure documents, namely the FDD; product and operating descriptions on company websites; and the regulatory and research materials already discussed in the previous seven volumes. Financial reports are suited to analyzing group finances, the FDD to understanding contracts and the operations of franchised units, and product pages to confirming which services are offered. Educational effects, customer reputation, and brand awards that a company claims for itself cannot automatically be upgraded into independent research conclusions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Three questions must be answered in the analysis: who signs the contract, who pays, and who is responsible on site. For example, parents may pay tuition to a local franchise company, which then pays royalties to the headquarters; an employer may buy backup care benefits for employees, while the facilities employees actually use are those in a partner network. The amounts and headcounts of these transactions must not be added together and treated as national center revenue or child coverage."
+        },
+        {
+          "type": "table",
+          "title": "The Boundaries of Company Research: Who Operates Centers, and Who Charges Them Fees",
+          "columns": [
+            "Type",
+            "Main companies",
+            "Main purchasers",
+            "Revenue or operating units to observe",
+            "Common misreadings"
+          ],
+          "rows": [
+            [
+              {
+                "text": "Direct operation and group operation"
+              },
+              {
+                "text": "KinderCare、Learning Care Group、Cadence"
+              },
+              {
+                "text": "Families, public programs, and some employers"
+              },
+              {
+                "text": "Actually operated centers, enrolled children, group revenue"
+              },
+              {
+                "text": "Treating the number of brands as the number of groups"
+              }
+            ],
+            [
+              {
+                "text": "Employer-supported services"
+              },
+              {
+                "text": "Bright Horizons"
+              },
+              {
+                "text": "Employers and families"
+              },
+              {
+                "text": "Centers, contracts, backup care usage, and segment revenue"
+              },
+              {
+                "text": "Treating global business as U.S. early childhood education business"
+              }
+            ],
+            [
+              {
+                "text": "Franchising"
+              },
+              {
+                "text": "Goddard、Primrose、Kiddie Academy、TLE、Lightbridge"
+              },
+              {
+                "text": "Families pay franchisees, and franchisees pay the headquarters"
+              },
+              {
+                "text": "Franchise systems, mature-center samples, fees and contracts"
+              },
+              {
+                "text": "Treating system-wide tuition as headquarters revenue"
+              }
+            ],
+            [
+              {
+                "text": "Curriculum and interaction assessment"
+              },
+              {
+                "text": "Teaching Strategies、Teachstone"
+              },
+              {
+                "text": "Centers, school districts, programs, and professionals"
+              },
+              {
+                "text": "Licensing, tools, training, and implementation support"
+              },
+              {
+                "text": "Treating use of a tool as equivalent to meeting an effectiveness standard"
+              }
+            ],
+            [
+              {
+                "text": "Operating software"
+              },
+              {
+                "text": "brightwheel、Procare"
+              },
+              {
+                "text": "Centers and operators"
+              },
+              {
+                "text": "Software subscriptions, payments, and other contracted services"
+              },
+              {
+                "text": "Treating the number of software customers as the number of company-operated centers"
+              }
+            ],
+            [
+              {
+                "text": "Teaching supplies and space services"
+              },
+              {
+                "text": "Lakeshore、Kaplan Early Learning"
+              },
+              {
+                "text": "Centers, school districts, government programs, families"
+              },
+              {
+                "text": "Materials, furniture, space solutions, and delivery"
+              },
+              {
+                "text": "Treating a product’s conformity with a framework as an institution being certified"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The completeness of company information varies greatly. Where audited revenue, profit, or the latest ownership percentage of a private company could not be obtained, this volume deliberately leaves the field blank and does not substitute funding amounts, third-party valuations, or self-proclaimed industry leadership. For brands whose full FDD could not be obtained, the investment page is used only as the conditions stated on that page and is not presented as a complete franchise review.",
+          "sources": [
+            "99",
+            "100",
+            "101",
+            "102",
+            "103",
+            "104",
+            "105"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "KinderCare: How the Operating Pressures of Large-Scale Direct Operation Show Up",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Company Positioning and Service Mix"
+        },
+        {
+          "type": "paragraph",
+          "text": "KinderCare is an important case for understanding large-scale center operation in the United States. Its early education centers and school-age sites belong to different service settings: the former serve infants, toddlers, and preschool children, while the latter mostly attach to elementary schools and the before- and after-school arrangements of school districts. A report must list the two types of locations separately and cannot add them up as one type of “kindergarten.” A group brand, an individual center, an operating legal entity, and an employer partnership program are also not at the same level. The company’s disclosure for that period lists KinderCare Learning Centers, Crème School, and Champions as different service brands: Crème emphasizes distinctive learning spaces, and Champions serves before- and after-school needs in school settings. These brands should not be counted again as enterprises unrelated to the parent group.",
+          "sources": [
+            "42"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The disclosure for the second quarter ended July 4, 2026 lists 1,567 early education centers and 1,128 school-age sites. This is a group operating measure with a clear fiscal-quarter cutoff date; it differs from an average center count for a calendar year, and it does not mean these locations all operated the same number of days throughout the quarter. Acquisitions, openings, closures, and changes in program contracts all affect the period-end count.",
+          "sources": [
+            "42"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Revenue Changes Need to Be Split into Price and Headcount"
+        },
+        {
+          "type": "paragraph",
+          "text": "Revenue for the quarter was $697.5 million. The disclosure also states that the early education business declined 4.0% due to enrollment, tuition added 2.6%, and revenue of the related business fell 1.5%. These figures show that raising prices does not necessarily offset lower enrollment. The group can also change profit through cost control, product adjustments, and asset arrangements, but these actions may affect family affordability, staffing, and future enrollment in different ways.",
+          "sources": [
+            "42"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The three percentages above cannot simply be added together and expected to equal the revenue change exactly. The company’s financial bridge may include timing, mix, other revenue, and rounding factors. They are suited to explaining direction and main drivers, but are not enough to back out the total number of children or the annual price per child."
+        },
+        {
+          "type": "heading",
+          "text": "Closing Centers Is Not the Same as Scale"
+        },
+        {
+          "type": "paragraph",
+          "text": "The closure of 49 early education centers during the disclosure period is a concrete signal for observing network adjustment. Closures may reduce lease, labor, and management burdens, and may also change commuting and drop-off arrangements for nearby families. The number of closures alone cannot determine why each center closed, and certainly cannot support the inference that all closed facilities had quality problems. Center-level explanations require cross-checking the company’s statements, leases, local demand, transfer arrangements, and state licensing records.",
+          "sources": [
+            "42"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The management difficulty of a directly operated network lies in the high concentration of responsibility: the headquarters can unify curriculum, information systems, and purchasing, but wage expenses, insufficient enrollment, and empty classrooms usually flow straight into group operating results. Teacher recruitment is not back-office work separate from finance; when legally required teacher–child ratios limit how many classrooms can open by age group, a shortage of teachers may mean that not all places can be opened even when demand exists."
+        },
+        {
+          "type": "heading",
+          "text": "Reading the Profit Measures"
+        },
+        {
+          "type": "paragraph",
+          "text": "The company had a net loss of $8.8 million for the quarter and adjusted EBITDA of $63 million. These two are not contradictory: EBITDA excludes interest, taxes, and depreciation and amortization, and the adjusted measure also excludes other items as the company defines them. Adjustments in investor disclosures cannot be interpreted directly as how much of the tuition parents pay becomes center profit. Comparisons with prior periods should also check items such as employee retention tax credits, to avoid describing non-recurring differences as a sudden improvement or deterioration in field operations.",
+          "sources": [
+            "42"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Assessment of Its Operating Model"
+        },
+        {
+          "type": "paragraph",
+          "text": "The KinderCare case shows that centralized operation offers reach and synergy potential, but also requires continuing to bear large fixed expenditures. Measuring its competitiveness should take into account enrollment, usable classrooms, teacher stability, the performance of retained centers, and lease obligations together. Rising total revenue or a larger total center count answers only the question of scale; it cannot on its own answer questions about family experience, teachers’ working environment, or the quality of child development. This volume does not score the educational quality of individual centers based on group financial reports."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Bright Horizons: The Dual Structure of Center Operations and Employer Benefits",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "More Than a Center Chain"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bright Horizons places full-time center care, backup care, and educational advisory services within the same group. The key to understanding it is to distinguish customers from users: an employer may be the contracting payer, employees and families are the users of the benefit, and the care location may be operated by the group or may belong to a partner network. Backup care also includes services beyond the preschool age range, so the entire segment’s revenue cannot be attributed wholly to U.S. kindergarten tuition.",
+          "sources": [
+            "43"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For 2025 the group disclosed 1,010 centers and capacity of about 115,000 places. The financial report is on a global group basis; the number of centers and capacity are not the number of children actually enrolled in the United States, and certainly not the de-duplicated number of children served in a year. Capacity is constrained by facilities and licensing, and the enrollment rate also depends on demand, staffing, and opening arrangements.",
+          "sources": [
+            "43"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Segment Economics in 2025"
+        },
+        {
+          "type": "paragraph",
+          "text": "Total group revenue for 2025 was $2,933.607 million. Of this, full-service center-based care was $2,081.119 million, back-up care was $727.988 million, and educational advisory and other services was $124.5 million. Calculated from the publicly reported amounts, the three account for about 71.0%, 24.8%, and 4.2%. These proportions show that center operation is still the main body of revenue, but a share of revenue cannot represent a contribution to operating profit.",
+          "sources": [
+            "43"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Segment Economics in 2025",
+          "columns": [
+            "2025 Global Segments",
+            "Revenue ($ millions)",
+            "Operating income ($ millions)",
+            "Operating margin calculated from the amounts"
+          ],
+          "rows": [
+            [
+              {
+                "text": "Full-service center-based care"
+              },
+              {
+                "text": "2,081.119"
+              },
+              {
+                "text": "66.093"
+              },
+              {
+                "text": "3.18%"
+              }
+            ],
+            [
+              {
+                "text": "Back-up care"
+              },
+              {
+                "text": "727.988"
+              },
+              {
+                "text": "221.610"
+              },
+              {
+                "text": "30.44%"
+              }
+            ],
+            [
+              {
+                "text": "Educational advisory and other"
+              },
+              {
+                "text": "124.500"
+              },
+              {
+                "text": "26.962"
+              },
+              {
+                "text": "21.66%"
+              }
+            ],
+            [
+              {
+                "text": "Total"
+              },
+              {
+                "text": "2,933.607"
+              },
+              {
+                "text": "314.665"
+              },
+              {
+                "text": "10.73%"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The source is the group’s 2025 disclosure; the table uses operating income and does not mix in adjusted operating income. The adjusted operating income of the center segment for the same year was $114.353 million, which is not the same measure as the $66.093 million above. To stress the strengths of one business, figures before and after adjustment must not be used interchangeably across segments.",
+          "sources": [
+            "43"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Why Backup Care Has Different Economic Characteristics"
+        },
+        {
+          "type": "paragraph",
+          "text": "What follows is an analysis based on the business structure: center operation must continuously bear the costs of space, resident staff, and daily care, while backup care differs in its contracts, network organization, and manner of use. Therefore, the difference in profit margin between the two segments reflects business mix, contract arrangements, and cost attribution, and cannot simply be read as temporary care being “more efficient than daily care,” nor can it be inferred that partner centers earn the same profit."
+        },
+        {
+          "type": "paragraph",
+          "text": "Employer purchasing usually cares about benefit coverage, regions where it can be used, actual employee usage, service availability, and administration. Families care about whether they can book suitable care, how much extra they must pay out of pocket, and whether the child adapts. A contract that covers a city and a particular family actually being able to get an infant place on a particular day are commitments at different levels."
+        },
+        {
+          "type": "heading",
+          "text": "Observations on Time and Expansion"
+        },
+        {
+          "type": "paragraph",
+          "text": "In 2026 the company officially released 40th-anniversary materials, which can serve as a company self-reported source for its history. Rather than merely listing the founding year, it is more worthwhile to observe how its services extend from care locations to a combination of family support and employee education. This combination may give it more touchpoints in employer benefits purchasing, but whether the contractual relationship improves employee retention still requires a separate research design and cannot be proven directly by group growth.",
+          "sources": [
+            "106"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Research Value and Boundaries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Bright Horizons is suited to serve as a case of a company in which employers take part in the supply of early childhood education. It cannot represent all U.S. employers offering child care benefits, nor can it represent benefits being able to resolve the entire care gap for low-income families. When analyzing its U.S. business, one should look further into its geographic disclosures; when analyzing educational effects, one should return to specific curricula, observation tools, and program evidence. The global segment table above can answer questions of business structure, but cannot replace U.S. industry market share or an evaluation of child development."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Learning Care Group: A Multi-Brand Integrated Operating Platform",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Why Multiple Brands Matter"
+        },
+        {
+          "type": "paragraph",
+          "text": "Learning Care Group’s brand system includes La Petite Academy, Childtime, Tutor Time, Everbrook Academy, The Children’s Courtyard, and Montessori Unlimited, among others. American Securities’ portfolio description lists eleven brands, serving ages from about six weeks to twelve years, with operations in thirty-nine states and the District of Columbia. This is how the investor and the company describe the group’s structure; it does not mean that every brand offers exactly the same age classes or fees in every region.",
+          "sources": [
+            "44",
+            "100"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For readers, multiple brands most easily cause two misjudgments: treating different signs under the same group as fully independent competitors, or conversely believing that all brands in the same group provide completely homogeneous education. The more accurate method is to record the parent group, brand, local operating entity, and specific license together. Curriculum, premises, and historical reputation may preserve brand differences, while capital and management may belong to the same group system."
+        },
+        {
+          "type": "heading",
+          "text": "Ownership Developments Need Dates"
+        },
+        {
+          "type": "paragraph",
+          "text": "A company announcement of May 5, 2014 confirmed that American Securities had completed its acquisition of Learning Care Group and was working with management. A later co-investment announcement by PSP Investments and American Securities indicates that the group’s capital structure went through further development. Historical announcements can prove the transaction at the time, but cannot by themselves prove that the parties still hold the original stakes in 2026, nor can they be used to calculate the current valuation.",
+          "sources": [
+            "100"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "An operating platform backed by private capital may expand through acquisitions and new construction, but the number of acquisitions is not a measure of operating quality. To judge the effect of integration, one must look at whether existing centers retain staff, whether enrollment is stable, whether system migration goes smoothly, and whether growth in scale improves the availability of services. These are analytical questions raised on operating logic and do not mean the result of each of the group’s acquisitions is already known."
+        },
+        {
+          "type": "heading",
+          "text": "Brands and Operating Responsibility"
+        },
+        {
+          "type": "paragraph",
+          "text": "A multi-brand system lets an operator address different communities, ages, and curriculum preferences at the same time. The name Montessori expresses a certain educational positioning, but the name itself cannot prove the teacher qualifications, materials, or specific accreditation of an individual center. Families should still look at the center’s curriculum implementation, teacher training, state regulatory records, and actual classrooms; group-level promotion cannot replace verification of the individual center.",
+          "sources": [
+            "44"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There is continuing coordination between group-wide services and local differences. A unified system can help with enrollment, billing, and communication, but local wages, available subsidies, school-district Pre-K programs, and parents’ schedules determine actual operating conditions. The number of centers across states cannot replace an understanding of regulatory costs state by state. The state-level profiles in the previous seven volumes can provide background for this kind of geographic analysis, but cannot be used directly as an estimate of the cost of each LCG center."
+        },
+        {
+          "type": "heading",
+          "text": "Financial Transparency and Research Boundaries"
+        },
+        {
+          "type": "paragraph",
+          "text": "This volume could not obtain complete public financial statements for LCG on the same basis as the annual reports of listed companies, so it does not list revenue, net margin, or average profit per center. Different official pages may show different total center counts depending on when they were updated; in research, the page and the access date should be preserved, and announcements with a clear statistical period should be preferred. If there is only a marketing statement of “more than” some number, its lower-bound nature should be preserved and it must not be converted into an exact value."
+        },
+        {
+          "type": "paragraph",
+          "text": "The core research value of LCG is to show how the U.S. early childhood education market becomes concentrated at the parent-group level while remaining diverse at the brand level. In observing its development, the three lines of capital transactions, brand portfolio, and field operations should be placed side by side. Growth in any one line is not enough on its own to prove that the other two have improved at the same time."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Cadence Education: The Relationship Between an Acquisition Platform and Local Brands",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Positioning and Scale Measures"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cadence Education’s official introduction says it has more than 350 private preschool institutions and elementary schools. This set of institutions includes elementary schools, so it cannot be treated directly as 350 pure kindergartens, nor can it be ranked unconditionally against data from other groups that list only early education centers. The “more than” on the website indicates a lower bound and does not represent an accurate period-end count.",
+          "sources": [
+            "101"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Cadence is well suited to illustrate a private education platform that expands through acquisition. Parents may know the local brand of a nearby center without knowing that its ownership has changed. For industry observers, the brand name, the license holder, and the ultimate controlling party need to be recorded separately. Whether curriculum, fees, or personnel systems are unified after an acquisition should be confirmed from specific announcements and center materials and cannot be presumed from the acquisition itself."
+        },
+        {
+          "type": "heading",
+          "text": "Capital History"
+        },
+        {
+          "type": "paragraph",
+          "text": "On February 12, 2020, Apax announced that funds advised by it planned to acquire Cadence Education from funds related to Morgan Stanley Capital Partners; at the time of the announcement, completion was expected in March of the same year, and financial terms were not disclosed. This volume describes it as a transaction announcement of that day and does not treat the expected completion date as a fact for which proof of closing has been obtained. Investor materials can explain the stage and background of the transaction, but cannot fill in an undisclosed transaction price.",
+          "sources": [
+            "101"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The scale figures on the website and on the recruiting and portfolio pages may differ. One page says more than 250 and another says more than 350; access dates alone cannot form a growth curve, because old pages may go unchanged for years and the statistical scope may also change. A reliable time series of expansion requires clear publication dates, the operating definition used at the time, and a verifiable list of locations."
+        },
+        {
+          "type": "heading",
+          "text": "How Acquisition Changes Operating Analysis"
+        },
+        {
+          "type": "paragraph",
+          "text": "The following is an analysis of operating mechanisms: after a platform acquires a regional chain, it may obtain ready-made licenses, teaching teams, parent relationships, and leases; compared with building from scratch, this can reduce the enrollment-building process from zero, but it also takes on historical responsibilities, facility maintenance, and staff integration problems. Completing the purchase does not mean all schools immediately have the same profitability."
+        },
+        {
+          "type": "paragraph",
+          "text": "Retaining local brands may help maintain community recognition, but the actual effect requires observing transfer rates, re-enrollment, teacher stability, and communication with parents. From acquisition news alone, one cannot judge the educational experience after integration. In particular, for a group that includes private elementary schools, the school system, calendar, teaching staff, and revenue recognition may also differ from a year-round child care center."
+        },
+        {
+          "type": "heading",
+          "text": "How to Read Its Materials"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Cadence case needs three layers of evidence: acquisition and scale at the group level; curriculum and age positioning at the brand level; and licensing and inspection at the location level. To study public funding, one should further confirm whether a specific school takes part in state Pre-K or accepts subsidies; one cannot presume that all locations participate just because a location of the same group participates in a public program."
+        },
+        {
+          "type": "paragraph",
+          "text": "This volume does not provide Cadence’s group revenue, leverage level, or ranking of profit per center, because no primary public disclosure sufficient to support such figures was obtained. Compared with KinderCare and Bright Horizons, the gap in financial information is itself an important difference. It means business observation should rely more on confirmed transactions, center rosters, and field materials, and media valuations cannot be used to fill the gap left by missing audited statements."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Goddard: A Franchise Sample That Can Be Analyzed in Depth",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The Franchise System and the Boundaries of the Sample"
+        },
+        {
+          "type": "paragraph",
+          "text": "Goddard’s 2026 FDD provides far more detailed material than an ordinary brand profile. Item 19 of the document shows that as of December 31, 2025, there were 665 operating schools, all owned by franchisees. Of these, 628 were classified as mature schools, defined as having been open more than eighteen months as of that date; 37 were new schools. Eight mature schools were not included in the operating table because of insufficient data, so the final reporting sample is 620 schools. Another mature school that closed during the year did not enter the year-end surviving sample.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Therefore, the “average performance of 620 schools” is neither the average of the whole 665-school system, nor the performance of a new franchisee in its first year of operation, nor the average of all U.S. child care centers. Here there are conditions on operating age, data availability, and year-end survival. The mature-center sample can help in understanding the operating structure, but cannot be used to make revenue guarantees for a new center."
+        },
+        {
+          "type": "heading",
+          "text": "Three Models of Investment Structure"
+        },
+        {
+          "type": "table",
+          "title": "Three Models of Investment Structure",
+          "columns": [
+            "FDD Item 7 scenario",
+            "Total initial investment range (USD)",
+            "Main differences"
+          ],
+          "rows": [
+            [
+              {
+                "text": "Lease, landlord builds"
+              },
+              {
+                "text": "1,003,500 to 1,503,000"
+              },
+              {
+                "text": "The center does not directly buy land and build a building within the same initial budget"
+              }
+            ],
+            [
+              {
+                "text": "Lease an existing building and renovate"
+              },
+              {
+                "text": "1,736,500 to 5,032,000"
+              },
+              {
+                "text": "Renovation work and the condition of the existing building have a large effect"
+              }
+            ],
+            [
+              {
+                "text": "Buy land and build"
+              },
+              {
+                "text": "5,493,500 to 8,908,000"
+              },
+              {
+                "text": "Land and building investment included in the scenarios"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The lower and upper bounds of initial investment for the same brand differ widely, and one of the main reasons is the difference in real estate structure. These three groups are not uniform price quotes for three regions, nor are they a ranking of educational quality from cheap to expensive. The cost components and exclusions in each scenario should be checked further against the Item 7 footnotes and the lease and construction contracts.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "us-chart-e04",
+          "file": "e04.png",
+          "title": "Goddard Initial Investment Ranges Under Three Real Estate Scenarios",
+          "unit": "USD per proposed center",
+          "period": "2026 FDD",
+          "text": "2026 FDD Item 7 Not a cross-brand ranking; responsibilities for land, construction, and leasing differ.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "On ongoing fees, the FDD lists a regular royalty of 7% of gross revenue and a 4% marketing fund contribution, and sets out other fees and possible phased arrangements. The “franchise fee” should not be understood only as a payment made at opening, and the two percentages cannot be taken directly as the headquarters’ net margin. The marketing fund, contractual obligations, and the headquarters’ operating expenses are attributed differently.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Operating Data for Mature Centers"
+        },
+        {
+          "type": "table",
+          "title": "Operating Data for Mature Centers",
+          "columns": [
+            "Year",
+            "Reported mature-center sample",
+            "Average revenue (USD)",
+            "Median revenue (USD)",
+            "Average EBITDA (USD)",
+            "Median EBITDA (USD)"
+          ],
+          "rows": [
+            [
+              {
+                "text": "2022"
+              },
+              {
+                "text": "563"
+              },
+              {
+                "text": "2,095,670"
+              },
+              {
+                "text": "1,955,971"
+              },
+              {
+                "text": "465,055"
+              },
+              {
+                "text": "401,075"
+              }
+            ],
+            [
+              {
+                "text": "2023"
+              },
+              {
+                "text": "589"
+              },
+              {
+                "text": "2,282,039"
+              },
+              {
+                "text": "2,131,739"
+              },
+              {
+                "text": "498,015"
+              },
+              {
+                "text": "435,699"
+              }
+            ],
+            [
+              {
+                "text": "2024"
+              },
+              {
+                "text": "596"
+              },
+              {
+                "text": "2,417,129"
+              },
+              {
+                "text": "2,267,646"
+              },
+              {
+                "text": "521,980"
+              },
+              {
+                "text": "462,536"
+              }
+            ],
+            [
+              {
+                "text": "2025"
+              },
+              {
+                "text": "620"
+              },
+              {
+                "text": "2,507,631"
+              },
+              {
+                "text": "2,329,913"
+              },
+              {
+                "text": "546,554"
+              },
+              {
+                "text": "474,693"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Source: 2026 FDD Item 19, historical summary near printed pages 125 to 126. The report is unaudited data provided by franchisees and is not a tracked sample of the same fixed set of schools. From 2022 to 2025, cumulative growth in average revenue was about 19.66% and in average EBITDA about 17.52%; this includes nominal prices, mix, and sample changes, and cannot be called real same-store growth.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "us-chart-e01",
+          "file": "e01.png",
+          "title": "Goddard Mature Centers: Average and Median Revenue",
+          "unit": "USD per mature school",
+          "period": "2022 to 2025",
+          "text": "Goddard 2026 FDD Item 19 Annual mature samples, not a fixed same-center panel; unaudited; amounts not adjusted for inflation.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "us-chart-e02",
+          "file": "e02.png",
+          "title": "Goddard Mature Centers: Mean and Median EBITDA",
+          "unit": "USD per mature school",
+          "period": "2022 to 2025",
+          "text": "Goddard 2026 FDD Item 19 Annual mature samples, not a fixed same-center panel; unaudited; amounts not adjusted for inflation.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In 2025, 270 schools had revenue at or above the average, accounting for 43.5% of the sample; 259 had EBITDA at or above the average, accounting for 41.8%. The average is above the actual results of most schools, so “average revenue per center” cannot be read directly as a target a typical new center can reach. Showing the median alongside the average lets readers see the asymmetry of the distribution more clearly.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Cost Breakdown and Reconciliation Issues in the Disclosure"
+        },
+        {
+          "type": "paragraph",
+          "text": "In the 2025 sample, average wage expense was $968,761, occupancy costs $329,645, and other expenses $662,671, totaling $1,961,077; average revenue minus this amount gives EBITDA of $546,554. Dividing each average amount by average revenue, wages, occupancy, other expenses, and EBITDA are about 38.63%, 13.15%, 26.43%, and 21.80%.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "us-chart-e03",
+          "file": "e03.png",
+          "title": "Goddard 2025 Average Amount Cost Breakdown",
+          "unit": "% of average revenue",
+          "period": "2025",
+          "text": "FDD amounts and recalculation in this report Calculated as average amount ÷ average revenue; differences from the percentages in the original table are retained, and no cause is inferred.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The same FDD summary table shows wages 40.1%, occupancy 13.6%, and other 27.4%, which differ from the result of dividing the amounts above directly. This volume does not presume to decide whether the difference comes from the averaging method or from an error in the document, and does not overwrite the original record. Figure E03 uses only the amounts for recalculation and states the denominator; readers who need the percentages in the original table should check with the disclosing party. Differences of about one dollar from rounding when amounts are added should also not be treated as an operating anomaly."
+        },
+        {
+          "type": "paragraph",
+          "text": "EBITDA has not yet deducted interest, taxes, depreciation, and amortization; EBITDAR further adds back occupancy costs. For leased centers, rent is still an actual expense and cannot be treated as negligible because it is added back in EBITDAR. The FDD also explains that the bases for reporting revenue and expenses are not entirely the same, so these data cannot be used without adjustment as a substitute for cash flow analysis.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The Curriculum Ecosystem and External Service Providers"
+        },
+        {
+          "type": "paragraph",
+          "text": "The support portal that Teaching Strategies sets up for Goddard educators involves services such as GOLD, The Creative Curriculum, and Tadpoles. This relationship suggests that the center brand, curriculum brand, assessment platform, and home–school communication system may be provided by different parties. Purchasing professional tools does not mean all classrooms of that brand automatically reach a uniform quality; training, observation, implementation, and feedback also matter.",
+          "sources": [
+            "107"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The most valuable aspect of the Goddard case is that public documents allow one to go deep into operating units and contracts, not just brand scale. Its limits are equally clear: the mature franchise sample does not represent the whole industry or new schools, does not prove child development effects, and cannot replace the actual accounts and financing structure of an individual franchisee."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Primrose: Combining an Education Brand with Real Estate Investment",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Curriculum Positioning and Franchise Structure"
+        },
+        {
+          "type": "paragraph",
+          "text": "Primrose uses Balanced Learning as the core brand of its educational program, emphasizing multi-domain development and teacher support. The curriculum name expresses a company curriculum system, and one cannot presume that it has been independently validated in all domains merely because the name includes “balanced.” Three kinds of evidence should be distinguished: the company’s explanation of its curriculum philosophy, the resources teachers use, and children’s actual developmental outcomes.",
+          "sources": [
+            "102"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The standardization value of a franchise brand may come from curriculum resources, brand communications, site selection, and the opening process. Local franchise operators still have to deal with hiring, parent service, licensing, and on-site operations. For families, the brand can serve as a preliminary clue to recognition, but the teaching staff, quality of interaction, and licensing record of a specific center are closer to daily experience than headquarters promotion."
+        },
+        {
+          "type": "heading",
+          "text": "What the Investment Page Reflects"
+        },
+        {
+          "type": "paragraph",
+          "text": "A footnote on Primrose’s current franchise page states explicitly that the initial investment shown is based on FDD Item 7 and excludes land costs. Therefore, even if a promotional page uses the words “total investment,” readers must first check whether real estate is included. This volume did not obtain the complete current FDD and does not compile the approximate figures in the page image into an investment range that has been fully verified; land, building, lease, and financing contracts still determine the actual cash requirement.",
+          "sources": [
+            "102"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "These materials show that brand expansion is closely tied to the supply of real estate. Parent demand in a region does not mean a site that meets licensing, parking, outdoor space, and access requirements can be found immediately. Adaptive reuse is also not always cheaper than new construction, and upgrades to fire safety, entrances and exits, and sanitary facilities in existing buildings can change the budget."
+        },
+        {
+          "type": "heading",
+          "text": "Operating Logic"
+        },
+        {
+          "type": "paragraph",
+          "text": "The following is a model analysis: a high initial investment makes the enrollment ramp-up period, construction delays, and teacher availability important variables. If a building has been delivered but the license or staff are not ready, the operator may bear rent, insurance, or loan costs in advance; if the children’s age mix leans toward infant classes that need more staff, the relationship between revenue and labor also changes. Therefore, a single revenue table for a fully enrolled state cannot be used to estimate the payback period of all centers."
+        },
+        {
+          "type": "paragraph",
+          "text": "The commercial role of Balanced Learning lies not only in the curriculum text, but also in letting parents recognize the brand and giving teachers relatively uniform implementation resources. But whether the curriculum resources are effectively put into practice depends on teacher preparation time, training, classroom materials, and actual interaction. The company’s educator page describes its support arrangements, which can be used to confirm service design, but cannot independently prove that these arrangements have the same intensity at every franchised center.",
+          "sources": [
+            "102"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Information Boundaries"
+        },
+        {
+          "type": "paragraph",
+          "text": "An official page restates 2025 results from the April 24, 2026 and amended FDD: there were 558 franchised schools at year-end, of which 520 remained active all year; the top quarter grouped by average enrollment rate was 130 schools, with average total revenue of $3,586,393, and only 49 reached or exceeded that average. Another promoted EBITDA figure of $768,966 comes from the top quarter of 357 schools that were active all year and reported rent expense, namely 89 schools, of which 39 reached or exceeded that average.",
+          "sources": [
+            "102"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "These two promoted figures come from different screening scopes, so the revenue sample of 130 schools and the EBITDA sample of 89 schools cannot be treated as the same group of schools. In particular, 768,966 must not be divided by 3,586,393 to compute a so-called typical Primrose profit margin, and top-quartile results must not be written as a system-wide average. Figure E07 shows the denominator and screening conditions separately; a complete review still requires the original FDD text.",
+          "sources": [
+            "102"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This volume did not obtain the complete current FDD from which the entire profit distribution and net closure rate could be verified, and does not infer headquarters revenue from the number of branded centers. Compared with Goddard, differences in the materials obtainable do not mean the relative operating merits of the two have been confirmed."
+        },
+        {
+          "type": "paragraph",
+          "text": "What deserves attention at Primrose is how its educational positioning combines with high-investment community service facilities. Follow-up tracking should record new openings, renovation projects, mature centers, and exited centers separately, and list the real estate model as a field. Only under the same operating age, region, and capital structure does discussing differences in single-center operations become more meaningful."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Kiddie Academy: A Family-Run Origin and the Role of the Franchisee",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Development and Curriculum"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kiddie Academy’s official historical materials trace its beginning to 1981, with the first center located in Baltimore County, Maryland. The brand organizes its educational philosophy under Life Essentials, and the official introduction lists domains such as cognitive, social, emotional, physical, character, and creative. These are the company’s own divisions of curriculum domains and should not be confused with state early learning standards or independent measurement tools.",
+          "sources": [
+            "103"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The family-entrepreneurship narrative in the company’s history helps explain the brand’s identity, but cannot directly prove that every center today is still managed in the same family way. After a franchise system expands, local operators, directors, and teachers become the key nodes of actual service. That a brand keeps the same name for decades also does not mean its curriculum, contracts, and capital structure have never changed."
+        },
+        {
+          "type": "heading",
+          "text": "Franchise Qualifications Are Not a Project Budget"
+        },
+        {
+          "type": "paragraph",
+          "text": "The official qualifications page lists liquid capital and net worth requirements separately: for the lease model, liquid capital of at least $250,000 and net worth of at least $750,000; for the purchase model, liquid capital of about $750,000 to $900,000 and net worth of at least $1 million; conditions such as credit score are listed separately. These are financial thresholds for applicants, not the full initial investment to open a school.",
+          "sources": [
+            "103"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Writing “having $250,000 in liquid capital” as “$250,000 is enough to open a center” would seriously mislead readers. Net worth may include assets that are hard to convert into cash, and liquid capital also has to cover day-to-day reserves and other obligations. The real cash requirement of a project must also be checked against FDD Item 7, land or lease, renovation, equipment, pre-opening labor, and financing conditions."
+        },
+        {
+          "type": "heading",
+          "text": "What Local Operators Take On"
+        },
+        {
+          "type": "paragraph",
+          "text": "The official franchise FAQ lists enrollment, daily operations, staff, and family relationships as important work for the operator. This shows that headquarters support does not turn the local operator into a purely passive investor. Hiring directors, retaining teachers, scheduling, and parent re-enrollment remain ongoing operations and are not completed naturally after the ribbon-cutting at opening.",
+          "sources": [
+            "103"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The following is a business analysis: the same curriculum brand may face different demand structures in different communities. Dual-income families’ pick-up and drop-off times, infant classroom demand, the availability of public Pre-K, and local wages affect the mix of classes. A franchisee needs to connect the headquarters’ program with local licensing, staffing, and market conditions; this connection can both draw on local judgment and lead to different experiences from center to center."
+        },
+        {
+          "type": "heading",
+          "text": "How to Evaluate Its Educational Product"
+        },
+        {
+          "type": "paragraph",
+          "text": "The six domains listed in Life Essentials can be used to organize curriculum content, but “covering many domains” does not mean each developmental outcome is better. Evaluation requires looking at how activities are arranged, how teachers observe children, whether support is provided for children of different languages and abilities, and whether there is research corresponding to that version of the curriculum. Parent reviews can reflect experience but cannot replace developmental measurement with a comparison design."
+        },
+        {
+          "type": "paragraph",
+          "text": "This volume does not use system revenue, total center counts, or mature-center average profits relayed by third parties as definitive values. The core profile retains the history, curriculum, and franchise qualifications that can be confirmed, so that readers can understand how this type of company provides services through local operators, while being clear about which financial questions public evidence cannot yet answer."
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "The Learning Experience: The Role of Curriculum, Brand Expression, and Franchise Support",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Brand History Should Be Corrected Against Current Primary Sources"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Learning Experience, abbreviated TLE, states its founding date as 2002 in its current official FAQ and franchise pages. Some external materials give statements such as 1980, which may involve other companies or historical associations; this volume uses the explicit statement about TLE found in current official sources and does not conflate the family’s earlier industry experience or other chain brands with the current company’s starting point.",
+          "sources": [
+            "104"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "TLE’s main educational brand is L.E.A.P., which the company describes as a proprietary play-based curriculum serving ages from about six weeks to six years. Character figures, themed activities, and materials help build brand recognition, but the popularity of character IP and child development outcomes are two separate questions. Judging the value of the curriculum requires looking at whether the content is age-appropriate, how teachers respond to children, and whether children with special needs and multilingual families are supported.",
+          "sources": [
+            "104"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Headquarters Support and Local Operation"
+        },
+        {
+          "type": "paragraph",
+          "text": "Official franchise materials list site selection and real estate development, pre-opening training, curriculum, marketing and enrollment, an operations technology platform, and ongoing operating coaching. These are the scope of services as the headquarters describes them; it cannot automatically be read as all fees being included in the initial franchise fee, nor as the headquarters guaranteeing enrollment and profit to franchisees.",
+          "sources": [
+            "104"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Local centers still have to meet state and local requirements. Headquarters providing a building or opening process does not remove licensing approval, fire inspection, staff background checks, or teacher staffing constraints. The development pipeline in a brand system should also be distinguished from centers already open; “operating or in development” is a mixed measure and cannot be put directly into a ranking of operating center counts."
+        },
+        {
+          "type": "heading",
+          "text": "Limits on Using the Investment Page"
+        },
+        {
+          "type": "paragraph",
+          "text": "The official franchise page consulted lists an initial franchise fee of $60,000 and an approximate total initial investment of $650,000 to $800,000. This only relays the page’s estimate and does not claim to have verified the site scenarios, all exclusions, and funding requirements in the complete FDD. This figure cannot be compared directly with Goddard’s buy-land-and-build scenario, and it certainly cannot be used to assert that TLE’s capital cost is lower.",
+          "sources": [
+            "104"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Initial fees, total project cost, and the operator’s own funds are different concepts. If a center’s building is held by an independent developer, part of the real estate investment may be turned into a long-term lease; this would reduce some initial cash outlays but create continuing payment obligations. Without having read the specific real estate and franchise contracts, one cannot judge the total present value of this obligation, nor give a payback period."
+        },
+        {
+          "type": "heading",
+          "text": "Points to Watch"
+        },
+        {
+          "type": "paragraph",
+          "text": "TLE reflects the combination of early childhood franchising with consumer brand expression. Brand recognition may help families remember the center, and unified resources may also reduce the work of teachers searching for materials themselves, but their value ultimately depends on on-site implementation. Open schools, signed projects, projects under construction, and international projects should be recorded separately; educational evidence, operating data, and marketing content should likewise be marked separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "This volume does not treat third-party company valuations or brand rankings as operating results. For system sales, mature-center profitability, and closure rates, the FDD for the relevant year and its sample notes should be used. The website materials obtained so far are enough to explain positioning and support mechanisms, but not enough to support a complete financial ranking."
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Lightbridge Academy: Combining Care Support with a Real Estate Model",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Franchise Structure and Capital Requirements"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lightbridge Academy’s official franchise cost page offers two real estate scenarios: initial investment of $834,868 to $1,409,735 for the lease model, and $5,801,350 to $8,122,575 for the purchase model. The page also lists an initial franchise fee of $50,000, a liquid capital threshold of $250,000, and a net worth threshold of $750,000. All figures are conditions on the page consulted; an actual transaction must check the complete FDD and contracts.",
+          "sources": [
+            "105"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "These values differ in nature. Net worth is used to show an applicant’s financial condition, liquid capital to show resources that can be mobilized, total initial investment to describe a specific project scenario, and the franchise fee is one cost item among them. Mixing the four kinds of figures would lead readers to think that meeting the asset threshold means having already paid all start-up costs."
+        },
+        {
+          "type": "heading",
+          "text": "Interpretation Risks of Fit-Out and Construction"
+        },
+        {
+          "type": "paragraph",
+          "text": "The same cost page also states tenant improvements of $0 to $1.2 million, and whether this item is already included in a given total must be confirmed from the footnotes and the specific conditions. This volume does not mechanically add that amount to the lease range, nor does it write the lease range as the total cost in all cases. For early childhood facilities, the original condition of the building and the landlord’s delivery standard often determine responsibility for renovation, and the headline figures alone are not enough to compare brands.",
+          "sources": [
+            "105"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Official process pages or promotional pages may use a location count that includes sites in development. As long as the actual number in operation cannot be confirmed, these figures cannot be placed in the same ranking chart as the period-end number of operating centers in financial reports. A signed location may still go through site selection, planning, financing, construction, licensing, and staff preparation, and it forms usable service supply only when it opens."
+        },
+        {
+          "type": "heading",
+          "text": "Ongoing Fees and Timing"
+        },
+        {
+          "type": "paragraph",
+          "text": "The cost page states a 4% royalty for the first six months and 7% thereafter; these are phased conditions and should be read together with marketing, technology, and other ongoing fees. The opening-period discount rate alone cannot be used to estimate all fees over the operating period. The official FAQ gives a typical range of 24 to 38 months from learning about the program to opening; this is the company’s description of the process, and is neither a guarantee nor the actual average timeline of all projects.",
+          "sources": [
+            "105"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Operating Analysis"
+        },
+        {
+          "type": "paragraph",
+          "text": "The following is an inference based on the model: a longer development process means that project risk does not arise only after the center opens. If regional wages, financing costs, and rents change during the planning period, the original budget may become outdated; if public Pre-K expands in the same region, the demand structure of classes for three- and four-year-olds may also change. Therefore, project approval time should be observed separately from the enrollment ramp-up after opening."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Lightbridge case helps readers understand that expanding the supply of care services involves real estate and organizational build-out, and that a franchise brand by itself is not immediately converted into usable places. This volume does not use the average revenue per center on its promotional pages, whose samples and years were not verified, and does not compare it with Goddard’s 2025 mature sample on that basis. Where there is no consistent definition, leaving a blank is more explanatory than drawing a ranking that looks precise."
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Teaching Strategies: Platformizing Curriculum, Assessment, and Professional Learning",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Product Mix"
+        },
+        {
+          "type": "paragraph",
+          "text": "Teaching Strategies’ role in the U.S. early childhood service chain is mainly to provide programs with educational content and related tools, rather than to operate a nationwide child care chain under the same name. Its product ecosystem involves The Creative Curriculum, GOLD, and family communication, professional learning, and implementation support. The SmartTeach platform connects curriculum, assessment, family engagement, and professional learning; the services the company sells differ by contract, and one product name cannot stand in for the entire product portfolio.",
+          "sources": [
+            "49",
+            "107"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Curriculum answers “how to organize learning experiences,” observation assessment answers “how to record and interpret children’s performance,” family communication helps exchange information, and professional learning supports educators in using the tools. They can work together but are not equivalent to one another. A center buying a curriculum does not mean it has bought all assessment modules; using a given assessment platform also does not mean daily activities must be supplied by the same curriculum vendor."
+        },
+        {
+          "type": "heading",
+          "text": "Characteristics of Platform Economics"
+        },
+        {
+          "type": "paragraph",
+          "text": "The following is an analysis of business structure: integrating multiple products can reduce duplicate data entry and connect teaching plans with child observations, and may also make it harder for customers to switch systems. So-called switching costs include migrating historical records, teacher training, data integration, and adjusting existing workflows, and are not limited to the subscription price. This shows that buyers need to look at contract and implementation costs, and cannot compare only first-year quotes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Likewise, a product being able to align with a state’s early learning standards only means that a correspondence can be established between content or indicators; it does not mean the state government endorses the company, does not mean a program already meets all licensing requirements, and does not prove that users’ classroom quality improves automatically. Official alignment documents are suitable for confirming the scope of the mapping, but judgments of effectiveness still require research design and evidence of on-site implementation.",
+          "sources": [
+            "107"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Connections Between Brands"
+        },
+        {
+          "type": "paragraph",
+          "text": "The official support portal for Goddard educators involves GOLD, The Creative Curriculum, and Tadpoles. This is an example of a relationship between companies’ educational tools; it is not evidence that Goddard is operated by Teaching Strategies. Tadpoles should appear at the product level and cannot be counted, together with the company it belongs to, as two independent groups.",
+          "sources": [
+            "107"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This kind of cross-brand relationship suggests that one center may appear at the same time on a curriculum vendor’s customer list, a software vendor’s customer cases, and a franchise system’s roster. Adding the three lists together would double count. To study industry supply, one should start from actual operating locations; to study vendor penetration, one needs each product’s customer and licensing measures."
+        },
+        {
+          "type": "heading",
+          "text": "Capital and Scale Information"
+        },
+        {
+          "type": "paragraph",
+          "text": "A transaction announcement of July 21, 2021 stated that KKR planned to acquire Teaching Strategies through its Core Investments strategy, with the terms not disclosed. This volume treats it as an announcement of that day and does not infer a valuation or a 2026 ownership percentage from it. The company’s official award announcement of July 2026 says its services reach 4.5 million children in more than eighty countries; this is a global, company-reported reach measure and cannot be taken as the de-duplicated total number of children in the United States or as national market share.",
+          "sources": [
+            "108",
+            "107"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Evidence Boundaries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Product names differ across time and versions. Research should state the curriculum version, applicable ages, research subjects, and implementation conditions; evidence for an older curriculum version does not necessarily cover all functions of a new digital platform. GOLD is an observation assessment tool and cannot be interpreted as a medical diagnosis. Company sales, ease of use for teachers, and child development outcomes each require different evidence, and platformization does not remove these boundaries."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Teachstone: Measurement and Training Built Around Teacher–Child Interaction",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Origins and Core Services"
+        },
+        {
+          "type": "paragraph",
+          "text": "Teachstone’s official materials state that the company was founded in 2008, and its core business revolves around CLASS measurement, observation, coaching, and professional learning. Compared with curriculum publishers, it places more emphasis on how interaction processes are observed and improved. CLASS is not a kindergarten, is not a teaching license, and is certainly not a tool for making medical or psychological diagnoses of children.",
+          "sources": [
+            "51",
+            "109"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The company provides observer training and certification, related materials, observation support, team or individual coaching, and educator learning. The product system distinguishes roles by user: administrators need to understand results and improvement arrangements, observers need to learn coding rules, coaches need to turn feedback into specific practice, and teachers need to put ideas into daily interactions.",
+          "sources": [
+            "109"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "There Is a Distance Between Measurement and Improvement"
+        },
+        {
+          "type": "paragraph",
+          "text": "Classroom observation can provide structured feedback, but measurement by itself does not automatically change teacher behavior. The following is an implementation analysis: if there is no preparation time, continuing feedback, or management support after an observation, the score may become merely an administrative record. Conversely, an increase in the number of training participants also does not prove that children’s developmental outcomes have improved. Four kinds of evidence need to be distinguished: tool reliability, training effects, changes in teacher practice, and child outcomes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Observation results are also related to the age version, observation setting, sampling arrangements, and observer consistency. A difference in scores at two points in time within the same institution should not be interpreted directly as an improvement or decline in quality before these conditions are checked. When publishing comparisons of centers externally, it is especially necessary to avoid mixing results from different periods, versions, and sampling methods."
+        },
+        {
+          "type": "heading",
+          "text": "Links to Public Quality Systems"
+        },
+        {
+          "type": "paragraph",
+          "text": "CLASS holds an important place in discussions of early education quality in the United States and in some public programs. Teachstone’s materials provide an entry to related explanations from the Office of Head Start, but the company page is not the regulatory text. Which version a program uses in a given period, how it samples, and how it handles scores should follow the applicable official policy and implementation guidance, and legal obligations cannot be determined from a vendor’s sales materials alone.",
+          "sources": [
+            "109"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The Difference Between Professional Learning and Credentials"
+        },
+        {
+          "type": "paragraph",
+          "text": "Teachstone sells CDA-related learning products, which does not mean the company grants the CDA credential. Course preparation, observer certification, state teaching licenses, and the CDA belong to different systems. Readers need to record the certificate name, the issuing body, the validity period, and the applicable role. Calling all training certificates the “American kindergarten teacher qualification certificate” would hide the multi-layered professional requirements in the United States.",
+          "sources": [
+            "109",
+            "60"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Significance for Company Research"
+        },
+        {
+          "type": "paragraph",
+          "text": "Teachstone shows that the early childhood industry has a market for professional services that is independent of center tuition. It builds its business around tools, training, and ongoing support, rather than collecting family care fees by operating centers. Its customer coverage, number of people trained, or number of certifications cannot be converted into national center market share. This volume does not disclose primary revenue or profit figures that were not obtained, nor does it treat its commercial success as proof of the educational effects of all versions of CLASS in all settings."
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "brightwheel: Extending an Operating System into Curriculum Services",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Customers and Workflow"
+        },
+        {
+          "type": "paragraph",
+          "text": "brightwheel mainly provides digital tools for early childhood operators and educators, covering work such as tuition and payments, enrollment, family communication, and staff and center management. Its official introduction mentions the founder Dave Vasen, but the research value goes beyond the founding story: the software brings attendance, billing, notices, and records that were once scattered into a single working environment, changing the center’s administrative processes.",
+          "sources": [
+            "52",
+            "110"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A software platform and a center’s operating entity need to be distinguished. A center using brightwheel does not mean brightwheel employs the teachers or bears the center’s licensing responsibility for care. Parents paying in the app also does not mean the software platform receives the full tuition as revenue; funds flowing through a platform and a company’s recognition of revenue are different questions."
+        },
+        {
+          "type": "heading",
+          "text": "From Management Software to a Curriculum Product"
+        },
+        {
+          "type": "paragraph",
+          "text": "Official materials confirm that Experience Curriculum has been incorporated into brightwheel’s product system, providing curriculum plans and physical learning materials for the infant, toddler, and preschool stages. This shows that its services have gone beyond simple billing and communication. It should be noted that the multi-year history of a curriculum product cannot be written directly as the founding year of the brightwheel company; the product’s origin, the brand’s history, and the company’s history are different timelines.",
+          "sources": [
+            "110"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The company’s pages also offer an entry to assessment tools and research materials. If the validity or effectiveness claims there are cited, one should go on to read the technical reports and check the participating children, ages, sample selection, research methods, and relationship to the company. This volume only confirms that the products and materials exist and does not directly transcribe customer cases or promotional language on the pages into general educational effects."
+        },
+        {
+          "type": "heading",
+          "text": "Fees and Operating Economics"
+        },
+        {
+          "type": "paragraph",
+          "text": "Software subscriptions, payment processing, curriculum materials, and value-added services may form different contract items. Specific fees depend on the version, processing channel, transaction type, and customer contract; a single public entry-level price cannot represent each center’s final cost. Before full contracts are available, this volume does not estimate payment take rates, revenue per customer, or group net profit."
+        },
+        {
+          "type": "paragraph",
+          "text": "The following is a business analysis: after financial records and parent communication are centralized, a center may reduce duplicated work; but migration must deal with historical accounts, family accounts, staff permissions, and data export. Whether working hours are saved depends on the original processes and the quality of implementation. Software being able to send invoices does not mean families can necessarily pay, nor does it mean the center meets all the reporting requirements of subsidy programs."
+        },
+        {
+          "type": "heading",
+          "text": "Data and Educational Responsibility"
+        },
+        {
+          "type": "paragraph",
+          "text": "Children’s photos, attendance, family contact information, and payment information involve different uses and permissions. When studying software companies, one should read the privacy terms, role permissions, and retention and export rules, and not use “digitalization” in a general way to stand in for data governance. Parents receiving more photos may improve the visibility of information, but the number of photos is not an indicator of the quality of teacher–child interaction."
+        },
+        {
+          "type": "paragraph",
+          "text": "This volume does not list its unverified total funding, valuation, or revenue. The number of software customers has also not been ranked against the center counts of directly operated groups. The representativeness of brightwheel lies in showing how the early childhood service chain extends from management tools to curriculum, materials, and observation records, and not in proving that one platform already controls the teaching activities of all its users."
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Procare: How to Read Early Childhood Software Acquisitions and Financial Disclosures",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Product Position"
+        },
+        {
+          "type": "paragraph",
+          "text": "Procare provides software services for child care operations, and its product materials cover work such as operations, attendance, family communication, and finance. Its purchasers are mainly centers or operating organizations, not people sending children into a center operated directly by Procare. Its business scale should be expressed in software and contract measures, and cannot be added to the number of early childhood centers.",
+          "sources": [
+            "111"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Completed Transactions and Forecasts Must Be Kept Separate"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roper Technologies’ SEC disclosure confirms that on February 26, 2024 it completed the acquisition of Genesis Ultimate Holding Co., the parent company related to Procare, with a net purchase price of $1.86 billion, on the basis stated in the disclosure of net of cash acquired and with related liabilities assumed. This figure is a transaction accounting disclosure and cannot be loosely relabeled as the company’s revenue, net assets, or a fully equivalent equity valuation for that year.",
+          "sources": [
+            "112"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The acquisition announcement of January 25, 2024 projected that, for the twelve months ending March 31, 2025, Procare would have revenue of about $260 million and EBITDA of about $95 million. These are forecasts made at the time of the transaction and cannot be written as results already achieved in 2024 or 2025. The forecast period is also not a calendar year. The data base table in this volume explicitly marks them as forecast, so that this nature is not lost in later reuse.",
+          "sources": [
+            "111"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Completed Transactions and Forecasts Must Be Kept Separate",
+          "columns": [
+            "Figure",
+            "Timing and nature",
+            "Questions it can answer",
+            "Questions it cannot answer"
+          ],
+          "rows": [
+            [
+              {
+                "text": "$1.86 billion"
+              },
+              {
+                "text": "Net purchase price disclosed for the acquisition completed in February 2024"
+              },
+              {
+                "text": "The public amount of that transaction"
+              },
+              {
+                "text": "Total annual spending by software customers"
+              }
+            ],
+            [
+              {
+                "text": "$260 million"
+              },
+              {
+                "text": "Revenue projected in the announcement for the next twelve months"
+              },
+              {
+                "text": "Management’s expected scale at the time of acquisition"
+              },
+              {
+                "text": "Actual audited revenue for 2025"
+              }
+            ],
+            [
+              {
+                "text": "$95 million"
+              },
+              {
+                "text": "Projected EBITDA for the same period"
+              },
+              {
+                "text": "Profitability measure expected at the time of acquisition"
+              },
+              {
+                "text": "Net income or free cash flow"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Based on the announcement’s forecasts, $1.86 billion divided by projected revenue is about 7.15 times, and divided by projected EBITDA about 19.58 times. This is only an arithmetic demonstration using two publicly disclosed measures; it is not a strictly comparable enterprise value multiple and offers no valuation advice; cash, liabilities, tax, and accounting bases would affect a more rigorous comparison.",
+          "sources": [
+            "111",
+            "112"
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "us-chart-e08",
+          "file": "e08.png",
+          "title": "Procare Actual Transaction Amount and Operating Forecasts in the Announcement",
+          "unit": "USD millions",
+          "period": "Acquisition closed February 2024. Forecasts cover the 12 months ended March 31, 2025.",
+          "text": "Acquisition announcement and SEC closing disclosure Transaction amount and the forecasts are kept separate in nature; the forecast period is not a calendar year and must not be changed into actual results.",
+          "sources": [
+            "111",
+            "112"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "A Group Segment Cannot Replace a Subsidiary’s Actual Statements"
+        },
+        {
+          "type": "paragraph",
+          "text": "Roper’s software segment includes other businesses, so the segment’s total revenue and profit cannot be attributed directly to Procare. That the software continues to operate after the acquisition does not mean a complete income statement will be separately disclosed for every period. Without later standalone disclosures, this volume leaves the actual revenue field blank and does not fill it with forecast values or parent-company segment figures."
+        },
+        {
+          "type": "heading",
+          "text": "Business Mechanism and Direction of Observation"
+        },
+        {
+          "type": "paragraph",
+          "text": "The following is an analysis: billing, attendance, and parent accounts are part of a center’s continuous operating process, and system stability, accounting consistency, and migration costs affect customer relationships. This kind of business differs from relying on one-time equipment sales, but the durability of revenue still depends on contracts, customer retention, and product services, and cannot be presumed from the word “software” alone."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Procare case also has meaning at the industry level: early childhood infrastructure can be acquired by broader software groups, and capital entering the field is not limited to center chains. In observing such transactions, one should also pay attention to ownership, product roadmap, customer service, and data arrangements. A large transaction amount does not prove that curriculum effects, teacher wages, or family affordability have improved to the same degree."
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Lakeshore Learning: From Selling Materials to Delivering Entire Classrooms",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Product Boundaries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lakeshore’s official product system includes teaching materials, furniture, and activity- and space-related resources, with services covering settings from early education through elementary school. Therefore, the company’s total business cannot all be classified as procurement for care of ages zero to five. Retail purchases by parents, personal purchases by teachers, and centralized institutional procurement may also have different prices, delivery terms, and payment conditions.",
+          "sources": [
+            "113"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The company’s official history video, released in 2013, traces its beginning to 1954, when Ethelyn Kaplan opened a supply store. This historical material can support the narrative of its beginning, but cannot be used to prove the ownership structure in 2026 or the current number of stores. If the statement of “family-owned” in the history video is to be used at the present time, updated evidence must be obtained; this volume makes no judgment about current ownership on that basis.",
+          "sources": [
+            "114"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Whole-Space Services"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Complete Classrooms service page puts design, delivery, and installation in one process: understanding the space and budget, recommending furniture and materials and producing a three-dimensional layout, then delivery, assembly, and setup. The free service described is subject to order and terms conditions, and cannot be understood as free for purchases of any size, nor does it mean the design service guarantees obtaining local permits.",
+          "sources": [
+            "113"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The commercial role of this model is not only to broaden the product catalog. The following is an analysis: a new center or an expansion project needs to coordinate furniture dimensions, activity zones, storage, age appropriateness, and delivery schedules; a whole-space package can reduce the work of customers buying and arranging separately, while the supplier may obtain a more complete purchase order than single-item retail. But the final cost is still affected by goods, freight, installation scope, and schedule."
+        },
+        {
+          "type": "heading",
+          "text": "The Relationship Between Educational Environment and Hardware"
+        },
+        {
+          "type": "paragraph",
+          "text": "Furniture and materials can provide conditions for play, exploration, and daily care, but cannot replace teacher interaction. A classroom rich in materials may also fail to work because of the way it is used, its traffic flow, or children’s access. Procurement research should distinguish safety compliance, durability, age appropriateness, cleanability, and actual use, and not treat renovation photos as a quality assessment."
+        },
+        {
+          "type": "paragraph",
+          "text": "The official page’s statements on alignment with licensing and learning standards show how the company positions its product solutions; whether state and local requirements are ultimately met still requires checking the rules and approvals where the project is located. A product being suited to an age group also does not mean one can ignore the abilities, activity styles, or accessibility needs of specific children."
+        },
+        {
+          "type": "heading",
+          "text": "The Value of Supply Chain Research"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lakeshore brings out the physical procurement and space investment in early childhood spending; these expenses usually do not appear at the center of descriptions of chain tuition, yet they affect new openings, renovations, and everyday replenishment. Studying its industry position should focus on customer types, product delivery, and project structure; without public segment financials, no U.S. child care market share is estimated."
+        },
+        {
+          "type": "paragraph",
+          "text": "The founder’s surname in the company name is similar to the brand of Kaplan Early Learning, but identical names are not evidence of an ownership relationship. This volume studies the two as different companies, does not merge their sales or histories, and does not confuse either with other education and training companies of the same name."
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Kaplan Early Learning: A Combination of Materials, Curriculum, and Professional Support",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Keeping Two Histories Clearly Apart"
+        },
+        {
+          "type": "paragraph",
+          "text": "Kaplan’s official introduction traces its family-run beginning to 1951: Leon and Renee Kaplan opened a toy store in Greensboro, North Carolina, and later moved to Winston-Salem; in 1968 they founded Kaplan School Supply, which later grew into Kaplan Early Learning Company. Therefore 1951 is the history of the early store and 1968 is a corporate development milestone of the school supply business; one should not keep just one number without explaining its meaning.",
+          "sources": [
+            "115"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This company is a supplier of early childhood resources and services, and just because the name Kaplan is the same as an adult-education brand, it should not be regarded as the early childhood department of a test-preparation company. This volume uses its full English name to reduce confusion, and does not presume that it has the same controlling ownership as Lakeshore based on similar names."
+        },
+        {
+          "type": "heading",
+          "text": "Product and Service Mix"
+        },
+        {
+          "type": "paragraph",
+          "text": "The official catalog includes furniture, outdoor learning, infant and toddler materials, curriculum, assessment products, professional books, and learning services, and offers entry points for space planning, design, and delivery. Learn Every Day and Connect4Learning appear in the curriculum catalog; ASQ, CLASS, DECA, LAP, and others appear in assessment- or screening-related catalogs. Selling a given tool does not mean owning all of its intellectual property, nor does it mean that Kaplan is responsible for certification or diagnosis with that tool.",
+          "sources": [
+            "115"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "The Operating Logic of the Procurement Mix"
+        },
+        {
+          "type": "paragraph",
+          "text": "The following is an analysis: curriculum, materials, and space planning can jointly influence procurement. If a program adopts a specific curriculum, it may need corresponding learning materials; if a new activity area is built, furniture and supporting resources may be bought at the same time. This lets a supplier build customer relationships through implementation support and not just unit prices, but whether bundling obligations arise should be confirmed from the contract and cannot be presumed from the catalog alone."
+        },
+        {
+          "type": "paragraph",
+          "text": "For institutions that use public funds, a supplier’s catalog does not automatically determine whether costs are reimbursable. Procurement procedures, allowable costs, bidding requirements, and record retention are determined by the rules of the applicable program. That a company appears on a public-sector procurement portal also cannot be interpreted as all its goods having been certified by the government for educational effect."
+        },
+        {
+          "type": "heading",
+          "text": "Layers of Educational Evidence"
+        },
+        {
+          "type": "paragraph",
+          "text": "Curriculum, developmental screening, classroom interaction observation, and space environment tools serve different purposes. Selling screening tools such as ASQ alongside CLASS classroom observation does not remove the differences between them in subjects and purposes. In studying a product, one should return to the developer and technical documents and distinguish screening, progress records, classroom measurement, and diagnosis. Vendor training can help with use but cannot replace qualified professional judgment."
+        },
+        {
+          "type": "heading",
+          "text": "Scale and Information Boundaries"
+        },
+        {
+          "type": "paragraph",
+          "text": "Official descriptions of international services and growth can show the reach of its business, but without a consistent period and denominator they cannot be converted into U.S. market share. This volume does not list unverified revenue, profit, total customers, or equity valuation. The importance of its case lies in showing that the U.S. early childhood supply chain is not just retail of desks, chairs, and toys, but also includes overlapping businesses such as curriculum resources, distribution of assessment tools, space services, and educator support."
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "title": "A Side-by-Side Comparison of the Fifteen Core Companies",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "A Side-by-Side Comparison of the Fifteen Core Companies",
+          "columns": [
+            "Company",
+            "Main revenue logic",
+            "Relationship to on-site teaching",
+            "Quantitative evidence obtained",
+            "Main gaps in public information"
+          ],
+          "rows": [
+            [
+              {
+                "text": "KinderCare"
+              },
+              {
+                "text": "Group-operated care and school-age services"
+              },
+              {
+                "text": "Direct operation"
+              },
+              {
+                "text": "Q2 2026 group financials and location counts"
+              },
+              {
+                "text": "Single-center results and all state-level details"
+              }
+            ],
+            [
+              {
+                "text": "Bright Horizons"
+              },
+              {
+                "text": "Centers, backup care, and educational support"
+              },
+              {
+                "text": "Direct operation and network organization coexist"
+              },
+              {
+                "text": "2025 global segment financials"
+              },
+              {
+                "text": "A separate U.S. early childhood measure"
+              }
+            ],
+            [
+              {
+                "text": "Learning Care Group"
+              },
+              {
+                "text": "Multi-brand center operations"
+              },
+              {
+                "text": "Group management and brand implementation"
+              },
+              {
+                "text": "Descriptions of geography, ages, and brands"
+              },
+              {
+                "text": "Complete public income statement on the same basis"
+              }
+            ],
+            [
+              {
+                "text": "Cadence"
+              },
+              {
+                "text": "Multi-brand private education operations"
+              },
+              {
+                "text": "Centers, elementary schools, and others"
+              },
+              {
+                "text": "Website scale lower bound and transaction announcement"
+              },
+              {
+                "text": "Financials on a pure early childhood basis"
+              }
+            ],
+            [
+              {
+                "text": "Goddard"
+              },
+              {
+                "text": "Franchise royalties and related contracts"
+              },
+              {
+                "text": "Headquarters support, local franchisee operation"
+              },
+              {
+                "text": "2026 FDD and mature-center operating table"
+              },
+              {
+                "text": "Actual future results for new franchisees"
+              }
+            ],
+            [
+              {
+                "text": "Primrose"
+              },
+              {
+                "text": "Franchise system and related services"
+              },
+              {
+                "text": "Brand curriculum and local implementation"
+              },
+              {
+                "text": "Official approximate investment scenarios"
+              },
+              {
+                "text": "Operating sample from a complete current FDD"
+              }
+            ],
+            [
+              {
+                "text": "Kiddie Academy"
+              },
+              {
+                "text": "Franchise system and related services"
+              },
+              {
+                "text": "Curriculum brand and local operation"
+              },
+              {
+                "text": "Official qualification thresholds and history"
+              },
+              {
+                "text": "Complete project investment and profit distribution"
+              }
+            ],
+            [
+              {
+                "text": "TLE"
+              },
+              {
+                "text": "Franchise and related brand services"
+              },
+              {
+                "text": "L.E.A.P. and local operation"
+              },
+              {
+                "text": "Official approximate fees"
+              },
+              {
+                "text": "Verification against the complete FDD for the corresponding scenario"
+              }
+            ],
+            [
+              {
+                "text": "Lightbridge"
+              },
+              {
+                "text": "Franchise and related support"
+              },
+              {
+                "text": "Brand support and local operation"
+              },
+              {
+                "text": "Official investment and ongoing fees page"
+              },
+              {
+                "text": "Development pipeline and a breakdown of opening locations"
+              }
+            ],
+            [
+              {
+                "text": "Teaching Strategies"
+              },
+              {
+                "text": "Curriculum, platform, assessment, and training"
+              },
+              {
+                "text": "Providing content and implementation tools"
+              },
+              {
+                "text": "Product relationships and historical transaction announcements"
+              },
+              {
+                "text": "U.S. independent customers and financials"
+              }
+            ],
+            [
+              {
+                "text": "Teachstone"
+              },
+              {
+                "text": "Observation tools, certification, and training"
+              },
+              {
+                "text": "Measurement and professional support"
+              },
+              {
+                "text": "Product, version, and company history"
+              },
+              {
+                "text": "Operating financials on the same basis"
+              }
+            ],
+            [
+              {
+                "text": "brightwheel"
+              },
+              {
+                "text": "Software and related service products"
+              },
+              {
+                "text": "Management tools extending into curriculum"
+              },
+              {
+                "text": "Product portfolio"
+              },
+              {
+                "text": "Audited revenue and customer measures"
+              }
+            ],
+            [
+              {
+                "text": "Procare"
+              },
+              {
+                "text": "Early childhood operating software"
+              },
+              {
+                "text": "Supports operating processes"
+              },
+              {
+                "text": "Completed transaction amount and explicit forecasts"
+              },
+              {
+                "text": "Independent actual financial disclosures"
+              }
+            ],
+            [
+              {
+                "text": "Lakeshore"
+              },
+              {
+                "text": "Materials, furniture, and space projects"
+              },
+              {
+                "text": "Provides environment and physical resources"
+              },
+              {
+                "text": "Official products and delivery process"
+              },
+              {
+                "text": "Breakdown of revenue for ages zero to five"
+              }
+            ],
+            [
+              {
+                "text": "Kaplan Early Learning"
+              },
+              {
+                "text": "Materials, curriculum, and support services"
+              },
+              {
+                "text": "Provides resources, tools, and space support"
+              },
+              {
+                "text": "Official history and product catalog"
+              },
+              {
+                "text": "Segment financials on the same basis"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This table compares business and evidence structures and cannot be used to select the “best kindergarten.” It is especially worth noting that parents’ service experience, teachers’ working conditions, company revenue, and child development are different dimensions of evaluation. Strength in one dimension cannot automatically be carried over to another."
+        },
+        {
+          "type": "figure",
+          "id": "us-chart-e05",
+          "file": "e05.png",
+          "title": "Role Matrix of the Fifteen Companies in the Service Chain",
+          "unit": "Qualitative main roles",
+          "period": "Report checked October 16, 2026",
+          "text": "Company official materials and this volume’s classification Qualitative main roles; not exhaustive business, not market share, not an educational quality score.",
+          "sources": [
+            "42",
+            "43",
+            "44",
+            "99",
+            "100",
+            "101",
+            "102",
+            "103",
+            "104",
+            "105",
+            "107",
+            "109",
+            "110",
+            "111",
+            "113",
+            "115"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "title": "A Relationship Map of Companies, Brands, Products, and Tools",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "A Relationship Map of Companies, Brands, Products, and Tools",
+          "columns": [
+            "Name",
+            "Level in this volume",
+            "Confirmed relationship or nature",
+            "Treatment that should not be applied"
+          ],
+          "rows": [
+            [
+              {
+                "text": "La Petite Academy, Childtime, Tutor Time, etc."
+              },
+              {
+                "text": "Center brands"
+              },
+              {
+                "text": "Part of the LCG brand portfolio"
+              },
+              {
+                "text": "Adding them to the parent group as an independent group scale"
+              }
+            ],
+            [
+              {
+                "text": "GOLD"
+              },
+              {
+                "text": "Assessment product"
+              },
+              {
+                "text": "Teaching Strategies product ecosystem"
+              },
+              {
+                "text": "Treating it as a chain company with company-operated centers"
+              }
+            ],
+            [
+              {
+                "text": "The Creative Curriculum"
+              },
+              {
+                "text": "Curriculum brand"
+              },
+              {
+                "text": "Teaching Strategies product ecosystem"
+              },
+              {
+                "text": "Treating institutions that use the curriculum as directly operated outlets"
+              }
+            ],
+            [
+              {
+                "text": "Tadpoles"
+              },
+              {
+                "text": "Family and operations-related product"
+              },
+              {
+                "text": "Teaching Strategies product ecosystem"
+              },
+              {
+                "text": "Counting it again together with the company it belongs to"
+              }
+            ],
+            [
+              {
+                "text": "SmartTeach"
+              },
+              {
+                "text": "Platform"
+              },
+              {
+                "text": "Connects multiple Teaching Strategies product functions"
+              },
+              {
+                "text": "Treating it as another center group"
+              }
+            ],
+            [
+              {
+                "text": "CLASS"
+              },
+              {
+                "text": "Observation framework and related tools"
+              },
+              {
+                "text": "Teachstone core service system"
+              },
+              {
+                "text": "Treating it as a child diagnosis or a state teaching license"
+              }
+            ],
+            [
+              {
+                "text": "Experience Curriculum"
+              },
+              {
+                "text": "Curriculum product"
+              },
+              {
+                "text": "Already incorporated into brightwheel’s product system"
+              },
+              {
+                "text": "Using the curriculum’s history directly as the software company’s history"
+              }
+            ],
+            [
+              {
+                "text": "Life Essentials"
+              },
+              {
+                "text": "Educational philosophy and curriculum brand"
+              },
+              {
+                "text": "Kiddie Academy brand system"
+              },
+              {
+                "text": "Treating it as an independently operated group"
+              }
+            ],
+            [
+              {
+                "text": "Balanced Learning"
+              },
+              {
+                "text": "Curriculum brand"
+              },
+              {
+                "text": "Primrose brand system"
+              },
+              {
+                "text": "Treating the company’s philosophy directly as an independent effectiveness conclusion"
+              }
+            ],
+            [
+              {
+                "text": "L.E.A.P."
+              },
+              {
+                "text": "Curriculum brand"
+              },
+              {
+                "text": "TLE brand system"
+              },
+              {
+                "text": "Adding it separately to the TLE location count"
+              }
+            ],
+            [
+              {
+                "text": "Complete Classrooms"
+              },
+              {
+                "text": "Space and delivery service brand"
+              },
+              {
+                "text": "Lakeshore service system"
+              },
+              {
+                "text": "Treating it as another retail group"
+              }
+            ],
+            [
+              {
+                "text": "Learn Every Day、Connect4Learning"
+              },
+              {
+                "text": "Curriculum catalog item"
+              },
+              {
+                "text": "Listed in the Kaplan product portfolio"
+              },
+              {
+                "text": "Inferring that all products in the catalog are its exclusive intellectual property"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The map shows the functions and product relationships confirmed in the relevant official materials; it is not a complete legal-entity structure. Where there are no explicit documents, legal entities, ownership percentages, and trademark ownership are not filled in here on our own.",
+          "sources": [
+            "44",
+            "102",
+            "103",
+            "104",
+            "107",
+            "109",
+            "110",
+            "113",
+            "115"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The U.S. industry also includes a large number of independent centers, family child care providers, religious institutions, nonprofit service organizations, and school systems, and fifteen companies cannot cover the entire supply. HighScope was discussed in an earlier volume as a nonprofit research and curriculum organization, and should not be listed as an ordinary for-profit chain merely because it has curriculum products. Public Head Start grantee agencies also cannot be uniformly treated as a single commercial company.",
+          "sources": [
+            "83",
+            "79"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What this volume expands is the depth of interpretation of typical commercial actors and their service chains; it does not take a list of well-known companies as the full picture of the industry. The earlier seven volumes on public programs, family child care, low-income services, and state-level systems remain a necessary part of understanding the environment in which these companies operate."
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "title": "Five Business Chains in the Industry, Seen Through Company Cases",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The Family Payment Chain"
+        },
+        {
+          "type": "paragraph",
+          "text": "Families pay care fees to the center under a contract; if the center belongs to a franchise system, the franchisee in turn pays the corresponding fees to the headquarters. If digital payment tools are used, some of the money passes through a payment process, but total transaction volume cannot be equated with a software company’s revenue. When studying family affordability, one should look at families’ net spending; when studying center operations, one should look at its confirmable revenue and costs. The two cannot be replaced by a single brand’s list price."
+        },
+        {
+          "type": "heading",
+          "text": "The Real Estate and Capital Chain"
+        },
+        {
+          "type": "paragraph",
+          "text": "Developers, landlords, center operators, franchisees, and lenders may be different parties. Who funds the real estate determines how the initial investment table is presented, but does not eliminate the cost of using the building. Leasing and buying need to be discussed under the same holding period, financing, and responsibility conditions, and one cannot compare only the amount of cash before opening. Figure E04 is limited to three scenarios disclosed by the same brand and does not rank different brands."
+        },
+        {
+          "type": "heading",
+          "text": "The Educational Content Chain"
+        },
+        {
+          "type": "paragraph",
+          "text": "A center brand can have its own curriculum expression, and can also use external curricula, observation tools, and professional learning. Content licensing provides resources, teacher implementation forms actual experience, and child outcomes need independent measurement. Information can be lost at every link in this chain: resources purchased are not necessarily fully used, training completed does not necessarily change interactions, and more records do not necessarily reduce teachers’ burden."
+        },
+        {
+          "type": "heading",
+          "text": "The Operating Information Chain"
+        },
+        {
+          "type": "paragraph",
+          "text": "Enrollment, attendance, family accounts, billing, and staff records can be connected through software. For companies, standardized information may support multi-center management; for parents, the visibility of information may improve. But permissions, data accuracy, export, and system migration still need governance. The more data a platform connects, the more it needs to be clear who controls which records, rather than treating software use itself as proof of compliance."
+        },
+        {
+          "type": "heading",
+          "text": "The Public Funding Chain"
+        },
+        {
+          "type": "paragraph",
+          "text": "A center may face sources such as family tuition, subsidies, state Pre-K, and employer payments at the same time, each with its own eligibility, record, and settlement requirements. That the group a company belongs to accepts a certain type of funding does not prove that all its brands and all its locations take part in the same program. Industry research needs to match operating locations, program contracts, and funding flows, instead of calling group revenue uniformly private tuition."
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "title": "Why Company Growth, Profitability, and Quality Need to Be Evaluated Separately",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Scale Indicators"
+        },
+        {
+          "type": "paragraph",
+          "text": "Directly operated outlets, franchised outlets, school-based sites, signed locations pending development, and software customer locations can all express a kind of scale, but with different meanings. Global centers and U.S. centers cannot be mixed; capacity and actual enrollment cannot be mixed; cumulative annual service counts and de-duplicated children cannot be mixed. Leaving blanks in a table does not hinder understanding of a company, while an erroneous common ranking would instead hide the business model."
+        },
+        {
+          "type": "heading",
+          "text": "Financial Indicators"
+        },
+        {
+          "type": "paragraph",
+          "text": "Revenue growth may come from price increases, newly opened locations, acquisitions, more children, service extensions, or changes in accounting basis. Operating income, EBITDA, adjusted EBITDA, and cash flow each have their uses and cannot be substituted for one another across companies. The EBITDA of the Goddard franchise-center sample and the operating margin of the Bright Horizons group differ in denominator, cost scope, and organizational level, so this volume does not put the two side by side into a profitability ranking."
+        },
+        {
+          "type": "heading",
+          "text": "Quality Indicators"
+        },
+        {
+          "type": "paragraph",
+          "text": "A license indicates a regulatory status that meets minimum requirements, accreditation reflects specific standards, CLASS focuses on particular dimensions of interaction, and child development assessment reflects another kind of performance. Brand recognition, capital transactions, digital platform coverage, and curriculum awards cannot replace this evidence. Comparing the educational quality of centers requires consistent tools, applicable versions, observation methods, and samples, and not scoring by group size."
+        },
+        {
+          "type": "heading",
+          "text": "Workforce Indicators"
+        },
+        {
+          "type": "paragraph",
+          "text": "Wages, hours, benefits, turnover, vacancies, and training opportunities jointly affect teachers’ working conditions. A group’s average wage, if not broken down by region, role, and hours, cannot be compared directly with another company’s. A high cost share also does not necessarily mean wage levels are high, because a decline in occupancy raises labor as a share of revenue; higher revenue per unit may also change the ratio without changing teacher pay."
+        },
+        {
+          "type": "heading",
+          "text": "Accessibility Indicators"
+        },
+        {
+          "type": "paragraph",
+          "text": "Expansion does not necessarily improve supply in the areas with the greatest shortage. A new center may land in a high-income community, or may replace an existing center; employer benefits may increase access for some employees while failing to reach families in informal employment. Location, age, price, subsidy participation, and opening hours must be observed in combination to judge whether company growth is accompanied by broader availability of services."
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Notes on Data Use and a Verifiable Base Table",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The data newly added in this volume retain the source number, statistical period, organizational level, unit, and nature of the fact. The Goddard historical table is an annual mature sample and is not called a same-store series; the 2025 cost chart is recalculated from the amounts and does not copy original percentages that cannot be directly checked. The Procare table separates the actual transaction amount from the announced forecasts into different records. All Bright Horizons segment figures are explicitly marked as global.",
+          "sources": [
+            "99",
+            "111",
+            "112",
+            "43"
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Notes on Data Use and a Verifiable Base Table",
+          "columns": [
+            "Base Table",
+            "Key fields",
+            "Inferences that should not be made"
+          ],
+          "rows": [
+            [
+              {
+                "text": "enterprise_goddard_history.csv"
+              },
+              {
+                "text": "Year, sample size, mean and median revenue, EBITDA"
+              },
+              {
+                "text": "Actual same-center growth, guaranteed returns for new centers"
+              }
+            ],
+            [
+              {
+                "text": "enterprise_goddard_cost_2025.csv"
+              },
+              {
+                "text": "Average amounts, recalculated share of revenue"
+              },
+              {
+                "text": "Assuming the different percentages in the original table are on the same basis"
+              }
+            ],
+            [
+              {
+                "text": "enterprise_goddard_investment.csv"
+              },
+              {
+                "text": "Three real estate scenarios, ranges, USD"
+              },
+              {
+                "text": "Simply taking the midpoint as a typical national investment"
+              }
+            ],
+            [
+              {
+                "text": "enterprise_bfam_structure_2025.csv"
+              },
+              {
+                "text": "Global segment revenue and operating income"
+              },
+              {
+                "text": "U.S. early childhood market share"
+              }
+            ],
+            [
+              {
+                "text": "enterprise_procare_transaction.csv"
+              },
+              {
+                "text": "Transaction amount, forecast revenue, forecast EBITDA"
+              },
+              {
+                "text": "Changing a forecast into actual revenue"
+              }
+            ],
+            [
+              {
+                "text": "enterprise_company_directory.json"
+              },
+              {
+                "text": "Company types, products, evidence, and gaps"
+              },
+              {
+                "text": "A list of companies equals the whole industry supply"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "us-chart-e06",
+          "file": "e06.png",
+          "title": "Goddard 2025 operating sample screening",
+          "unit": "Number of schools",
+          "period": "Year ended December 31, 2025",
+          "text": "2026 FDD Item 19 Year-end 665 schools = 628 mature + 37 new; 8 of the 628 mature schools lack data. One more school closed during the year and is not in the year-end basis.",
+          "sources": [
+            "99"
+          ]
+        },
+        {
+          "type": "figure",
+          "id": "us-chart-e07",
+          "file": "e07.png",
+          "title": "Different samples behind Primrose’s 2025 promoted results",
+          "unit": "Number of schools and USD per school",
+          "period": "2025 figures, 2026 franchise disclosure",
+          "text": "Footnote to the FDD on the official 2026 franchise page Not a system-wide average; not the same group of schools; the two average amounts must not be divided to get a profit margin.",
+          "sources": [
+            "102"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "All the new charts are research figures recreated from public materials and do not copy company promotional images. The figures state the organizational level and time, and do not draw company-scale figures that cannot be made consistent into a single overall ranking. In future updates, the old statistical periods should be retained so that real operating changes can be distinguished from page updates, sample replacement, and changes in measures."
+        },
+        {
+          "type": "paragraph",
+          "text": "Readers can enter from the company profiles through four perspectives, operations, curriculum, software, and supply chain, and then combine them with the earlier seven volumes on public programs, family needs, and regional systems. What results is a traceable company study, not a mere brand encyclopedia or franchise-recruitment brochure. For profit, valuation, and educational effects for which there is no primary evidence, the profiles state clearly the scope of what can currently be answered."
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Verifiable Milestones and Timeline",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This timeline retains the nature of each event, and in particular distinguishes company origins, announcements of acquisition agreements, completion of closing, and the history of curriculum products. It does not use one company’s history to stand in for the evolution of the whole industry, nor does it treat the day of an announcement as the transaction already being complete."
+        },
+        {
+          "type": "table",
+          "title": "Verifiable Milestones and Timeline",
+          "columns": [
+            "Date",
+            "Party",
+            "Milestone",
+            "Evidence and interpretation"
+          ],
+          "rows": [
+            [
+              {
+                "text": "1951"
+              },
+              {
+                "text": "Early family business of Kaplan Early Learning"
+              },
+              {
+                "text": "Leon and Renee Kaplan open a toy store"
+              },
+              {
+                "text": "History of the early store; not the same as the 1968 start of the school supply business",
+                "sources": [
+                  "115"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "1954"
+              },
+              {
+                "text": "Lakeshore"
+              },
+              {
+                "text": "Founding date as stated in official historical materials"
+              },
+              {
+                "text": "Based on the 2013 official history video; current ownership is not determined from it",
+                "sources": [
+                  "114"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "1968"
+              },
+              {
+                "text": "Kaplan School Supply"
+              },
+              {
+                "text": "School supply business established"
+              },
+              {
+                "text": "Later grew into Kaplan Early Learning",
+                "sources": [
+                  "115"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "1981"
+              },
+              {
+                "text": "Kiddie Academy"
+              },
+              {
+                "text": "First center in Baltimore County"
+              },
+              {
+                "text": "Company’s official timeline",
+                "sources": [
+                  "103"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "2002"
+              },
+              {
+                "text": "The Learning Experience"
+              },
+              {
+                "text": "Founding year stated in current official materials"
+              },
+              {
+                "text": "The unverified external claim of 1980 is not carried over",
+                "sources": [
+                  "104"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "2008"
+              },
+              {
+                "text": "Teachstone"
+              },
+              {
+                "text": "Company founded"
+              },
+              {
+                "text": "Company’s self-reported history; does not mean CLASS research only began then",
+                "sources": [
+                  "109"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "May 5, 2014"
+              },
+              {
+                "text": "Learning Care Group"
+              },
+              {
+                "text": "American Securities completes acquisition announcement"
+              },
+              {
+                "text": "Completed transaction; the current ownership percentage is not inferred",
+                "sources": [
+                  "100"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "February 12, 2020"
+              },
+              {
+                "text": "Cadence"
+              },
+              {
+                "text": "Announcement of proposed acquisition by Apax-related funds"
+              },
+              {
+                "text": "Agreement announcement; expected closing is not written as verified completion",
+                "sources": [
+                  "101"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "July 21, 2021"
+              },
+              {
+                "text": "Teaching Strategies"
+              },
+              {
+                "text": "KKR announcement of proposed acquisition"
+              },
+              {
+                "text": "Terms not disclosed; no valuation is inferred",
+                "sources": [
+                  "108"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "January 25, 2024"
+              },
+              {
+                "text": "Procare"
+              },
+              {
+                "text": "Roper announces the acquisition agreement"
+              },
+              {
+                "text": "Operating forecasts for the next twelve months announced at the same time",
+                "sources": [
+                  "111"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "February 26, 2024"
+              },
+              {
+                "text": "Procare"
+              },
+              {
+                "text": "Acquisition completed"
+              },
+              {
+                "text": "SEC later disclosure confirms completion and purchase price",
+                "sources": [
+                  "112"
+                ]
+              }
+            ],
+            [
+              {
+                "text": "April 30, 2026"
+              },
+              {
+                "text": "Goddard"
+              },
+              {
+                "text": "FDD date used in this volume"
+              },
+              {
+                "text": "Contains operating data for mature franchise centers for 2025 and earlier",
+                "sources": [
+                  "99"
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Public materials can form milestones in operations and capital development, but cannot be used to fill in all the intervening years. If long-term expansion speed is to be analyzed, one must obtain year-by-year operating locations, openings and closures, acquisitions, and sample data on the same basis, and cannot substitute straight-line interpolation between a few announcements."
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "42": {
+      "title": "KinderCare SEC Filing · Second Quarter 2026 Financial Results",
+      "note": "Company disclosure, August 13, 2026",
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/1873529/000119312526349267/klc-ex99_1.htm"
+      ]
+    },
+    "43": {
+      "title": "Bright Horizons Investor Relations · Fourth Quarter and Full Year 2025 Financial Results",
+      "note": "Company disclosure, February 12, 2026",
+      "urls": [
+        "https://investors.brighthorizons.com/news-releases/news-release-details/bright-horizons-family-solutions-reports-financial-results-4"
+      ]
+    },
+    "44": {
+      "title": "Learning Care Group · About and Our Brands",
+      "note": "Company website; scale statements differ across pages",
+      "urls": [
+        "https://www.learningcare.com/about-us/",
+        "https://www.learningcare.com/about-us/find-a-school/",
+        "https://www.learningcare.com/brands/"
+      ]
+    },
+    "49": {
+      "title": "Teaching Strategies · Early Childhood Education Solutions",
+      "note": "Vendor website; curriculum, assessment, and training products",
+      "urls": [
+        "https://teachingstrategies.com/",
+        "https://teachingstrategies.com/solution/preschool/"
+      ]
+    },
+    "51": {
+      "title": "Teachstone · CLASS Foundations for Teachers",
+      "note": "Website of the assessment and training provider",
+      "urls": [
+        "https://teachstone.com/class-foundations-for-teachers/",
+        "https://teachstone.com/class-1/"
+      ]
+    },
+    "52": {
+      "title": "brightwheel · Childcare Management Software",
+      "note": "Vendor website; center management features",
+      "urls": [
+        "https://mybrightwheel.com/",
+        "https://mybrightwheel.com/childcare-centers/billing/"
+      ]
+    },
+    "60": {
+      "title": "Council for Professional Recognition · CDA FAQs and Credentialing Process",
+      "note": "Professional credentialing body materials",
+      "urls": [
+        "https://www.cdacouncil.org/en/faqs/",
+        "https://www.cdacouncil.org/wp-content/uploads/2024/04/ENG_CDA-Process-Overview-Flyer_April-2024.pdf"
+      ]
+    },
+    "79": {
+      "title": "Office of Head Start · Program Facts FY2024",
+      "note": "Funded slots and annual cumulative program participants are explained separately",
+      "urls": [
+        "https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2024"
+      ]
+    },
+    "83": {
+      "title": "HighScope · Perry Preschool Study",
+      "note": "Historical experiment with 123 children",
+      "urls": [
+        "https://highscope.org/project/perry-preschool-study/"
+      ]
+    },
+    "99": {
+      "title": "Goddard Systems · 2026 Franchise Disclosure Document 2026-04-30",
+      "note": "Complete FDD; Item 7 investment and Item 19 unaudited franchise operating data",
+      "urls": [
+        "https://goddardschoolfranchise.com/hubfs/Goddard%20-%202026%20FDD%204-30-26.pdf"
+      ]
+    },
+    "100": {
+      "title": "Learning Care Group / American Securities · Group structure and historical capital transactions",
+      "note": "Primary announcements from the company and the investor; historical transactions do not represent the current ownership percentage",
+      "urls": [
+        "https://www.american-securities.com/companies/learning-care/",
+        "https://www.learningcare.com/news/american-securities-completes-acquisition-of-learning-care-group/",
+        "https://www.american-securities.com/news/press-release/psp-investments-makes-significant-investment-in-learning-care-group-in-partnership-with-american-securities/"
+      ]
+    },
+    "101": {
+      "title": "Cadence Education / Apax · Group introduction and the 2020 proposed acquisition announcement",
+      "note": "Lower bound of scale on the company website; investor transaction announcement",
+      "urls": [
+        "https://www.cadence-education.com/about-us/",
+        "https://www.apax.com/news-views/funds-advised-by-apax-partners-to-acquire-cadence-education-from-funds-advised-by-morgan-stanley-capital-partners/"
+      ]
+    },
+    "102": {
+      "title": "Primrose Schools · Franchise, education, and educator materials",
+      "note": "Official pages; the FDD performance footnote is a screened sample; complete FDD not obtained",
+      "urls": [
+        "https://www.primroseschools.com/franchising",
+        "https://www.primroseschools.com/education",
+        "https://www.primroseschools.com/stories-resources/for-educators/balanced-learning-benefits-teachers"
+      ]
+    },
+    "103": {
+      "title": "Kiddie Academy · History, curriculum, franchise qualifications, and operating roles",
+      "note": "Company website; qualification thresholds are not the full project investment",
+      "urls": [
+        "https://kiddieacademy.com/about-us/",
+        "https://kiddieacademy.com/about-us/timeline/",
+        "https://kiddieacademy.com/franchising/qualification-requirements/",
+        "https://kiddieacademy.com/franchising/faq/"
+      ]
+    },
+    "104": {
+      "title": "The Learning Experience · Current brand history, franchise, and curriculum information",
+      "note": "Company website approximate fees; mixed measure of openings and development",
+      "urls": [
+        "https://thelearningexperience.com/franchise/",
+        "https://thelearningexperience.com/faq/",
+        "https://thelearningexperience.com/franchise/faq/"
+      ]
+    },
+    "105": {
+      "title": "Lightbridge Academy · Franchise investment, process, and frequently asked questions",
+      "note": "Company website fee conditions; complete FDD not obtained",
+      "urls": [
+        "https://lightbridgeacademy.com/franchise/cost-investment/",
+        "https://lightbridgeacademy.com/franchise/faqs/",
+        "https://lightbridgeacademy.com/franchise/process/"
+      ]
+    },
+    "106": {
+      "title": "Bright Horizons · 40th Anniversary",
+      "note": "Company’s self-reported history",
+      "urls": [
+        "https://www.brighthorizons.com/about/who-we-are/40th-anniversary"
+      ]
+    },
+    "107": {
+      "title": "Teaching Strategies · Platform, product alignment, Goddard support, and self-reported 2026 scale",
+      "note": "Company product and marketing materials; global reach, not U.S. market share",
+      "urls": [
+        "https://teachingstrategies.com/platform/",
+        "https://teachingstrategies.com/alignments/",
+        "https://teachingstrategies.com/support-for-goddard-educators/",
+        "https://teachingstrategies.com/press/teaching-strategies-earns-two-codie-awards-2026/"
+      ]
+    },
+    "108": {
+      "title": "KKR / Teaching Strategies · KKR to Acquire Teaching Strategies 2021-07-21",
+      "note": "Acquisition announcement; not proof of closing; price not disclosed",
+      "urls": [
+        "https://www.businesswire.com/news/home/20210721005908/en/KKR-to-Acquire-Teaching-Strategies"
+      ]
+    },
+    "109": {
+      "title": "Teachstone · Company history, CLASS services, and CDA learning products",
+      "note": "Company website; different tools, training, and credentials are explained separately",
+      "urls": [
+        "https://teachstone.com/support/company-information/",
+        "https://teachstone.com/",
+        "https://store.teachstone.com/cda/"
+      ]
+    },
+    "110": {
+      "title": "brightwheel · Company introduction and Experience Curriculum",
+      "note": "Company website product materials; audited revenue not obtained",
+      "urls": [
+        "https://mybrightwheel.com/about/",
+        "https://mybrightwheel.com/experience-curriculum/",
+        "https://mybrightwheel.com/childcare-centers/billing/"
+      ]
+    },
+    "111": {
+      "title": "Procare / Roper Technologies · Acquisition agreement announcement of 2024-01-25 and product solutions",
+      "note": "Announced revenue and EBITDA are forecasts; must not be written as actual results",
+      "urls": [
+        "https://www.procaresoftware.com/about-us/press-room/roper-technologies-to-acquire-procare-solutions/",
+        "https://www.ropertech.com/news-releases/news-release-details/roper-technologies-acquire-procare-solutions",
+        "https://www.procaresoftware.com/solutions/child-care-centers/"
+      ]
+    },
+    "112": {
+      "title": "Roper Technologies SEC filing · 2024 Annual Report Acquisition Note",
+      "note": "Closing of the transaction on 2024-02-26 and accounting disclosure of the purchase price",
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/882835/000088283525000008/R12.htm",
+        "https://www.sec.gov/Archives/edgar/data/882835/000088283525000008/rop-20241231.htm"
+      ]
+    },
+    "113": {
+      "title": "Lakeshore Learning · Product catalog and Complete Classrooms service",
+      "note": "Official product and service pages; free delivery is conditional",
+      "urls": [
+        "https://www.lakeshorelearning.com/",
+        "https://www.lakeshorelearning.com/furniture/services/complete-classrooms/"
+      ]
+    },
+    "114": {
+      "title": "Lakeshore Learning · The Lakeshore Story A Simple Beginning 2013",
+      "note": "Official history video; current ownership is not determined from it",
+      "urls": [
+        "https://www.youtube.com/watch?v=cU8q78NQmVQ"
+      ]
+    },
+    "115": {
+      "title": "Kaplan Early Learning · About Kaplan and the 50th-anniversary history",
+      "note": "Official history, product and service catalog",
+      "urls": [
+        "https://kaplanco.com/about/",
+        "https://blog.kaplanco.com/ii/kaplan-celebrates-50-years"
+      ]
+    }
+  }
+}

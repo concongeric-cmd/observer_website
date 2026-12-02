@@ -49,8 +49,8 @@ export default function SchoolReferences({ school }) {
   }
 
   return (
-    <div className="case-references">
-      <h3>{pair('参考资料与分类依据', 'References & verification')}</h3>
+    <details className="case-references">
+      <summary>{pair('参考资料与分类依据', 'References & verification')}</summary>
       {references.size ? (
         <ul className="case-reference-list">
           {[...references.values()].map((source) => (
@@ -110,6 +110,6 @@ export default function SchoolReferences({ school }) {
               'The formal provider type has not been verified, so this school is excluded from type groups. Names, curriculum and buildings do not establish licence category, ownership or profit status.',
             )}
       </p>
-    </div>
+    </details>
   )
 }

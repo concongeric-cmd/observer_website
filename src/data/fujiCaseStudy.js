@@ -11,8 +11,8 @@ export const fujiCaseStudy = {
     'From an oval rooftop to a cup of barley tea',
   ],
   heroIntro: [
-    '屋顶给孩子跑动的空间，午餐给孩子自己动手的机会。看一所日本私立幼稚园怎样把自主活动放进场地、作息和教师工作。',
-    'The rooftop makes room to run. Lunch makes room to help. See how a private Japanese kindergarten builds choice into its spaces, schedule and teaching.',
+    '在藤幼儿园，孩子可以沿着椭圆形的屋顶跑上一圈。到了午餐时间，轮值的孩子拿起水壶倒麦茶，大一点的孩子还会用托盘端茶。学着照顾别人，就从给同桌倒上一杯茶开始。',
+    'At Fuji, children can run a whole lap around the oval roof. At lunch, the children on duty pour barley tea from a pitcher, and older children carry it on trays. Learning to look after someone else starts with something as small as pouring a drink for a friend.',
   ],
   facts: [
     {

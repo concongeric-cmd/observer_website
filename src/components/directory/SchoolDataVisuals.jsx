@@ -91,7 +91,7 @@ export default function SchoolDataVisuals({ school, view = 'all', coverageDetail
   const [applyDiscount, setApplyDiscount] = useState(false)
   const schedule = school.dailySchedule || []
   const hours = useMemo(() => readHours(school.operations?.hours?.[1] || ''), [school])
-  const tuition = useMemo(() => readTuition(school.operations?.fees?.[1] || ''), [school])
+  const tuition = useMemo(() => school.tuition || readTuition(school.operations?.fees?.[1] || ''), [school])
   const ageSpan = readAgeSpan(school.ages?.[1] || '')
   const verifiedTypes = getVerifiedProviderTypes(school)
   const coreRanges = hours.filter((range) => range.end - range.start >= 2)
@@ -135,11 +135,11 @@ export default function SchoolDataVisuals({ school, view = 'all', coverageDetail
             <article><span>{pair(...copy.extended)}</span><strong>{hourLabel(Math.min(...hours.map((item) => item.start)))}–{hourLabel(Math.max(...hours.map((item) => item.end)))}</strong><small>{school.operations?.hours ? pair('根據園所公開日程整理', 'Based on published schedule') : ''}</small></article>
           ) : <article><span>{pair(...copy.extended)}</span>{school.operations?.hours?.some(Boolean) ? <small>{pair('见日程说明', 'See schedule notes')}</small> : <MissingData compact />}</article>}
           {tuition.tiers.length > 0 ? (
-            <article><span>{pair(...copy.tuition)}{tuition.year ? ` · ${tuition.year}` : ''}</span><strong>{money(Math.min(...tuitionValues))}–{money(Math.max(...tuitionValues))}</strong><small>{tuition.tiers.length} {pair('種每週出席方案', 'weekly attendance tiers')}</small></article>
+            <article><span>{pair(...copy.tuition)}{tuition.year ? ` · ${tuition.year}` : ''}</span><strong>{money(Math.min(...tuitionValues))}–{money(Math.max(...tuitionValues))}</strong><small>{tuition.title ? pair(...tuition.title) : pair('每週出席方案', 'Weekly attendance options')}</small></article>
           ) : <article><span>{pair(...copy.tuition)}</span>{school.operations?.fees?.some(Boolean) ? <small>{pair('见费用说明', 'See fee notes')}</small> : <MissingData compact />}</article>}
-          {tuition.discountRate > 0 ? (
+          {tuition.discountRate > 0 && (
             <article><span>{pair(...copy.discount)}</span><strong>{Math.round(tuition.discountRate * 100)}% off</strong><small>{pair('僅適用於園方列明的資格', 'Eligibility follows the school’s terms')}</small></article>
-          ) : <article><span>{pair(...copy.discount)}</span>{school.operations?.fees?.some(Boolean) ? <small>{pair('见费用说明', 'See fee notes')}</small> : <MissingData compact />}</article>}
+          )}
         </section>
       )}
 
@@ -184,7 +184,7 @@ export default function SchoolDataVisuals({ school, view = 'all', coverageDetail
             <div className="hours-axis"><span />{Array.from({ length: Math.max(2, Math.floor(coverageWidth / 2) + 1) }, (_, index) => minHour + index * 2).filter((value) => value <= maxHour).map((value) => <span key={value}>{String(value).padStart(2, '0')}:00</span>)}</div>
             {(() => {
               const splitAt = 12.5
-              const hasAmPm = coreRanges.length > 1
+              const hasAmPm = coreRanges.some((range) => range.end <= splitAt) && coreRanges.some((range) => range.start >= splitAt)
               const tracks = hasAmPm
                 ? [[copy.am, hours.filter((item) => item.start < splitAt)], [copy.pm, hours.filter((item) => item.end > splitAt)]]
                 : [[copy.program, hours]]
@@ -201,30 +201,38 @@ export default function SchoolDataVisuals({ school, view = 'all', coverageDetail
             })()}
           </div>
         </section>
+      ) : school.operations?.hours?.some(Boolean) ? (
+        <section className="school-visual-card school-hours-card">
+          <h2>{pair(...copy.coverageWindow)}</h2>
+          <p>{pair(...school.operations.hours)}</p>
+        </section>
       ) : (
         <MissingDataPanel title={copy.hoursTitle} className="school-visual-card school-hours-card">
-          {school.operations?.hours?.some(Boolean) ? <p>{pair(...school.operations.hours)}</p> : null}
         </MissingDataPanel>
       ))}
 
       {show('tuition') && (tuition.tiers.length > 0 ? (
         <section className="school-visual-card school-tuition-card">
           <div className="visual-section-heading tuition-heading">
-            <div><span className="eyebrow">{pair(...copy.tuitionSchedule)}{tuition.year ? ` · ${tuition.year}` : ''}</span><h2>{pair(...copy.annualTier)}</h2></div>
+            <div><span className="eyebrow">{pair(...copy.tuitionSchedule)}{tuition.year ? ` · ${tuition.year}` : ''}</span><h2>{pair(...(tuition.title || copy.annualTier))}</h2></div>
             {tuition.discountRate > 0 && <label className="discount-control"><input type="checkbox" checked={applyDiscount} onChange={(event) => setApplyDiscount(event.target.checked)} />{pair(...copy.applyDiscount)} ({Math.round(tuition.discountRate * 100)}%)</label>}
           </div>
           <div className="tuition-bars">
             {tuition.tiers.map((tier) => {
               const amount = Math.round(tier.amount * discountFactor)
               const dayLabel = ({ two: '2', three: '3', five: '5' })[tier.days] || tier.days
-              return <div className="tuition-row" key={`${tier.days}-${tier.amount}`}><div className="tuition-label"><span>{dayLabel} {pair('天／週', 'days / week')}</span><strong>{money(amount)} <small>{pair(...copy.perYear)}</small></strong></div><div className="tuition-bar-track"><span style={{ width: `${Math.max(4, tier.amount / maxTuition * 100)}%` }} /></div></div>
+              return <div className="tuition-row" key={tier.label?.[1] || tier.days}><div className="tuition-label"><span>{tier.label ? pair(...tier.label) : <>{dayLabel} {pair('天／週', 'days / week')}</>}</span><strong>{money(amount)} {!tuition.title && <small>{pair(...copy.perYear)}</small>}</strong></div><div className="tuition-bar-track"><span style={{ width: `${Math.max(4, tier.amount / maxTuition * 100)}%` }} /></div></div>
             })}
           </div>
           <p className="visual-note">{pair(...school.operations.fees)}</p>
         </section>
+      ) : school.operations?.fees?.some(Boolean) ? (
+        <section className="school-visual-card school-tuition-card">
+          <h2>{pair(...copy.tuitionSchedule)}</h2>
+          <p>{pair(...school.operations.fees)}</p>
+        </section>
       ) : (
         <MissingDataPanel title={copy.tuitionSchedule} className="school-visual-card school-tuition-card">
-          {school.operations?.fees?.some(Boolean) ? <p>{pair(...school.operations.fees)}</p> : null}
         </MissingDataPanel>
       ))}
 

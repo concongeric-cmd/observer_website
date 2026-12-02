@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router'
 import useLanguage from '../../hooks/useLanguage'
 import ProviderTypeBadges from './ProviderTypeBadges'
 import MissingData from '../common/MissingData'
-export default function SchoolCard({ school }) {
+export default function SchoolCard({ school, position }) {
   const { pair } = useLanguage()
   const location = useLocation()
   return (
@@ -12,7 +12,7 @@ export default function SchoolCard({ school }) {
       to={'/' + school.country + '/centres/' + school.id}
     >
       <div className="school-card-top">
-        <span className="school-mark">{school.code.slice(-2)}</span>
+        <span className="school-mark">{String(position).padStart(2, '0')}</span>
         <span className="school-location">{school.location?.some(Boolean) ? pair(...school.location) : <MissingData compact />}</span>
         <span aria-hidden="true">↗</span>
       </div>
