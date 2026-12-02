@@ -10,12 +10,18 @@ import {
 } from '../data/providerTypes'
 import useCountry from '../hooks/useCountry'
 import useLanguage from '../hooks/useLanguage'
-export default function ProviderTypesPage({ showPageHeading = true }) {
+export default function ProviderTypesPage({ showPageHeading = true, researchContent }) {
   const country = useCountry()
   const { pair } = useLanguage()
   const types = providerTypes.filter((type) =>
     type.countries.includes(country.slug),
   )
+  const groups = types
+    .map((type) => ({
+      type,
+      matching: getSchoolsByProviderType(schools, country.slug, type.id),
+    }))
+    .filter(({ matching }) => showPageHeading || matching.length > 0)
   const guides = providerTypeGuides[country.slug] || []
   const unclassified = schools.filter(
     (school) =>
@@ -25,17 +31,13 @@ export default function ProviderTypesPage({ showPageHeading = true }) {
   return (
     <div className="provider-types-page">
       <div className="provider-types-content">
-        <section className="provider-landscape">
-          {showPageHeading ? <header className="section-heading">
+        {showPageHeading && <section className="provider-landscape">
+          <header className="section-heading country-tab-heading">
             <div>
               <span className="eyebrow">{pair('了解各类机构', 'EXPLORE THE PROVIDERS')}</span>
               <h2>{pair('机构类型', 'Provider Types')}</h2>
             </div>
-          </header> : (
-            <h2 className="provider-landscape-title">
-              {pair('全国制度中的服务类型', 'Provider Types in the National System')}
-            </h2>
-          )}
+          </header>
           <div className="provider-landscape-grid">
             {!guides.length && <MissingData />}
             {guides.map((guide) => (
@@ -61,27 +63,9 @@ export default function ProviderTypesPage({ showPageHeading = true }) {
               </article>
             ))}
           </div>
-        </section>
-        <nav className="provider-type-index" aria-label="Provider type groups">
-          {types.map((type) => (
-            <a href={'#provider-' + type.id} key={type.id}>
-              {pair(...type.label)}
-              <span>
-                {
-                  getSchoolsByProviderType(schools, country.slug, type.id)
-                    .length
-                }
-              </span>
-            </a>
-          ))}
-        </nav>
-        {types.map((type) => {
-          const matching = getSchoolsByProviderType(
-            schools,
-            country.slug,
-            type.id,
-          )
-          return (
+        </section>}
+        {researchContent}
+        {groups.map(({ type, matching }) => (
             <section
               className="provider-type-group"
               id={'provider-' + type.id}
@@ -124,7 +108,7 @@ export default function ProviderTypesPage({ showPageHeading = true }) {
                             target="_blank"
                             rel="noreferrer"
                           >
-                            {pair('åŽŸå§‹å‡ºå¤„', 'Source')} ↗
+                            {pair('原始出处', 'Source')} ↗
                           </a>
                         )}
                       </article>
@@ -140,9 +124,8 @@ export default function ProviderTypesPage({ showPageHeading = true }) {
                 </p>
               )}
             </section>
-          )
-        })}
-        {unclassified.length > 0 && (
+        ))}
+        {showPageHeading && unclassified.length > 0 && (
           <section className="provider-type-group">
             <div className="provider-type-heading">
               <div>
@@ -159,8 +142,8 @@ export default function ProviderTypesPage({ showPageHeading = true }) {
               </div>
             </div>
             <div className="school-grid">
-              {unclassified.map((school) => (
-                <SchoolCard key={school.id} school={school} />
+              {unclassified.map((school, index) => (
+                <SchoolCard key={school.id} school={school} position={index + 1} />
               ))}
             </div>
           </section>

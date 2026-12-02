@@ -23,7 +23,7 @@ const areaDescriptions = {
   ],
 }
 
-export default function PedagogyCurriculumPage() {
+export default function PedagogyCurriculumPage({ researchContent } = {}) {
   const { slug } = useCountry()
   const { pair, text } = useLanguage()
   const [activityIndex, setActivityIndex] = useState(0)
@@ -94,7 +94,7 @@ export default function PedagogyCurriculumPage() {
 
   return (
     <section className="country-topic-content curriculum-content curriculum-dashboard">
-      <header className="section-heading curriculum-dashboard-title">
+      <header className="section-heading country-tab-heading curriculum-dashboard-title">
         <div>
           <span className="eyebrow">{pair('在游戏中学习', 'WHERE PLAY BECOMES LEARNING')}</span>
           <h2>{pair('教学与课程', 'Pedagogy & Curriculum')}</h2>
@@ -164,6 +164,7 @@ export default function PedagogyCurriculumPage() {
         </div>
       </section>
 
+      {researchContent}
       <div className="curriculum-practice-grid">
         <section className="curriculum-dashboard-panel">
           <span className="eyebrow">{pair('主题 01 与 03 · 从指导到日常游戏', 'TOPICS 01 & 03 · FROM GUIDANCE TO DAILY PLAY')}</span>

@@ -484,10 +484,10 @@
     transform: none;
   }
 }
-:is(.sector-dashboard, .evidence-policy, .evidence-sector) .detail-modal-panel:has(.detail-modal-content > .detail-modal-references) {
+:is(.sector-dashboard, .evidence-policy, .evidence-sector, .us-tab-evidence-modal) .detail-modal-panel:has(.detail-modal-content > .detail-modal-references) {
   padding-bottom: 0;
 }
-:is(.sector-dashboard, .evidence-policy, .evidence-sector) .detail-modal-references {
+:is(.sector-dashboard, .evidence-policy, .evidence-sector, .us-tab-evidence-modal) .detail-modal-references {
   display: block;
   margin-top: 24px;
   padding: 16px 0 24px;
@@ -496,23 +496,19 @@
   font-size: var(--text-small);
   line-height: 1.7;
 }
-:is(.sector-dashboard, .evidence-policy, .evidence-sector) .detail-modal-references .pair {
+:is(.sector-dashboard, .evidence-policy, .evidence-sector, .us-tab-evidence-modal) .detail-modal-references .pair {
   display: inline;
 }
-:is(.sector-dashboard, .evidence-policy, .evidence-sector) .detail-modal-references .pair:not(.pair-single) > span + span {
+:is(.sector-dashboard, .evidence-policy, .evidence-sector, .us-tab-evidence-modal) .detail-modal-references .pair:not(.pair-single) > span + span {
   margin-inline-start: .35em;
 }
-.sector-dashboard .detail-modal-references h3,
-.evidence-policy .detail-modal-references h3,
-.evidence-sector .detail-modal-references h3 {
+:is(.sector-dashboard, .evidence-policy, .evidence-sector, .us-tab-evidence-modal) .detail-modal-references h3 {
   display: inline;
   margin: 0 6px 0 0;
   font-size: 14px;
   font-weight: 600;
 }
-.sector-dashboard .detail-modal-references a,
-.evidence-policy .detail-modal-references a,
-.evidence-sector .detail-modal-references a {
+:is(.sector-dashboard, .evidence-policy, .evidence-sector, .us-tab-evidence-modal) .detail-modal-references a {
   display: inline;
   font-size: var(--text-small);
   font-weight: 400;
@@ -554,19 +550,6 @@
 .sector-dashboard .sector-directory-heading {
   align-items: end;
   margin-bottom: 26px;
-}
-.sector-directory-heading .eyebrow {
-  color: #1f4d3a;
-  font-size: var(--text-small);
-  letter-spacing: 1.4px;
-}
-.sector-directory-heading h2 {
-  margin-top: 7px;
-  color: #181a17;
-  font-family: 'Fraunces', 'Noto Serif SC', Georgia, serif;
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: -.025em;
 }
 .sector-dashboard-block {
   margin-top: 30px;
@@ -1061,6 +1044,7 @@
   font-weight: 600;
 }
 .research-region-table {
+  border: 1px solid var(--page-rule);
   min-width: 1170px !important;
   font-variant-numeric: tabular-nums;
 }
@@ -1319,4 +1303,64 @@
   .research-chart-meta > div {
     grid-column: 1;
   }
+}
+
+.national-data-workspace {
+  --research-ink: var(--page-ink);
+  --research-line: var(--page-rule);
+  color: var(--page-copy);
+}
+.national-data-workspace h2 {
+  font-family: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  font-weight: 600;
+}
+.national-data-header .section-heading { margin-bottom: 24px; }
+.national-data-header .research-nav {
+  width: fit-content;
+  max-width: 100%;
+  background: #f2f1ec;
+}
+.national-data-header .research-nav a.active { background: var(--page-green); }
+.national-data-workspace :is(.research-metrics > div, .research-data-chart, .research-filters) {
+  border-color: var(--page-rule);
+  background: var(--page-card);
+}
+.national-data-workspace .research-chart-grid { align-items: stretch; }
+.national-data-workspace .research-editorial { margin-block: 24px; }
+.regional-data-table-card {
+  min-width: 0;
+  margin-block: 26px;
+  padding: clamp(14px, 2vw, 23px);
+  border: 1px solid var(--page-rule);
+  border-radius: 12px;
+  background: var(--page-card);
+}
+.regional-data-table-card > .research-table-scroll { margin-block: 0; }
+.regional-data-table-card > .national-data-pagination { margin-top: 22px; }
+.national-data-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.national-data-resources .detail-modal-card { height: 100%; }
+.national-data-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 16px;
+  font-size: var(--text-small);
+}
+.national-data-pagination > button {
+  padding: 7px 12px;
+  border: 1px solid var(--page-rule);
+  border-radius: 6px;
+  color: var(--page-green);
+  background: var(--page-card);
+}
+.national-data-pagination > button:disabled { opacity: .5; cursor: default; }
+.national-data-pagination > button:not(:disabled):hover { border-color: var(--page-green); }
+@media (max-width: 600px) {
+  .national-data-resources { grid-template-columns: minmax(0, 1fr); }
 }

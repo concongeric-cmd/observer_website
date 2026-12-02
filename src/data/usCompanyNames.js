@@ -1,0 +1,17 @@
+export const usCompanyNames = {
+  kindercare: 'KinderCare',
+  'bright-horizons': 'Bright Horizons',
+  'learning-care-group': 'Learning Care Group',
+  'cadence-education': 'Cadence Education',
+  goddard: 'Goddard',
+  primrose: 'Primrose',
+  'kiddie-academy': 'Kiddie Academy',
+  'the-learning-experience': 'The Learning Experience',
+  'lightbridge-academy': 'Lightbridge Academy',
+  'teaching-strategies': 'Teaching Strategies',
+  teachstone: 'Teachstone',
+  brightwheel: 'brightwheel',
+  procare: 'Procare',
+  'lakeshore-learning': 'Lakeshore Learning',
+  'kaplan-early-learning': 'Kaplan Early Learning',
+}

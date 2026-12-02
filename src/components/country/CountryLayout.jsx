@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useParams } from 'react-router'
 import { getCountry } from '../../data/countries'
 import { articles, sections, sectionDescriptions } from '../../data/content'
@@ -5,6 +6,7 @@ import { schools } from '../../data/schools'
 import useLanguage from '../../hooks/useLanguage'
 import NotFoundPage from '../../pages/NotFoundPage'
 import { companyNames } from '../../data/companyPresentation'
+import { usCompanyNames } from '../../data/usCompanyNames'
 
 export default function CountryLayout() {
   const {
@@ -24,19 +26,29 @@ export default function CountryLayout() {
       )
     : null
   const article = articles.find((item) => item.id === articleId)
-  const companyName = countrySlug === 'japan' ? companyNames[companyId] : null
-  const { pair } = useLanguage()
+  const companyName = (countrySlug === 'japan' ? companyNames : usCompanyNames)[companyId]
+  const { pair, mode } = useLanguage()
+  const countryNav = useRef(null)
+
+  useEffect(() => {
+    if (countrySlug !== 'united-states') return
+    const nav = countryNav.current
+    const active = nav?.querySelector('.active')
+    if (!active || nav.clientWidth === 0) return
+    const viewport = nav.getBoundingClientRect()
+    const tab = active.getBoundingClientRect()
+    if (tab.right > viewport.right) nav.scrollLeft += tab.right - viewport.right
+    else if (tab.left < viewport.left) nav.scrollLeft += tab.left - viewport.left
+  }, [countrySlug, pathname, mode])
 
   if (!country) return <NotFoundPage />
 
   const base = '/' + country.slug
-  const countrySections =
-    country.slug === 'japan'
-      ? [
-          ...sections,
-          ['overview', '全国与地区数据', 'National & regional data'],
-        ]
-      : sections
+  const japan = country.slug === 'japan'
+  const countrySections = [
+    ...sections,
+    ['overview', '全国与地区数据', 'National & regional data'],
+  ]
   const isDirectory =
     pathname === base || pathname.startsWith(base + '/centres')
   const isArticle = Boolean(articleId)
@@ -47,7 +59,7 @@ export default function CountryLayout() {
     ['overview', 'regions'].includes(sectionId)
   const topicParts = topicId?.match(/^volume-(\d+)-s(\d+)$/)
   const researchSection = isResearch
-    ? topicParts
+    ? japan && topicParts
       ? topicParts[1] === '1' && ['2', '6', '9'].includes(topicParts[2])
         ? 'types'
         : {
@@ -69,11 +81,16 @@ export default function CountryLayout() {
   )
   const pageSection = isDirectory
     ? null
-    : sections.find(([id]) => id === sectionId)
+    : countrySections.find(([id]) => id === sectionId) || activeSection
+  const isDataTab = ['overview', 'regions'].includes(sectionId) || Boolean(regionId)
   const title = isDirectory ? country.title : pageSection?.slice(1, 3)
   const description = isDirectory
     ? country.description
-    : sectionDescriptions[sectionId] || pageSection?.slice(3, 5)
+    : isDataTab
+      ? japan
+        ? ['查看全国保育趋势并比较各都道府县。', 'Explore national childcare trends and compare Japan’s prefectures.']
+        : ['查看美国全国托育趋势并比较各州与华盛顿特区。', 'Explore U.S. child care trends and compare the states and Washington, DC.']
+      : sectionDescriptions[sectionId] || pageSection?.slice(3, 5)
 
   return (
     <div
@@ -88,7 +105,7 @@ export default function CountryLayout() {
       <div className="country-workspace-header">
         <div className="country-workspace-inner">
           <div className="country-breadcrumb">
-            <Link to="/">{pair('é¦–é¡µ', 'Home')}</Link>
+            <Link to="/">{pair('首页', 'Home')}</Link>
             <span aria-hidden="true">/</span>
             <Link to={base}>{pair(...country.name)}</Link>
             {(isDirectory || activeSection || school || isArticle) && (
@@ -97,18 +114,18 @@ export default function CountryLayout() {
                 {isDirectory ? (
                   school ? (
                     <Link to={base}>
-                      {pair('å›­æ‰€ç›®å½•', 'School Directory')}
+                      {pair('园所目录', 'School Directory')}
                     </Link>
                   ) : (
                     <span aria-current="page">
-                      {pair('å›­æ‰€ç›®å½•', 'School Directory')}
+                      {pair('园所目录', 'School Directory')}
                     </span>
                   )
                 ) : (
                   <Link to={base + '/' + (activeSection?.[0] || 'operations')}>
                     {pair(
                       ...(activeSection?.slice(1, 3) || [
-                        'ç»è¥ä¸Žç®¡ç†',
+                        '经营与管理',
                         'Operations & management',
                       ]),
                     )}
@@ -136,7 +153,7 @@ export default function CountryLayout() {
             )}
           </div>
 
-          {!school && !isArticle && !isCompany && !isResearch && (
+          {!school && !isArticle && !isCompany && (!isResearch || isDataTab) && (
             <div className="country-workspace-intro">
               <div className="country-workspace-title">
                 <p className="eyebrow">
@@ -156,8 +173,8 @@ export default function CountryLayout() {
               >
                 {pair(
                   country.slug === 'japan'
-                    ? 'åˆ‡æ¢è‡³ç¾Žå›½å¹¼æ•™ →'
-                    : 'åˆ‡æ¢è‡³æ—¥æœ¬å¹¼æ•™ →',
+                    ? '切换至美国幼教 →'
+                    : '切换至日本幼教 →',
                   country.slug === 'japan'
                     ? 'Switch to United States →'
                     : 'Switch to Japan →',
@@ -167,7 +184,7 @@ export default function CountryLayout() {
           )}
         </div>
       </div>
-      <nav className="country-nav" aria-label="Country topics">
+      <nav className="country-nav" aria-label="Country topics" ref={countryNav}>
         <NavLink
           to={base}
           end
@@ -175,7 +192,7 @@ export default function CountryLayout() {
             isActive || pathname.startsWith(base + '/centres') ? 'active' : ''
           }
         >
-          {pair('å›­æ‰€ç›®å½•', 'School directory')}
+          {pair('园所目录', 'School directory')}
         </NavLink>
         {countrySections
           .filter(([id]) => id !== 'centres')

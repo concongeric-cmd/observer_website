@@ -73,68 +73,103 @@ export const countryResearch = {
       ],
       blocks: [
         { title: ['许可与检查', 'Licensing and inspections'], text: [
-          '州和领地制定持牌托育的最低健康安全要求，并进行定期现场检查；检查报告须公开。具体许可类别、豁免和执行规则因地而异，需使用所在地监管机构的许可与检查记录。',
-          'States and territories set minimum health and safety requirements for licensed care and conduct regular onsite inspections; inspection reports must be public. Licence categories, exemptions, and enforcement details vary, so use the local regulator’s records.',
+          '各州和领地为持牌托育机构制定健康与安全规则，并定期到现场检查。想了解一家机构是否持牌、检查发现了什么，可以查看当地主管部门的公开记录。',
+          'States and territories set health and safety rules for licensed child care and inspect providers regularly. Check your local agency’s public records to see whether a provider is licensed and what inspectors found.',
         ], sources: ['us-licensing', 'us-inspections'] },
-        { title: ['三类公共支持路径', 'Three public support pathways'], text: [
-          'Child Care and Development Fund由州和领地管理，为符合条件的家庭提供托育费用援助。Head Start / Early Head Start是有联邦项目标准的资助项目。州和地方也设有各自的pre-K项目。三者资格、支付与服务规则不同。',
-          'The Child Care and Development Fund is administered by states and territories to help eligible families pay for care. Head Start and Early Head Start are federally funded programmes with programme standards. States and localities also operate their own pre-K initiatives. Eligibility, payment, and service rules differ.',
+        { title: ['面向家庭的公共项目', 'Public programs for families'], text: [
+          '州和领地通过托育与发展基金（CCDF）帮助符合条件的家庭支付托育费。联邦政府资助 Head Start 和 Early Head Start，州和地方也有自己的学前教育项目。各项目的申请条件和服务不同。',
+          'States and territories use the Child Care and Development Fund to help eligible families pay for care. The federal government funds Head Start and Early Head Start, and state and local governments run pre-K programs. Each program has its own eligibility rules and services.',
         ], sources: ['us-assistance', 'us-headstart'] },
-        { title: ['入学率的范围', 'Scope of enrollment figures'], text: [
-          '现有NCES/ACS快照采用2022年数据，衡量3至5岁儿童进入正式学校项目的比例：总体59%，3至4岁47%，5岁84%。这不是所有托育服务的使用率，也不是最新年度行政统计。',
-          'The current NCES/ACS snapshot uses 2022 data and measures enrollment in formal school programmes: 59% among ages 3–5, 47% among ages 3–4, and 84% at age 5. It is not a rate of all child-care use or a current administrative count.',
+        { title: ['入学数据统计了什么', 'What school enrollment counts'], text: [
+          '2022年，美国3至5岁儿童中有59%参加了正式的学校教育项目。3至4岁儿童的比例为47%，5岁儿童为84%。这些数字只统计学校教育项目。',
+          'In 2022, 59% of U.S. children ages 3 to 5 were enrolled in a formal school program. The rate was 47% for ages 3 and 4 and 84% at age 5. These figures cover school programs only.',
         ], sources: ['us-nces'] },
-        { title: ['比较前先统一定义', 'Align definitions before comparing'], text: [
-          '比较名额、学费、人员或补贴时，标明州、年龄、服务类型、统计期、单位和数据来源。许可容量、学校入学率、补贴家庭数分别回答不同问题，不能相互代替。',
-          'When comparing capacity, tuition, staffing, or subsidies, specify the state, age group, service type, period, unit, and source. Licensed capacity, school enrollment, and families receiving subsidies answer different questions and are not substitutes.',
+        { title: ['怎样比较数字', 'How to compare the numbers'], text: [
+          '先核对地点、年龄、服务类型、时间、单位和来源。比如，许可名额表示机构最多可以接收多少儿童，入学人数表示实际有多少儿童报名入学。',
+          'Check the location, age group, type of care, dates, units, and source. For example, licensed capacity tells you how many children a provider is allowed to serve. Enrollment tells you how many have signed up.',
         ], sources: ['us-licensing', 'us-nces'] },
       ],
       reviewed: '2026-11-12',
     },
     operations: {
       summary: [
-        '以下运营清单从联邦消费者与项目指引中提炼，帮助建立核验流程。美国没有统一的全国许可规则；当地主管机构和项目合同决定具体要求。',
-        'These operating checklists draw on federal consumer and programme guidance to structure verification. The United States has no single national licensing rule; local regulators and programme agreements define the details.',
+        '经营托育机构时，先核对三件事：许可、人员安排和资金。具体要求以所在州或领地的规定及项目合同为准。',
+        'Start with three checks when running a child care program: licensing, staffing, and funding. Check your state or territory’s rules and any program agreements for the details.',
       ],
       profiles: [
         {
-          name: ['许可、豁免与检查', 'Licensing, exemptions, and inspections'],
-          label: ['开业与持续合规', 'Opening and ongoing compliance'],
-          body: [
-            '按服务类别确认是否需要许可，再向州或领地主管部门核对状态、条件和检查报告。若某项服务属于豁免，记录具体法律依据及其范围；豁免不等于免除所有健康、安全或资助要求。',
-            'Determine whether the service category requires a licence, then verify status, conditions, and inspection reports with the state or territory. If an exemption applies, record its legal basis and scope. An exemption does not remove every health, safety, or funding requirement.',
+          id: 'licensing',
+          name: ['许可与检查', 'Licensing and inspections'],
+          steps: [
+            {
+              id: 'license-requirement',
+              title: ['确认是否需要许可', 'Verify license requirements'],
+              description: ['向当地主管部门确认你的服务是否需要许可。', 'Ask your local licensing agency whether your type of care needs a license.'],
+            },
+            {
+              id: 'conditions-and-reports',
+              title: ['查看条件和检查报告', 'Review conditions and reports'],
+              description: ['查看许可条件和检查报告。如果适用豁免，确认还有哪些规则需要遵守。', 'Check the license conditions and inspection reports. If an exemption applies, ask which rules still apply.'],
+            },
+            {
+              id: 'changes',
+              title: ['运营变动时重新核对', 'Recheck when operations change'],
+              description: ['开业、续牌、扩容、调整服务年龄或接受检查后，重新核对。', 'Check again when opening, renewing, expanding, changing the ages served, or after an inspection.'],
+            },
           ],
           sources: ['https://www.childcare.gov/consumer-education/regulated-child-care/child-care-licensing', 'https://www.childcare.gov/consumer-education/regulated-child-care/monitoring-and-inspections'],
-          sourceTitles: ['ChildCare.gov: licensing', 'ChildCare.gov: monitoring and inspections'],
+          sourceTitles: [['托育许可', 'Child care licensing'], ['监管与检查', 'Monitoring and inspections']],
           checked: '2026-11-12',
-          update: ['开业、续牌、扩容、服务年龄变动或检查后复核；留存监管记录和整改责任人。', 'Recheck at opening, renewal, expansion, age-range changes, and after inspections. Keep regulator records and correction owners.'],
         },
         {
-          name: ['排班与实际容量', 'Staffing and usable capacity'],
-          label: ['每日人员控制', 'Daily staffing control'],
-          body: [
-            '依所在地规定按年龄组整理比例、最大组规模、资格、培训和背景审查。每日将出勤儿童与实际到岗且符合要求的员工对照；发生缺员时按当地规则调整接收人数或服务安排，不以平均比例替代法规。',
-            'Record local ratios, maximum group sizes, qualifications, training, and background-check requirements by age group. Each day compare attendance with qualified staff actually present. When staffing falls short, adjust attendance or service under local rules rather than using an average ratio as the legal standard.',
+          id: 'staffing',
+          name: ['人员安排与班级人数', 'Staffing and group sizes'],
+          steps: [
+            {
+              id: 'ratios-and-limits',
+              title: ['核对照护比例和人数上限', 'Confirm staffing ratios and group limits'],
+              description: ['按儿童年龄核对每位员工可照护的人数和班级人数上限。', 'Check how many children each staff member can look after and the maximum group size for each age.'],
+            },
+            {
+              id: 'qualifications',
+              title: ['核对员工资质', 'Verify staff qualifications'],
+              description: ['确认员工符合资质、培训和背景审查要求。', 'Confirm staff meet the qualification, training, and background check requirements.'],
+            },
+            {
+              id: 'daily-coverage',
+              title: ['检查每日到岗人数', 'Check daily staffing coverage'],
+              description: ['每天根据到园儿童和实际到岗的合格员工安排班级。人手不足时，按当地规定调整服务。', 'Compare the number of children present with the qualified staff on duty. Follow local rules if you are short-staffed.'],
+            },
           ],
           sources: ['https://www.childcare.gov/consumer-education/regulated-child-care/staff-qualifications-and-required-training', 'https://www.childcare.gov/consumer-education/regulated-child-care/staff-background-checks'],
-          sourceTitles: ['ChildCare.gov: qualifications and training', 'ChildCare.gov: background checks'],
+          sourceTitles: [['员工资质和培训', 'Staff qualifications and training'], ['背景审查', 'Background checks']],
           checked: '2026-11-12',
-          update: ['法规、年龄组、员工资格或培训状态变化时复核；每班保存排班与缺员应对记录。', 'Recheck after changes to rules, age groups, qualifications, or training. Keep each shift’s roster and response to staffing gaps.'],
         },
         {
-          name: ['学费、补贴与资助', 'Tuition, subsidies, and grants'],
-          label: ['收入与名额管理', 'Revenue and enrollment management'],
-          body: [
-            '将家庭缴费、州托育补贴、Head Start资助和其他公共收入分开记录。分别跟踪资格、核准名额、付款方、结算周期及可报销服务。申请中的补贴不能当作已确认收入；合同和地方规则决定付款条件。',
-            'Track family tuition, state child-care subsidies, Head Start awards, and other public revenue separately. For each, record eligibility, approved slots, payer, payment cycle, and covered services. A pending subsidy application is not confirmed revenue; contracts and local rules govern payment.',
+          id: 'funding',
+          name: ['学费与资助', 'Tuition and funding'],
+          steps: [
+            {
+              id: 'funding-sources',
+              title: ['分开记录资金来源', 'Track each funding source separately'],
+              description: ['分开记录家庭缴费、州托育补贴和 Head Start 等项目资助。', 'Track family tuition, state child care subsidies, and grants such as Head Start separately.'],
+            },
+            {
+              id: 'approved-places',
+              title: ['核对批准名额和付款条件', 'Check approved places and payment terms'],
+              description: ['核对谁有资格、批准了多少名额、谁在何时付款，以及哪些服务可以报销。', 'Check who qualifies, how many places were approved, who pays and when, and which services are covered.'],
+            },
+            {
+              id: 'pending-applications',
+              title: ['记录待审批申请', 'Track pending applications'],
+              description: ['单独记录仍在审批中的补贴申请。合同或资格规则有变动时，重新核对付款条件。', 'Record pending subsidy applications separately. Recheck payment terms when the contract or eligibility rules change.'],
+            },
           ],
           sources: ['https://www.childcare.gov/consumer-education/get-help-paying-for-child-care/child-care-financial-assistance-options', 'https://headstart.gov/policy/45-cfr-chap-xiii'],
-          sourceTitles: ['ChildCare.gov: financial assistance', 'Head Start Program Performance Standards'],
+          sourceTitles: [['托育费用援助', 'Child care financial assistance'], ['Head Start 项目标准', 'Head Start Program Performance Standards']],
           checked: '2026-11-12',
-          update: ['每个资助年度、合同或资格规则变化时更新，保留政策版本与地方机构确认。', 'Update each funding year and after contract or eligibility changes. Retain the policy version and local-agency confirmation.'],
         },
       ],
-      note: ['这些步骤是资料核验工具，不替代法律意见或监管解释。比例、费率和资格都必须根据当地官方规定确认。', 'These steps organise source checks and do not replace legal advice or regulator interpretation. Confirm ratios, rates, and eligibility against local official rules.'],
     },
     companies: {
       summary: [

@@ -9,7 +9,7 @@ export default function ResearchNavigation() {
         ['/japan/overview', ['全国概况', 'National overview']],
         ['/japan/regions', ['地区数据', 'Regional data']],
       ].map(([to, label]) => (
-        <NavLink end to={to} key={to}>
+        <NavLink end={to === '/japan/overview'} to={to} key={to}>
           {pair(...label)}
         </NavLink>
       ))}

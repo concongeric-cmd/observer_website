@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useParams } from 'react-router'
 import SiteLayout from './components/layout/SiteLayout'
 import CountryLayout from './components/country/CountryLayout'
 import HomePage from './pages/HomePage'
@@ -14,6 +14,7 @@ import useLanguage from './hooks/useLanguage'
 const CompanyPage = lazy(() => import('./pages/CompanyPage'))
 const JapanResearchPage = lazy(() => import('./pages/JapanResearchPage'))
 const JapanRegionsPage = lazy(() => import('./pages/JapanRegionsPage'))
+const USIndustryPage = lazy(() => import('./pages/USIndustryPage'))
 
 function ResearchRoute({ children }) {
   const { pair } = useLanguage()
@@ -27,6 +28,17 @@ function ResearchRoute({ children }) {
     >
       {children}
     </Suspense>
+  )
+}
+
+function CountryResearch({ view }) {
+  const { countrySlug } = useParams()
+  return (
+    <ResearchRoute>
+      {countrySlug === 'united-states'
+        ? <USIndustryPage view={view} />
+        : view === 'regions' ? <JapanRegionsPage /> : <JapanResearchPage view={view} />}
+    </ResearchRoute>
   )
 }
 
@@ -45,27 +57,15 @@ export default function App() {
           <Route path="centres/:schoolId" element={<SchoolPage />} />
           <Route
             path="research"
-            element={
-              <ResearchRoute>
-                <JapanResearchPage view="all" />
-              </ResearchRoute>
-            }
+            element={<CountryResearch view="all" />}
           />
           <Route
             path="research/:topicId"
-            element={
-              <ResearchRoute>
-                <JapanResearchPage />
-              </ResearchRoute>
-            }
+            element={<CountryResearch />}
           />
           <Route
             path="regions/:regionId"
-            element={
-              <ResearchRoute>
-                <JapanRegionsPage />
-              </ResearchRoute>
-            }
+            element={<CountryResearch view="regions" />}
           />
           <Route
             path="companies/:companyId"

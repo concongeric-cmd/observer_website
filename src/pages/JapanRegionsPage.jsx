@@ -6,7 +6,8 @@ import {
 } from '../data/japanResearchPresentation'
 import { schools } from '../data/schools'
 import useLanguage from '../hooks/useLanguage'
-import ResearchNavigation from '../components/research/ResearchNavigation'
+import NationalDataHeader from '../components/research/NationalDataHeader'
+import DetailModalCard from '../components/common/DetailModalCard'
 import ResearchChart from '../components/research/ResearchChart'
 import {
   ResearchBlocks,
@@ -15,17 +16,22 @@ import {
   OriginalLanguageNotice,
 } from '../components/research/ResearchContent'
 import NotFoundPage from './NotFoundPage'
+import SearchInput from '../components/common/SearchInput'
+import { matchesSearch, searchTerms } from '../data/search'
+import { prefectureNameInChinese } from '../data/prefectureNames'
 
 const format = (value) =>
   value === null
     ? '—'
     : value.toLocaleString('en-US', { maximumFractionDigits: 2 })
+const pageSize = 10
 
 export default function JapanRegionsPage() {
   const { regionId, countrySlug } = useParams()
   const { pair, text } = useLanguage()
   const [params, setParams] = useSearchParams()
   const query = params.get('q') || ''
+  const terms = searchTerms(query)
   const group = params.get('group') || 'all'
   const sort = [
     'capacity',
@@ -42,18 +48,20 @@ export default function JapanRegionsPage() {
         (group === 'all' ||
           !regionalGroups[Number(group)] ||
           String(region.group) === group) &&
-        region.name
-          .join(' ')
-          .toLowerCase()
-          .includes(query.trim().toLowerCase()),
+        matchesSearch([...region.name, prefectureNameInChinese(region.name[0])], terms),
     )
     .sort((a, b) => b.metrics[sort] - a.metrics[sort])
   const update = (key, value) => {
     const next = new URLSearchParams(params)
-    if (!value || value === 'all') next.delete(key)
+    if (key !== 'page') next.delete('page')
+    if (!value || (key !== 'q' && value === 'all')) next.delete(key)
     else next.set(key, value)
     setParams(next, { replace: true })
   }
+  const pageCount = Math.max(1, Math.ceil(regions.length / pageSize))
+  const requestedPage = Number(params.get('page'))
+  const page = Number.isInteger(requestedPage) ? Math.min(pageCount, Math.max(1, requestedPage)) : 1
+  const pageStart = (page - 1) * pageSize
   if (countrySlug !== 'japan') return <NotFoundPage />
   const scope = [
     '报告将另列的指定都市、中核市归回都道府县。保育所等集合；不是所有幼教设施。',
@@ -71,8 +79,8 @@ export default function JapanRegionsPage() {
       (school) => school.country === 'japan' && school.region === region.id,
     )
     return (
-      <article className="research-page">
-        <ResearchNavigation />
+      <article className="country-topic-content research-page national-data-workspace">
+        <NationalDataHeader />
         <Link
           className="research-back"
           to={'/japan/regions' + (params.size ? '?' + params : '')}
@@ -81,7 +89,7 @@ export default function JapanRegionsPage() {
         </Link>
         <header>
           <span className="eyebrow">JAPAN · REGIONAL STATISTICS</span>
-          <h1>{pair(...region.name)}</h1>
+          <h2>{pair(prefectureNameInChinese(region.name[0]), region.name[1])}</h2>
           <p>
             {pair(...regionalGroups[region.group])} · {region.asOf} ·{' '}
             {pair('暂定统计', 'Provisional statistics')}
@@ -96,7 +104,7 @@ export default function JapanRegionsPage() {
                 {key === 'previousWaiting'
                   ? ' (2025-04-01)'
                   : key === 'waitingChange'
-                    ? ' (2025?2026)'
+                    ? ' (2025–2026)'
                     : ''}
                 {['capacity', 'capacityDifference'].includes(key)
                   ? pair(' ? \u540d\u989d', ' ? places')
@@ -222,40 +230,17 @@ export default function JapanRegionsPage() {
         ? ['名额', 'Places']
         : ['儿童', 'Children']
   return (
-    <div className="research-page">
-      <header>
-        <span className="eyebrow">JAPAN · 47 PREFECTURES</span>
-        <h1>
-          {pair(
-            '探索日本的地区供给',
-            'Explore provision across Japan’s prefectures',
-          )}
-        </h1>
-        <p>
-          {pair(
-            '按地区查看保育服务设施、容量、实际利用和官方等待人数。',
-            'Explore childcare facilities, capacity, actual usage and official waiting children by prefecture.',
-          )}
-        </p>
-        <p className="research-small">
-          2026-04-01 ·{' '}
-          {pair(
-            '暂定数据 · 报告核对基准日2026-10-21',
-            'Provisional data · report cutoff 2026-10-21',
-          )}
-        </p>
-      </header>
-      <ResearchNavigation />
-      <p>
-        {pair(...scope)} <ResearchSourceLinks ids={['J01']} />
-      </p>
+    <div className="country-topic-content research-page national-data-workspace">
+      <NationalDataHeader />
+      <h2>{pair('比较各都道府县', 'Compare Japan’s prefectures')}</h2>
+      <p className="research-small">{pair('2026年4月1日 · 暂定数据', '1 April 2026 · Provisional data')} · <ResearchSourceLinks ids={['J01']} /></p>
       <div className="research-filters">
         <label>
           {pair('搜索都道府县', 'Search prefectures')}
-          <input
+          <SearchInput
             type="search"
             value={query}
-            onChange={(event) => update('q', event.target.value)}
+            onValueChange={(value) => update('q', value)}
           />
         </label>
         <label>
@@ -310,7 +295,7 @@ export default function JapanRegionsPage() {
             'Highest values in the current selection (up to 10)',
           ]}
           rows={regions.slice(0, 10).map((region) => ({
-            label: region.name,
+            label: [prefectureNameInChinese(region.name[0]), region.name[1]],
             value: region.metrics[sort],
           }))}
           unit={unit}
@@ -324,65 +309,23 @@ export default function JapanRegionsPage() {
           note={note}
         />
       )}
-      <div
-        className="research-table-scroll"
-        role="region"
-        tabIndex={0}
-        aria-label="Prefecture statistics"
-      >
-        <table className="research-region-table">
-          <caption>
-            {pair(
-              '47都道府县保育供给 · 2026年4月1日 · 暂定；单位见列标题。',
-              'Childcare provision in 47 prefectures · 1 April 2026 · provisional; units follow column headings.',
-            )}
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">{pair('地区', 'Prefecture')}</th>
-              {[
-                'facilities',
-                'capacity',
-                'children',
-                'utilisation',
-                'waiting',
-                'previousWaiting',
-                'waitingChange',
-              ].map((key) => (
-                <th scope="col" key={key}>
-                  {pair(...regionMetricLabels[key])}
-                  {key === 'previousWaiting'
-                    ? ' (2025-04-01)'
-                    : key === 'waitingChange'
-                      ? ' (2025?2026)'
-                      : ''}
-                  <small>
-                    {key === 'utilisation'
-                      ? '%'
-                      : key === 'facilities'
-                        ? pair('所', 'sites')
-                        : key === 'capacity'
-                          ? pair('名额', 'places')
-                          : pair('儿童', 'children')}
-                  </small>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {regions.map((region) => (
-              <tr key={region.id}>
-                <th scope="row">
-                  <Link
-                    to={
-                      '/japan/regions/' +
-                      region.id +
-                      (params.size ? '?' + params : '')
-                    }
-                  >
-                    {pair(...region.name)} ↗
-                  </Link>
-                </th>
+      <div className="regional-data-table-card">
+        <div
+          className="research-table-scroll"
+          role="region"
+          tabIndex={0}
+          aria-label="Prefecture statistics"
+        >
+          <table className="research-region-table">
+            <caption>
+              {pair(
+                '47都道府县保育供给 · 2026年4月1日 · 暂定；单位见列标题。',
+                'Childcare provision in 47 prefectures · 1 April 2026 · provisional; units follow column headings.',
+              )}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{pair('地区', 'Prefecture')}</th>
                 {[
                   'facilities',
                   'capacity',
@@ -392,37 +335,89 @@ export default function JapanRegionsPage() {
                   'previousWaiting',
                   'waitingChange',
                 ].map((key) => (
-                  <td key={key}>{format(region.metrics[key])}</td>
+                  <th scope="col" key={key}>
+                    {pair(...regionMetricLabels[key])}
+                    {key === 'previousWaiting'
+                      ? ' (2025-04-01)'
+                      : key === 'waitingChange'
+                        ? ' (2025–2026)'
+                        : ''}
+                    <small>
+                      {key === 'utilisation'
+                        ? '%'
+                        : key === 'facilities'
+                          ? pair('所', 'sites')
+                          : key === 'capacity'
+                            ? pair('名额', 'places')
+                            : pair('儿童', 'children')}
+                    </small>
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {regions.slice(pageStart, pageStart + pageSize).map((region) => (
+                <tr key={region.id}>
+                  <th scope="row">
+                    <Link
+                      to={
+                        '/japan/regions/' +
+                        region.id +
+                        (params.size ? '?' + params : '')
+                      }
+                    >
+                      {pair(prefectureNameInChinese(region.name[0]), region.name[1])} ↗
+                    </Link>
+                  </th>
+                  {[
+                    'facilities',
+                    'capacity',
+                    'children',
+                    'utilisation',
+                    'waiting',
+                    'previousWaiting',
+                    'waitingChange',
+                  ].map((key) => (
+                    <td key={key}>{format(region.metrics[key])}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {pageCount > 1 && (
+          <div className="national-data-pagination" aria-label={text('地区表分页', 'Prefecture table pages')} role="group">
+            <button type="button" disabled={page === 1} onClick={() => update('page', page === 2 ? '' : String(page - 1))}>
+              {pair('上一页', 'Previous')}
+            </button>
+            <span role="status">{pair(`第 ${page} 页，共 ${pageCount} 页`, `Page ${page} of ${pageCount}`)}</span>
+            <button type="button" disabled={page === pageCount} onClick={() => update('page', String(page + 1))}>
+              {pair('下一页', 'Next')}
+            </button>
+          </div>
+        )}
+        {!regions.length && (
+          <p>{pair('没有符合条件的地区。', 'No matching prefectures.')}</p>
+        )}
       </div>
-      {!regions.length && (
-        <p>{pair('没有符合条件的地区。', 'No matching prefectures.')}</p>
-      )}
       <p className="research-small">
         {pair(
           '充足率为利用儿童÷定员，由报告计算；三重划入近畿。',
           'Utilisation is calculated by the report as children using services divided by capacity. Mie is grouped with Kinki.',
         )}
       </p>
-      <details>
-        <summary>
-          {pair(
-            '阅读重建方法和数据限制',
-            'Read the reconstruction method and limitations',
-          )}
-        </summary>
-        <OriginalLanguageNotice />
-        <ResearchBlocks
-          blocks={
-            report.topics.find((topic) => topic.id === 'volume-8-s1').blocks
-          }
-        />
-      </details>
-      <ResearchSources ids={['J01']} />
+      <div className="national-data-resources">
+        <DetailModalCard
+          eyebrow={pair('研究资料', 'RESEARCH MATERIALS')}
+          title={pair('方法与数据来源', 'Method and data sources')}
+          summary={pair('了解地区数字如何汇总，以及比较时需要注意什么。', 'See how prefecture totals were assembled and what to consider when comparing them.')}
+          modalClassName="detail-modal-wide"
+        >
+          <p>{pair(...scope)}</p>
+          <ResearchBlocks blocks={report.topics.find((topic) => topic.id === 'volume-8-s1').blocks} />
+          <ResearchSources ids={['J01']} />
+        </DetailModalCard>
+      </div>
     </div>
   )
 }

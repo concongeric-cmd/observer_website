@@ -54,6 +54,76 @@ export const caseSections = [
 ]
 
 export const schoolCaseMedia = {
+  'ochanomizu-kindergarten': [
+    {
+      file: 'ochanomizu-1.jpg',
+      caption: ['幼稚园入口', 'The kindergarten entrance'],
+      source: 'https://www.fz.ocha.ac.jp/fy/',
+      credit: 'Ochanomizu University Kindergarten',
+    },
+    {
+      file: 'ochanomizu-2.jpg',
+      caption: ['树荫下的园路', 'A shaded path through the grounds'],
+      source: 'https://www.fz.ocha.ac.jp/fy/',
+      credit: 'Ochanomizu University Kindergarten',
+    },
+  ],
+  'wako-kindergarten': [
+    {
+      file: 'wako-1.jpg',
+      caption: ['孩子们在户外聚集', 'Children gathered outdoors'],
+      source: 'https://wakok.wako.ed.jp/about/kidslife',
+      credit: 'Wako Kindergarten',
+    },
+    {
+      file: 'wako-2.jpg',
+      caption: ['用小桶在泥地里玩耍', 'Playing with buckets in the soil'],
+      source: 'https://wakok.wako.ed.jp/about/kidslife',
+      credit: 'Wako Kindergarten',
+    },
+  ],
+  'bing-nursery-school': [
+    {
+      file: 'bing-1.jpg',
+      caption: ['在树桩之间跳跃', 'Stepping between tree stumps'],
+      source: 'https://bingschool.stanford.edu/childrens-programs/program-overview',
+      credit: 'Bing Nursery School',
+    },
+    {
+      file: 'bing-2.jpg',
+      caption: ['在户外沙池边玩耍', 'Playing at the edge of the sandbox'],
+      source: 'https://bingschool.stanford.edu/childrens-programs/program-overview',
+      credit: 'Bing Nursery School',
+    },
+  ],
+  'boulder-journey-school': [
+    {
+      file: 'boulder-1.jpg',
+      caption: ['一起观察工具', 'Examining tools together'],
+      source: 'https://www.boulderjourneyschool.com/philosophy.html',
+      credit: 'Boulder Journey School',
+    },
+    {
+      file: 'boulder-2.jpg',
+      caption: ['在灯光桌旁合作', 'Working together at a light table'],
+      source: 'https://www.boulderjourneyschool.com/philosophy.html',
+      credit: 'Boulder Journey School',
+    },
+  ],
+  'greenspring-montessori': [
+    {
+      file: 'greenspring-1.jpg',
+      caption: ['儿童之家的教室', 'Inside a Children’s House classroom'],
+      source: 'https://greenspringmontessori.org/programs/primary-program/',
+      credit: 'Greenspring Montessori School',
+    },
+    {
+      file: 'greenspring-2.jpg',
+      caption: ['用金色串珠探索数学', 'Exploring mathematics with golden beads'],
+      source: 'https://greenspringmontessori.org/programs/primary-program/',
+      credit: 'Greenspring Montessori School',
+    },
+  ],
   'fuji-kindergarten': [
     {
       file: 'fuji-classroom-2007.jpg',

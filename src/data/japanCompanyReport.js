@@ -158,7 +158,7 @@ export const japanCompanyReport = {
           id: 'chart-J21',
           title: 'Main roles of the 15 companies',
           caption:
-            'A dot marks a main role assigned by the report. A blank allows for other related business. These categories measure neither market share nor quality. The authors classified the companies using references J27 through J41. Source:',
+            'A dot marks a main role identified in the report. Companies may also be active in categories left blank. The categories describe business roles only.',
           sources: [
             'J27',
             'J28',
@@ -296,7 +296,7 @@ export const japanCompanyReport = {
             },
           ],
           caption:
-            '209 sites were early education and care facilities. The other 136 served different purposes or ages. Source:',
+            '209 sites were early education and care facilities. The other 136 served different purposes or ages.',
           sources: ['J27'],
         },
         {
@@ -341,7 +341,7 @@ export const japanCompanyReport = {
             },
           ],
           caption:
-            'Actual group results. Each pair of bars has its own scale. Source:',
+            'Actual group results. Each pair of bars has its own scale.',
           sources: ['J27'],
         },
         {
@@ -450,7 +450,7 @@ export const japanCompanyReport = {
             },
           ],
           caption:
-            'Year ended May 2026, in millions of yen. The rounded segments differ from group revenue by ¥1 million. Source:',
+            'Year ended May 2026, in millions of yen. The rounded segments differ from group revenue by ¥1 million.',
           sources: ['J29'],
         },
         {
@@ -537,7 +537,7 @@ export const japanCompanyReport = {
             },
           ],
           caption:
-            'Year ended December 2025, in millions of yen. Family Care includes services outside early childhood. Rounded segment figures differ from the group total by ¥1 million. Source:',
+            'Year ended December 2025, in millions of yen. Family Care includes services outside early childhood. Rounded segment figures differ from the group total by ¥1 million.',
           sources: ['J30'],
         },
         {
@@ -635,7 +635,7 @@ export const japanCompanyReport = {
             },
           ],
           caption:
-            'Six months ended June 2026. Published percentages total 99.8% and are shown as reported. Source:',
+            'Six months ended June 2026. Published percentages total 99.8% and are shown as reported.',
           sources: ['J31'],
         },
         {

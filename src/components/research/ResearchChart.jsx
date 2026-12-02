@@ -8,6 +8,9 @@ export default function ResearchChart({
   period,
   scope,
   sources,
+  sourceLinks,
+  scaleMax = 0,
+  missingLabel = ['未收集', 'Not collected'],
   line = false,
   provisional = false,
   note,
@@ -18,7 +21,7 @@ export default function ResearchChart({
   const values = rows
     .map((row) => row.value)
     .filter((value) => value !== null && Number.isFinite(value))
-  const max = Math.max(...values, 1)
+  const max = Math.max(...values, 1, scaleMax)
   const min = Math.min(...values, 0)
   const extent = max - min || 1
   const zero = (-min / extent) * 100
@@ -101,7 +104,7 @@ export default function ResearchChart({
               </div>
               <strong>
                 {row.value === null
-                  ? pair('未收集', 'Not collected')
+                  ? pair(...missingLabel)
                   : row.value.toLocaleString('en-US', {
                       maximumFractionDigits: 2,
                     })}
@@ -134,7 +137,7 @@ export default function ResearchChart({
           </p>
         )}
         {note && <p>{pair(...note)}</p>}
-        <ResearchSourceLinks ids={sources} />
+        {sourceLinks ?? <ResearchSourceLinks ids={sources} />}
       </figcaption>
     </figure>
   )

@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react'
+import { useId, useRef, useState } from 'react'
 import useLanguage from '../../hooks/useLanguage'
 
 export default function DetailModalCard({
@@ -9,31 +9,43 @@ export default function DetailModalCard({
   summary,
   preview,
   ariaLabel,
+  mountOnOpen = false,
   children,
 }) {
   const { pair, text } = useLanguage()
   const dialogRef = useRef(null)
   const titleId = useId()
+  const [hasOpened, setHasOpened] = useState(false)
 
   return (
     <>
       <button
         className={'detail-modal-card ' + className}
         type="button"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => {
+          if (mountOnOpen) setHasOpened(true)
+          dialogRef.current?.showModal()
+        }}
         aria-haspopup="dialog"
         aria-labelledby={preview ? undefined : titleId}
         aria-label={preview ? ariaLabel : undefined}
+        aria-describedby={
+          !preview && summary ? titleId + '-summary' : undefined
+        }
       >
         {preview ? (
           <span className="detail-modal-card-preview">{preview}</span>
         ) : (
           <>
-            <span className="detail-modal-eyebrow">{eyebrow}</span>
+            {eyebrow && <span className="detail-modal-eyebrow">{eyebrow}</span>}
             <strong id={titleId} className="detail-modal-title">
               {title}
             </strong>
-            <span className="detail-modal-summary">{summary}</span>
+            {summary && (
+              <span id={titleId + '-summary'} className="detail-modal-summary">
+                {summary}
+              </span>
+            )}
           </>
         )}
         <span className="detail-modal-action">
@@ -55,7 +67,9 @@ export default function DetailModalCard({
         <div className="detail-modal-panel">
           <header className="detail-modal-header">
             <div>
-              <span className="detail-modal-eyebrow">{eyebrow}</span>
+              {eyebrow && (
+                <span className="detail-modal-eyebrow">{eyebrow}</span>
+              )}
               <h2 id={titleId + '-dialog'}>{title}</h2>
             </div>
             <button
@@ -65,7 +79,9 @@ export default function DetailModalCard({
               onClick={() => dialogRef.current?.close()}
             />
           </header>
-          <div className="detail-modal-content">{children}</div>
+          <div className="detail-modal-content">
+            {(!mountOnOpen || hasOpened) && children}
+          </div>
         </div>
       </dialog>
     </>

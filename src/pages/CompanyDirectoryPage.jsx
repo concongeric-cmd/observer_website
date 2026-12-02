@@ -11,18 +11,21 @@ import CompanyReportContent, {
 } from '../components/companies/CompanyReportContent'
 import { countryResearch } from '../data/countryResearch'
 import { bilingualCompanyBlocks } from '../data/companyBilingual'
+import SearchInput from '../components/common/SearchInput'
+import { matchesSearch, searchTerms } from '../data/search'
 
 export default function CompanyDirectoryPage() {
   const { pair, text } = useLanguage()
   const [params, setParams] = useSearchParams()
   const query = params.get('q') || ''
+  const terms = searchTerms(query)
   const role = companyRoles.some(([id]) => id === params.get('role'))
     ? params.get('role')
     : 'all'
   const comparing = params.get('view') === 'compare'
   const update = (key, value) => {
     const next = new URLSearchParams(params)
-    if (!value || value === 'all') next.delete(key)
+    if (!value || (key !== 'q' && value === 'all')) next.delete(key)
     else next.set(key, value)
     setParams(next, { replace: true })
   }
@@ -43,11 +46,9 @@ export default function CompanyDirectoryPage() {
         companyRoles.find(([roleId]) => roleId === id).slice(1),
       ),
     ]
-      .join(' ')
-      .toLocaleLowerCase()
     return (
       (role === 'all' || company.roles.includes(role)) &&
-      search.includes(query.trim().toLocaleLowerCase())
+      matchesSearch(search, terms)
     )
   })
   const comparison = report.context.find((section) => section.number === 18)
@@ -55,36 +56,42 @@ export default function CompanyDirectoryPage() {
 
   return (
     <div className="country-topic-content company-page company-profiles">
-      <div className="company-directory-intro">
+      <header className="section-heading country-tab-heading">
         <div>
-          <span className="eyebrow">JAPAN · COMPANY REPORT</span>
+          <span className="eyebrow">{pair('认识幼教服务背后的企业', 'MEET THE COMPANIES BEHIND CHILDCARE')}</span>
           <h2>
-            {pair('认识日本幼教企业', 'Meet Japan’s early childhood companies')}
+            {pair('企业档案', 'Company Profiles')}
           </h2>
-          <p>
-            {pair(
-              '了解谁运营园所、谁提供软件、教材和空间，以及这些企业如何服务家庭与学校。',
-              'Explore who runs centres, who supplies software, materials and spaces, and how their businesses serve schools and families.',
-            )}
-          </p>
         </div>
-        <p className="company-date">
-          {pair('报告资料截止', 'Report research cutoff')}
-          <strong>{report.cutoff}</strong>
-          {pair(
-            '15家主要企业 · 另附相关机构',
-            '15 main companies · related organisations included',
-          )}
-        </p>
+      </header>
+      <div
+        className="company-view-switch"
+        role="group"
+        aria-label={text('企业显示方式', 'Company display')}
+      >
+        <button
+          type="button"
+          aria-pressed={!comparing}
+          onClick={() => update('view', '')}
+        >
+          {pair('企业目录', 'Directory')}
+        </button>
+        <button
+          type="button"
+          aria-pressed={comparing}
+          onClick={() => update('view', 'compare')}
+        >
+          {pair('比较业务', 'Compare roles')}
+        </button>
       </div>
       <div className="company-filters">
         <label className="company-search">
           {pair('搜索企业、品牌或服务', 'Search companies, brands or services')}
-          <input
+          <SearchInput
             type="search"
             value={query}
-            onChange={(event) => update('q', event.target.value)}
-            placeholder="CoDMON, childcare, Lookmee…"
+            onValueChange={(value) => update('q', value)}
+            placeholder={text('CoDMON、托育、Lookmee…', 'CoDMON, childcare, Lookmee…')}
           />
         </label>
         <label>
@@ -118,26 +125,6 @@ export default function CompanyDirectoryPage() {
             `${companies.length} of 15 companies`,
           )}
         </p>
-        <div
-          className="company-view-switch"
-          role="group"
-          aria-label="Company display"
-        >
-          <button
-            type="button"
-            aria-pressed={!comparing}
-            onClick={() => update('view', '')}
-          >
-            {pair('企业目录', 'Directory')}
-          </button>
-          <button
-            type="button"
-            aria-pressed={comparing}
-            onClick={() => update('view', 'compare')}
-          >
-            {pair('比较业务', 'Compare roles')}
-          </button>
-        </div>
       </div>
       {!companies.length ? (
         <div className="company-empty">
@@ -244,18 +231,9 @@ export default function CompanyDirectoryPage() {
             </div>
             <p className="company-muted">
               {pair(
-                '圆点表示报告归纳的主要角色；空白不表示没有任何相关业务。这些分类不是市场份额或质量评分。作者依据J27至J41进行分类。',
+                '圆点表示报告归纳的主要角色。空白也可能有相关业务。这些分类不用于衡量市场份额或服务质量。',
                 matrix.caption,
-              )}{' '}
-              {matrix.sources.map((id) => (
-                <a
-                  className="company-citation"
-                  href={'#company-source-' + id}
-                  key={id}
-                >
-                  [{id}]
-                </a>
-              ))}
+              )}
             </p>
           </div>
           <div className="company-comparison company-scope-card">
