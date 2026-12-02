@@ -70,6 +70,7 @@ export default function SchoolPage() {
   const operations = school.operations || {}
   const study = school.caseStudy || {}
   const sections = study.sections || {}
+  const hasLearning = Boolean(sections.china || school.transferIdeas?.length)
   const facts = study.facts || [
     { label: ['服务年龄', 'Age range'], value: school.ages },
     {
@@ -104,7 +105,7 @@ export default function SchoolPage() {
               <Value value={study.heroTitle || school.approachLabel} compact />
             </h2>
             <p className="case-introduction">
-              <Value value={study.heroIntro || school.summary} compact />
+              <Value value={study.heroIntro || school.profileIntro || school.summary} compact />
             </p>
             <Link className="case-back-link" to={directoryPath}>
               <span aria-hidden="true">←</span>{' '}
@@ -117,7 +118,7 @@ export default function SchoolPage() {
 
       <nav className="case-contents" aria-label="School profile contents">
         <div className="case-wrap">
-          {caseSections.map((section) => (
+          {caseSections.filter((section) => section.id !== 'learning' || hasLearning).map((section) => (
             <Link key={section.id} to={'#' + section.id} state={location.state}>
               {pair(...section.label)}
             </Link>
@@ -233,12 +234,10 @@ export default function SchoolPage() {
                       <a href={photo.source} target="_blank" rel="noreferrer">
                         {photo.credit} ↗
                       </a>
-                      {' · '}
-                      <a href={photo.license} target="_blank" rel="noreferrer">
-                        CC BY 2.0
-                      </a>
-                      {' · '}
-                      {photo.year}
+                      {photo.license && (
+                        <> · <a href={photo.license} target="_blank" rel="noreferrer">CC BY 2.0</a></>
+                      )}
+                      {photo.year && ` · ${photo.year}`}
                     </span>
                   </figcaption>
                 </figure>
@@ -326,14 +325,14 @@ export default function SchoolPage() {
                       <Value value={operations.staffing} />
                     </td>
                   </tr>
-                  <tr>
+                  {operations.safety?.some(Boolean) && <tr>
                     <th scope="row">
                       {pair('安全与接送制度', 'Safety & collection procedures')}
                     </th>
                     <td>
                       <Value value={operations.safety} />
                     </td>
-                  </tr>
+                  </tr>}
                 </tbody>
               </table>
             </div>
@@ -376,14 +375,14 @@ export default function SchoolPage() {
                     <Value value={operations.hours} />
                   </p>
                 </article>
-                <article className="case-card">
+                {operations.management?.some(Boolean) && <article className="case-card">
                   <h3>
                     {pair('管理计划与成效', 'Management plans & outcomes')}
                   </h3>
                   <p>
                     <Value value={operations.management} />
                   </p>
-                </article>
+                </article>}
               </div>
               <h3 className="case-subheading">
                 {pair('费用与资助', 'Fees & financial support')}
@@ -396,7 +395,7 @@ export default function SchoolPage() {
           )}
         </CaseSection>
 
-        <CaseSection id="learning" title={sections.china?.title}>
+        {hasLearning && <CaseSection id="learning" title={sections.china?.title}>
           <span className="case-anchor" id="china" />
           {sections.china ? (
             <SchoolCaseBlocks blocks={sections.china.blocks} />
@@ -411,7 +410,7 @@ export default function SchoolPage() {
               <RecordCards records={school.transferIdeas || []} />
             </>
           )}
-        </CaseSection>
+        </CaseSection>}
 
         <CaseSection id="sources" title={sections.sources?.title}>
           <span className="case-anchor" id="school-sources" />
@@ -434,6 +433,11 @@ export default function SchoolPage() {
                 : pair('资料查阅日期', 'Sources checked')}
               : {school.checked || <MissingData compact />}
             </p>
+            {school.researchUpdated && (
+              <p className="case-source-date">
+                {pair('补充资料查阅日期', 'Additional research checked')}: {school.researchUpdated}
+              </p>
+            )}
             {study.provenance && (
               <p className="case-source-date">
                 {pair('案例资料日期', 'Case study source date')}:{' '}

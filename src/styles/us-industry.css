@@ -1,0 +1,291 @@
+.country-topic-content.us-industry-page {
+  width: min(90vw, 1600px);
+  margin: 36px auto 60px;
+}
+
+.research-page.us-industry-article {
+  width: min(90vw, 1040px);
+}
+
+.us-tab-evidence {
+  margin-block: 28px;
+}
+.us-tab-evidence > h2 {
+  margin-bottom: 16px;
+}
+.us-tab-evidence-groups {
+  display: grid;
+  gap: 24px;
+}
+.us-tab-evidence-group h3 {
+  margin-bottom: 8px;
+}
+.us-tab-evidence .research-topic-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 12px;
+}
+.us-tab-evidence .detail-modal-card {
+  min-height: 126px;
+}
+.us-tab-evidence .detail-modal-title {
+  margin-top: 0;
+  padding-right: 0;
+}
+.us-tab-evidence .detail-modal-summary {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.us-tab-evidence .detail-modal-summary > .pair {
+  display: flex;
+}
+.us-tab-evidence-more {
+  margin-top: 20px;
+}
+.us-tab-evidence-more > summary {
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+.us-tab-evidence-modal .research-table-scroll {
+  max-width: 100%;
+}
+.us-tab-evidence-modal .us-tab-evidence-reading {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+.us-tab-evidence-reading > .us-industry-link {
+  margin-top: 4px;
+  font-size: var(--text-small);
+}
+.us-tab-evidence-modal .research-figure {
+  max-width: 100%;
+}
+
+.us-industry-page .research-nav {
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.us-industry-page .research-chart-grid > .research-figure {
+  margin: 0 0 24px;
+}
+
+.us-industry-page .us-overview-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+
+.us-overview-metrics dd.us-metric-note {
+  font: inherit;
+  font-size: var(--text-small);
+}
+.us-metric-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.us-industry-link,
+.us-industry-related a {
+  display: inline-block;
+  color: var(--page-green);
+}
+
+.us-industry-link[target='_blank'] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.us-industry-link {
+  margin-top: 16px;
+}
+
+.us-industry-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin-block: 20px;
+}
+
+.us-industry-table caption {
+  padding: 8px 0;
+  font-weight: 600;
+  text-align: start;
+}
+
+.research-table-scroll.us-report-table table {
+  border: 1px solid var(--page-rule);
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.research-table-scroll.us-report-table thead {
+  background: transparent;
+}
+
+.us-report-table thead th {
+  background: #e9eee1;
+}
+
+.us-report-table thead tr:first-child th:first-child {
+  border-start-start-radius: 11px;
+}
+.us-report-table thead tr:first-child th:last-child {
+  border-start-end-radius: 11px;
+}
+.us-report-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.research-table-scroll.us-state-table table {
+  min-width: 930px;
+  border: 1px solid var(--page-rule);
+  font-variant-numeric: tabular-nums;
+}
+
+.us-state-table th small {
+  display: block;
+  margin-top: 6px;
+  color: var(--page-muted);
+  font-weight: 400;
+}
+
+.us-state-table td {
+  white-space: nowrap;
+}
+
+.us-state-table-hint {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .us-state-table-hint {
+    display: block;
+  }
+}
+
+.us-industry-prose > h3 {
+  margin: 24px 0 8px;
+}
+
+.us-industry-figure :is(details, a) {
+  display: block;
+}
+
+.us-industry-figure .research-source-links a {
+  display: inline;
+}
+
+.us-industry-figure :is(img, summary) {
+  margin-block: 10px;
+}
+
+.us-industry-figure summary {
+  cursor: pointer;
+}
+
+.us-industry-plot {
+  margin-block: 18px;
+}
+.us-plot-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.us-plot-svg text {
+  font-family: inherit;
+  font-size: 14px;
+  fill: var(--page-copy);
+}
+.us-plot-bars,
+.us-plot-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.us-plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 14px;
+}
+.us-plot-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.us-plot-legend li > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.us-plot-bars > li {
+  display: grid;
+  grid-template-columns: minmax(115px, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 15px;
+  margin-block: 11px;
+}
+.us-plot-bar-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9ch;
+  align-items: center;
+  gap: 8px;
+}
+.us-plot-bar-pair strong,
+.us-plot-stacked-values {
+  font-size: 13px;
+}
+.us-plot-bar-pair strong {
+  text-align: end;
+}
+.us-plot-stacked {
+  display: flex;
+  width: 100%;
+  gap: 0;
+  height: 12px;
+}
+.us-plot-stacked i {
+  height: 100%;
+}
+.us-plot-stacked-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 4px;
+}
+.us-plot-interval .research-bar-track {
+  overflow: visible;
+}
+.us-plot-interval .research-bar-track b {
+  width: 4px;
+  height: 18px;
+  background: var(--page-green);
+  position: absolute;
+  top: -3px;
+}
+.us-plot-table,
+.us-plot-original {
+  margin-block: 10px;
+}
+.research-figure .us-plot-table table {
+  min-width: 0;
+}
+.us-plot-table td {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .us-plot-bars > li {
+    grid-template-columns: 1fr;
+  }
+  .us-plot-svg text {
+    font-size: 16px;
+  }
+  .us-plot-table :is(td, th) {
+    padding-inline: 9px;
+  }
+}

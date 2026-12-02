@@ -4,26 +4,25 @@ import useLanguage from '../../hooks/useLanguage'
 import SectionHeading from '../common/SectionHeading'
 import ArticleCard from './ArticleCard'
 import { MissingDataPanel } from '../common/MissingData'
+import SearchInput from '../common/SearchInput'
+import { matchesSearch, searchTerms } from '../../data/search'
 
 export default function ArticleList({ operations = false }) {
-  const { pair } = useLanguage()
-  const { english } = useLanguage()
+  const { pair, text } = useLanguage()
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('all')
+  const terms = searchTerms(query)
   const filtered = articles.filter(
     (article) =>
       (topic === 'all' || article.id === topic) &&
-      [...article.title, ...article.intro, ...article.category]
-        .join(' ')
-        .toLowerCase()
-        .includes(query.toLowerCase()),
+      matchesSearch([...article.title, ...article.intro, ...article.category], terms),
   )
   return (
     <section className={'section articles-section' + (operations ? ' operations-articles' : '')} id="articles">
       {!operations && (
         <SectionHeading
           number="02"
-          zh="ç»™ç»è¥è€…çš„å®žè·µè§‚å¯Ÿ"
+          zh="给经营者的实践观察"
           en="Ideas for everyday leadership"
           to="/japan/operations"
         />
@@ -47,14 +46,14 @@ export default function ArticleList({ operations = false }) {
         </div>
         <label className="search">
           <span>⌕</span>
-          <input
-            aria-label="Search sample articles"
-            placeholder={english ? 'Search features…' : '搜索专题 / Search…'}
+          <SearchInput
+            aria-label={text('搜索样稿', 'Search sample articles')}
+            placeholder={text('搜索专题…', 'Search features…')}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onValueChange={setQuery}
           />
           {query && (
-            <button aria-label="Clear search" onClick={() => setQuery('')}>
+            <button type="button" aria-label={text('清除搜索', 'Clear search')} onClick={() => setQuery('')}>
               ×
             </button>
           )}

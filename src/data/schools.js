@@ -1,4 +1,6 @@
 import { fujiCaseStudy } from './fujiCaseStudy'
+import { enrichSchoolProfile } from './schoolProfileResearch'
+import { matchesSearch, searchTerms } from './search'
 
 // Provider categories require a verified source record; an empty array means unverified.
 export const schools = [
@@ -124,8 +126,12 @@ export const schools = [
     approachLabel: ['游戏与研究', 'Play & research'],
     ages: ['3–5岁', 'Ages 3–5'],
     summary: [
-      '通过园方公开的教育使命，了解游戏、儿童兴趣与大学附属园的研究职责。',
-      'Read the school’s published mission connecting play, children’s interests and university-based research.',
+      '以游戏和儿童兴趣为主的大学附属幼稚园。',
+      'A university kindergarten where children learn through play and follow their interests.',
+    ],
+    profileIntro: [
+      '游戏是这里一天的主角，孩子的兴趣也是教师了解他们的起点。刚入园的三岁孩子可以先和家长来看看，再从短短的半天开始，慢慢熟悉老师和园里的生活。',
+      'Play is at the heart of this university kindergarten. Teachers pay attention to what catches a child’s interest. For a three-year-old just starting out, getting to know the school can begin with a visit with a parent, followed by shorter days while the people and places become familiar.',
     ],
     policy: [
       [
@@ -221,8 +227,12 @@ export const schools = [
     approachLabel: ['游戏与共同生活', 'Play & shared life'],
     ages: ['3–5岁 · 3个年级', 'Ages 3–5 · three age groups'],
     summary: [
-      '了解园方如何描述儿童的安全感、同伴关系与游戏生活。',
-      'Explore the school’s description of belonging, peer relationships and play.',
+      '孩子通过游戏和共同生活认识伙伴、建立友谊。',
+      'Children get to know one another through play and shared routines.',
+    ],
+    profileIntro: [
+      '在和光，孩子可以找个小角落翻绘本，也可以和伙伴一起玩过家家。交朋友就从这些小事开始：商量谁演哪个角色，或是挪个位置，让另一个孩子也能加入。',
+      'At Wako, a child can settle into a quiet nook with a picture book or join friends for pretend play. A game gives children small chances to get to know each other, whether they’re deciding who plays which part or making room for someone who wants to join.',
     ],
     policy: [
       [
@@ -351,8 +361,12 @@ export const schools = [
     approachLabel: ['游戏本位', 'Play-based'],
     ages: ['3–5岁 · Nursery项目', 'Ages 3–5 · Nursery programme'],
     summary: [
-      '以园方公布的Nursery项目资料为范围，梳理班级组织、半日安排、家庭费用与研究职责。',
-      'A source-led profile of the school’s Nursery programme, covering class organisation, session schedules, family costs and its research role.',
+      '半日班安排室内外游戏、点心和故事时间。',
+      'A half-day programme with indoor and outdoor play, snack and story time.',
+    ],
+    profileIntro: [
+      '在宾幼儿学校的半日班里，孩子有一大段时间可以自己选活动。有人在户外踩着树桩练平衡，有人留在室内玩。点心时大家坐下来聊天，来接孩子的大人也可以一起听最后的故事。',
+      'At Bing, a morning or afternoon session gives children a long stretch to choose their own play. One child might balance on tree stumps outside while another stays indoors. Snack brings children together to talk, and adults arriving for pickup can join the closing story.',
     ],
     policy: [
       [
@@ -461,8 +475,12 @@ export const schools = [
     approachLabel: ['瑞吉欧启发式', 'Reggio-inspired'],
     ages: ['8周–5岁', '8 weeks–5 years'],
     summary: [
-      '了解园方关于儿童能力、探究与共同体关系的教育立场。',
-      'Explore the school’s stated views on children’s capabilities, inquiry and community.',
+      '孩子通过动手尝试和小组项目探索自己的想法。',
+      'Children explore their ideas through hands-on activities and group projects.',
+    ],
+    profileIntro: [
+      '这里的孩子有时间把一个想法慢慢试出来。他们可以在教室的小工作区摆弄材料，把发现讲给同伴听，下午再接着做。照料植物、一起吃饭和户外游戏也穿插在一天里。',
+      'At Boulder Journey School, children have time to come back to an idea. They might try out materials in a small classroom studio, talk over what they found with friends, then pick up the project again in the afternoon. There’s also time to tend plants, share a meal and play outside.',
     ],
     policy: [
       [
@@ -553,8 +571,12 @@ export const schools = [
       'Children’s House: programme page says ages 3–6; admissions page says 3–5',
     ],
     summary: [
-      '仅介绍儿童之家项目，关注感官学习、教师观察与户外环境。',
-      'A Children’s House profile focused on hands-on learning, observation and outdoor environments.',
+      '儿童之家让孩子动手学习，也有空间到户外探索。',
+      'The Children’s House offers hands-on learning and room to explore outdoors.',
+    ],
+    profileIntro: [
+      '走进儿童之家，数学就在孩子手边。孩子可以把一颗金色串珠和一整串放在一起比较，亲手摸一摸数量的差别。教室的门直接通往户外，菜园也是孩子探索的地方。',
+      'In Greenspring’s Children’s House, children can hold a maths idea in their hands. A single golden bead beside a bar of ten lets them see and feel the difference between one and ten. Each classroom also opens onto an outdoor learning space, and the school grounds include vegetable gardens to explore.',
     ],
     policy: [
       [
@@ -619,30 +641,24 @@ export const schools = [
       },
     ],
   },
-]
-
-function normalizeSearchText(value) {
-  return value.normalize('NFKC').toLocaleLowerCase().trim()
-}
+].map(enrichSchoolProfile)
 
 export function filterSchools(
   records,
   { query = '', region = 'all', approach = 'all' } = {},
 ) {
-  const term = normalizeSearchText(query)
+  const terms = searchTerms(query)
   return records.filter(
     (school) =>
       (region === 'all' || school.region === region) &&
       (approach === 'all' || school.approach === approach) &&
-      [
+      matchesSearch([
+        school.code,
         school.original,
         ...(school.name || []),
         ...(school.aliases || []),
         ...(school.location || []),
         ...(school.approachLabel || []),
-      ]
-        .filter(Boolean)
-        .map(normalizeSearchText)
-        .some((candidate) => candidate.includes(term)),
+      ], terms),
   )
 }

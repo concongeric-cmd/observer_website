@@ -1,68 +1,170 @@
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router'
 import useLanguage from '../../hooks/useLanguage'
 import { japanCompanyReport as report } from '../../data/japanCompanyReport'
 import { chineseCompanySources } from '../../data/companyBilingual'
 import { researchFigureMetadata } from '../../data/japanResearchPresentation'
 import { companyChartLabels } from '../../data/companyChartLabels'
 
-function Citations({ ids = [] }) {
-  return ids.map((id) => (
-    <a className="company-citation" href={'#company-source-' + id} key={id}>
-      [{id}]
-    </a>
-  ))
-}
-
-export function CompanySources({
-  ids = Object.keys(report.sources),
-  open = false,
-}) {
+export function CompanySources({ ids, sources = report.sources }) {
   const { pair } = useLanguage()
+  const sheetRef = useRef(null)
+
+  useEffect(() => {
+    const revealCitation = () => {
+      const id = window.location.hash.slice(1)
+      if (!id.startsWith('company-source-')) return
+      const sheet = sheetRef.current
+      const source = document.getElementById(id)
+      if (!sheet || !source || !sheet.contains(source)) return
+      sheet.open = true
+      source.scrollIntoView({ block: 'start' })
+    }
+    revealCitation()
+    window.addEventListener('hashchange', revealCitation)
+    return () => window.removeEventListener('hashchange', revealCitation)
+  }, [])
+
   return (
     <section className="company-sources" id="company-sources">
-      <h2>{pair('来源与证据', 'Sources & evidence')}</h2>
-      <p>
-        {pair('报告资料截止日期', 'Report research cutoff')}: {report.cutoff}
-      </p>
-      <p className="company-muted">
-        {pair(
-          '原报告于2026年10月21日核对资料。政府数据保留原统计日期及暂定状态。企业自述、实际财务结果和作者分析分别标识，参考编号连接正文与原始来源及表格。',
-          report.sourceNote,
-        )}
-      </p>
-      {ids.map((id) => {
-        const source = report.sources[id]
-        if (!source) return null
-        return (
-          <details id={'company-source-' + id} key={id} open={open}>
-            <summary>
-              [{id}]{' '}
-              {chineseCompanySources[id]
-                ? pair(chineseCompanySources[id].titleZh, source.title)
-                : source.title}
-            </summary>
-            <p>
-              {chineseCompanySources[id]
-                ? pair(chineseCompanySources[id].noteZh, source.note)
-                : source.note}
-            </p>
-            <ul>
-              {[
-                ...new Set([
-                  ...source.urls,
-                  ...(chineseCompanySources[id]?.urls || []),
-                ]),
-              ].map((url) => (
-                <li key={url}>
-                  <a href={url} target="_blank" rel="noreferrer">
-                    {url} ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )
-      })}
+      <details className="company-source-sheet" ref={sheetRef}>
+        <summary>{pair('来源与证据', 'Sources & evidence')}</summary>
+        <div className="company-source-entries">
+          {(ids || Object.keys(sources)).map((id) => {
+            const source = sources[id]
+            if (!source) return null
+            return (
+              <div
+                id={'company-source-' + id}
+                key={id}
+                className="company-source-entry"
+              >
+                <h3>
+                  {sources === report.sources && chineseCompanySources[id]
+                    ? pair(chineseCompanySources[id].titleZh, source.title)
+                    : source.title}
+                </h3>
+                {source.note && <p lang="en">{source.note}</p>}
+                <ul>
+                  {[
+                    ...new Set([
+                      ...source.urls,
+                      ...(sources === report.sources
+                        ? chineseCompanySources[id]?.urls || []
+                        : []),
+                    ]),
+                  ].map((url) => (
+                    <li key={url}>
+                      <a href={url} target="_blank" rel="noreferrer">
+                        {url}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
+        </div>
+      </details>
     </section>
+  )
+}
+
+function ReportTable({ block }) {
+  const { text } = useLanguage()
+  return (
+    <div
+      className="company-table-scroll company-report-table"
+      tabIndex={0}
+      role="region"
+      aria-label={block.title}
+      lang="en"
+    >
+      <table>
+        <caption>{block.title}</caption>
+        <thead>
+          <tr>
+            {block.columns.map((column, index) => (
+              <th scope="col" key={index}>
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row, index) => (
+            <tr key={index}>
+              {row.map((cell, column) => {
+                const Cell = column === 0 ? 'th' : 'td'
+                return (
+                  <Cell key={column} scope={column === 0 ? 'row' : undefined}>
+                    {cell.to ? (
+                      <Link to={cell.to}>{cell.text}</Link>
+                    ) : (
+                      cell.text || (
+                        <span
+                          aria-label={text(
+                            '原表留空',
+                            'Blank in source report',
+                          )}
+                        >
+                          —
+                        </span>
+                      )
+                    )}
+                  </Cell>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function ReportFigure({ block }) {
+  const { pair } = useLanguage()
+  return (
+    <figure className="company-chart" id={block.id}>
+      <h4 lang="en">{block.title}</h4>
+      <p lang="en">{block.reading}</p>
+      <details className="company-original-figure">
+        <summary>
+          {pair('查看原图（中文）', 'Show original chart (Chinese)')}
+        </summary>
+        <a
+          href={
+            import.meta.env.BASE_URL + 'images/us-company-report/' + block.file
+          }
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            src={
+              import.meta.env.BASE_URL +
+              'images/us-company-report/' +
+              block.file
+            }
+            alt={block.title}
+            loading="lazy"
+          />
+        </a>
+      </details>
+      <figcaption>
+        <dl className="research-chart-meta">
+          <div>
+            <dt>{pair('单位', 'Units')}</dt>
+            <dd lang="en">{block.unit}</dd>
+          </div>
+          <div>
+            <dt>{pair('统计期', 'Period')}</dt>
+            <dd lang="en">{block.period}</dd>
+          </div>
+        </dl>
+        <span lang="en">{block.text}</span>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -126,8 +228,7 @@ function ReportChart({ block }) {
           {block.captionZh
             ? pair(block.captionZh, block.caption)
             : block.caption}
-        </span>{' '}
-        <Citations ids={block.sources} />
+        </span>
         {meta && (
           <dl className="research-chart-meta">
             <div>
@@ -170,11 +271,18 @@ export default function CompanyReportContent({ blocks = [] }) {
               pair(block.textZh, block.text)
             ) : (
               <span lang="en">{block.text}</span>
-            )}{' '}
-            <Citations ids={block.sources} />
+            )}
           </p>
         ) : block.type === 'chart' ? (
           <ReportChart block={block} key={block.id} />
+        ) : block.type === 'heading' ? (
+          <h3 lang="en" key={index}>
+            {block.text}
+          </h3>
+        ) : block.type === 'table' ? (
+          <ReportTable block={block} key={index} />
+        ) : block.type === 'figure' ? (
+          <ReportFigure block={block} key={block.id} />
         ) : null,
       )}
     </div>
