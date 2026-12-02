@@ -81,27 +81,27 @@ export const sectionDescriptions = {
 }
 export const sources = {
   cfa: {
-    name: 'こども家庭庁 · Children and Families Agency',
-    title: '保育所等関連状況取りまとめ（令和8年4月1日）',
+    name: ['儿童家庭厅', 'Children and Families Agency'],
+    title: ['截至2026年4月1日的托育服务统计', 'Childcare provision statistics as of 1 April 2026'],
     url: 'https://www.cfa.go.jp/policies/hoiku/torimatome/r8/',
     period: '2026-04-01',
     checked: '2026-11-12',
   },
   fuji: {
-    name: 'ふじようちえん · Fuji Kindergarten',
-    title: '教育方針 · Educational policy',
+    name: ['藤幼儿园', 'Fuji Kindergarten'],
+    title: ['教育方针', 'Educational policy'],
     url: 'https://fujikids.jp/guide/educational-policy/',
     checked: '2026-11-12',
   },
   mextEvaluation: {
-    name: '文部科学省 · Ministry of Education, Culture, Sports, Science and Technology',
-    title: '幼児理解に基づいた評価 / Assessment based on understanding young children',
+    name: ['文部科学省', 'Ministry of Education, Culture, Sports, Science and Technology'],
+    title: ['以理解幼儿为基础的评价', 'Assessment based on understanding young children'],
     url: 'https://www.mext.go.jp/a_menu/shotou/youchien/07121724/1296261.htm',
     checked: '2026-11-12',
   },
   mhlwGuidelines: {
-    name: '厚生労働省 · Ministry of Health, Labour and Welfare',
-    title: '保育所保育指針 / Guidelines for Nursery School Care',
+    name: ['厚生劳动省', 'Ministry of Health, Labour and Welfare'],
+    title: ['保育所保育指南', 'Guidelines for Nursery School Care'],
     url: 'https://www.mhlw.go.jp/web/t_doc?dataId=00010450&dataType=0',
     checked: '2026-11-12',
   },

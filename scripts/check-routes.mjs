@@ -56,7 +56,7 @@ try {
       )
       assert.ok(!html.includes('404 / THE OBSERVER'), path + ': page exists')
       const nav = html.match(
-        /<nav[^>]*aria-label="Main navigation"[^>]*>[\s\S]*?<\/nav>/,
+        /<nav[^>]*aria-label="(?:Main navigation|主导航)"[^>]*>[\s\S]*?<\/nav>/,
       )[0]
       const active = [...nav.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)]
       assert.equal(active.length, 1, path + ': one active nation or top tab')

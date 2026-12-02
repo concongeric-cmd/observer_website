@@ -2,9 +2,9 @@ import { Link, NavLink } from 'react-router'
 import useLanguage from '../../hooks/useLanguage'
 
 export default function ResearchNavigation() {
-  const { pair } = useLanguage()
+  const { pair, text } = useLanguage()
   return (
-    <nav className="research-nav" aria-label="Japan research navigation">
+    <nav className="research-nav" aria-label={text('日本研究导航', 'Japan research navigation')}>
       {[
         ['/japan/overview', ['全国概况', 'National overview']],
         ['/japan/regions', ['地区数据', 'Regional data']],
@@ -22,7 +22,7 @@ export function ResearchEntry() {
   return (
     <section className="research-entry">
       <div>
-        <span className="eyebrow">JAPAN · RESEARCH</span>
+        <span className="eyebrow">{pair('日本 · 研究', 'JAPAN · RESEARCH')}</span>
         <h2>
           {pair(
             '了解园所背后的行业与地区',

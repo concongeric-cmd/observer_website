@@ -11,7 +11,7 @@ const navigation = [
   ['/about', '关于本站', 'About'],
 ]
 export default function Header() {
-  const { pair, english, mode, setMode } = useLanguage()
+  const { pair, text, english, mode, setMode } = useLanguage()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const navRef = useRef(null)
@@ -51,7 +51,11 @@ export default function Header() {
     <>
       <header className="header">
         <Brand />
-        <nav className={menuOpen ? 'mobile-open' : ''} aria-label="Main navigation" ref={navRef}>
+        <nav
+          className={menuOpen ? 'mobile-open' : ''}
+          aria-label={text('主导航', 'Main navigation')}
+          ref={navRef}
+        >
           {navigation.map(([path, zh, en]) => (
             <NavLink
               to={path}
@@ -68,7 +72,11 @@ export default function Header() {
           className="mobile-menu-button"
           type="button"
           aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-label={
+            menuOpen
+              ? text('关闭导航菜单', 'Close navigation menu')
+              : text('打开导航菜单', 'Open navigation menu')
+          }
           onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? '×' : '☰'}
@@ -76,8 +84,11 @@ export default function Header() {
         <button
           className="language-button"
           type="button"
-          aria-label="Cycle display language: English, Chinese, bilingual"
-          title="Cycle display language"
+          aria-label={text(
+            '切换显示语言（英文、中文、中英双语）',
+            'Cycle display language: English, Chinese, bilingual',
+          )}
+          title={text('切换显示语言', 'Cycle display language')}
           onClick={() => setMode(mode === 'en' ? 'zh' : mode === 'zh' ? 'bilingual' : 'en')}
         >
           {mode === 'en' ? 'EN / \u4e2d' : mode === 'zh' ? '\u4e2d / EN' : '\u4e2d + EN'}
