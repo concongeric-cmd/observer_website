@@ -27,7 +27,7 @@ export default function CountryLayout() {
     : null
   const article = articles.find((item) => item.id === articleId)
   const companyName = (countrySlug === 'japan' ? companyNames : usCompanyNames)[companyId]
-  const { pair, mode } = useLanguage()
+  const { pair, text, mode } = useLanguage()
   const countryNav = useRef(null)
 
   useEffect(() => {
@@ -157,10 +157,10 @@ export default function CountryLayout() {
             <div className="country-workspace-intro">
               <div className="country-workspace-title">
                 <p className="eyebrow">
-                  {country.code} ·{' '}
-                  {isDirectory
-                    ? 'SCHOOL DIRECTORY'
-                    : pageSection?.[2]?.toUpperCase()}
+                  {pair(
+                    `${country.name[0]} · ${isDirectory ? '园所目录' : pageSection?.[1] || ''}`,
+                    `${country.code} · ${isDirectory ? 'SCHOOL DIRECTORY' : pageSection?.[2]?.toUpperCase() || ''}`,
+                  )}
                 </p>
                 <h1>{pair(...(title || country.title))}</h1>
                 <p className="country-workspace-description">
@@ -184,7 +184,7 @@ export default function CountryLayout() {
           )}
         </div>
       </div>
-      <nav className="country-nav" aria-label="Country topics" ref={countryNav}>
+      <nav className="country-nav" aria-label={text('国家栏目', 'Country topics')} ref={countryNav}>
         <NavLink
           to={base}
           end

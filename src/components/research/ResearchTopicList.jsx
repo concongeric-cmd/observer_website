@@ -4,12 +4,17 @@ import useLanguage from '../../hooks/useLanguage'
 import { researchPath } from '../../data/researchPath'
 import { matchesSearch, searchTerms } from '../../data/search'
 import SearchInput from '../common/SearchInput'
-import { prefectureNameInChinese } from '../../data/prefectureNames'
+import {
+  prefectureNameInChinese,
+  prefectureSearch,
+} from '../../data/prefectureNames'
 
 export default function ResearchTopicList({
   topics,
   filterTypes = false,
   getTopicPath = researchPath,
+  matchesTopic,
+  searchLabel = ['搜索研究主题', 'Search research topics'],
   volumeOptions,
   sectionOptions,
 }) {
@@ -27,12 +32,19 @@ export default function ResearchTopicList({
     regional_statistic: ['地区统计', 'Regional statistics'],
   }
   const terms = searchTerms(query)
+  const matchesPrefecture = prefectureSearch(
+    topics.filter((topic) => topic.regionId).map((topic) => topic.title),
+    terms,
+  )
+  const matchesTopicQuery =
+    matchesTopic ||
+    ((topic) =>
+      topic.regionId
+        ? matchesPrefecture(topic.title)
+        : matchesSearch(topic.title, terms))
   const filtered = topics.filter(
     (topic) =>
-      matchesSearch([
-        ...topic.title,
-        topic.regionId && prefectureNameInChinese(topic.title[0]),
-      ], terms) &&
+      matchesTopicQuery(topic, terms) &&
       (!volumeOptions || volume === 'all' || String(topic.volume) === volume) &&
       (!sectionOptions || section === 'all' || topic.section === section) &&
       (!filterTypes ||
@@ -51,7 +63,7 @@ export default function ResearchTopicList({
     <div className="research-topic-browser">
       <div className="research-filters">
         <label>
-          {pair('搜索研究主题', 'Search research topics')}
+          {pair(...searchLabel)}
           <SearchInput
             type="search"
             value={query}
@@ -113,7 +125,10 @@ export default function ResearchTopicList({
             key={topic.id}
           >
             <span className="research-small">
-              {pair(...types[topic.recordType])} ·{' '}
+              {topic.stateId
+                ? pair('州级档案', 'State profile')
+                : pair(...types[topic.recordType])}{' '}
+              ·{' '}
               {String(topic.volume).padStart(2, '0')}.
               {String(topic.number).padStart(2, '0')}
             </span>

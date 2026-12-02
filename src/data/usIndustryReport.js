@@ -1,9 +1,48 @@
 import index from './us-industry/index.json'
 import { sections } from './content'
+import { matchesSearch, searchTerms } from './search'
 
 export const usIndustryBase = '/united-states'
 export const usIndustryCutoff = index.cutoff
-export const usIndustryStates = index.states
+export const usIndustryStates = index.states.map((state) =>
+  state.id === 'district-of-columbia'
+    ? { ...state, name: ['华盛顿特区', state.name[1]] }
+    : state,
+)
+
+const stateSearchAliases = {
+  california: ['加州', '加利福尼亞州'],
+  'district-of-columbia': [
+    '哥伦比亚特区',
+    '哥倫比亞特區',
+    '華盛頓特區',
+    '华府',
+    '華府',
+    'Washington DC',
+    'Washington, D.C.',
+  ],
+  florida: ['佛州', '佛羅里達州'],
+  massachusetts: ['麻州', '麻萨诸塞州', '麻薩諸塞州', '馬薩諸塞州'],
+  'new-york': ['纽约', '紐約州'],
+  pennsylvania: ['宾州', '賓州', '賓夕法尼亞州'],
+  texas: ['得州', '德州', '德克萨斯州', '德克薩斯州', '得克薩斯州'],
+  washington: ['華盛頓州'],
+}
+
+const stateIdsByAlias = new Map(
+  Object.entries(stateSearchAliases).flatMap(([stateId, aliases]) =>
+    aliases.map((alias) => [searchTerms(alias).join(' '), stateId]),
+  ),
+)
+
+export function matchesUSStateSearch(stateId, name, terms) {
+  const exactAlias = stateIdsByAlias.get(terms.join(' '))
+  if (exactAlias) return stateId === exactAlias
+  return matchesSearch(
+    [...name, stateId, ...(stateSearchAliases[stateId] || [])],
+    terms,
+  )
+}
 
 const volumeTitlesZh = [
   '行业概况与历史',
@@ -53,7 +92,7 @@ export const usIndustrySections = [
 export const usIndustryTopics = index.topics.map((topic) => ({
   ...topic,
   title: topic.stateId
-    ? usIndustryStates[topic.number - 1].name
+    ? usIndustryStates.find(({ id }) => id === topic.stateId).name
     : [
         chapterTitlesZh[topic.volume - 1][topic.number - 1],
         titleOverrides[topic.id] || topic.title,

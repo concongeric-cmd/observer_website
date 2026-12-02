@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { LanguageContext } from './LanguageContext'
 
 export default function LanguageProvider({ children }) {
@@ -9,6 +9,10 @@ export default function LanguageProvider({ children }) {
       : 'en'
   })
   const english = mode !== 'zh'
+  useEffect(() => {
+    document.documentElement.lang = english ? 'en' : 'zh-CN'
+  }, [english])
+
   const text = (zh, en) =>
     mode === 'bilingual' ? `${en} / ${zh}` : english ? en : zh
   const setMode = (nextMode) => {
