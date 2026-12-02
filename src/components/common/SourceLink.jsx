@@ -1,6 +1,9 @@
 import { sources } from '../../data/content'
+import useLanguage from '../../hooks/useLanguage'
+
 export default function SourceLink({ sourceId }) {
   const source = sources[sourceId]
+  const { pair } = useLanguage()
   return (
     <a
       className="source-link"
@@ -8,7 +11,10 @@ export default function SourceLink({ sourceId }) {
       target="_blank"
       rel="noreferrer"
     >
-      {source.name} · {source.title} ↗
+      {pair(
+        `${source.name[0]} · ${source.title[0]}`,
+        `${source.name[1]} · ${source.title[1]}`,
+      )} ↗
     </a>
   )
 }

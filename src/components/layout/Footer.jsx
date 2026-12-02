@@ -3,7 +3,7 @@ import useLanguage from '../../hooks/useLanguage'
 import Brand from './Brand'
 
 export default function Footer() {
-  const { pair } = useLanguage()
+  const { pair, text } = useLanguage()
 
   return (
     <footer className="site-footer">
@@ -14,7 +14,7 @@ export default function Footer() {
           'A comparative reference for early childhood owners, directors, and education leaders.',
         )}</p>
       </div>
-      <nav className="site-footer-links" aria-label="Footer navigation">
+      <nav className="site-footer-links" aria-label={text('页脚导航', 'Footer navigation')}>
         <section>
           <strong>{pair('国家栏目', 'Country Portals')}</strong>
           <Link to="/united-states">{pair('美国', 'United States')}</Link>

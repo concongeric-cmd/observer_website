@@ -396,7 +396,7 @@ export default function JapanResearchPage({ sectionId, view }) {
         </Link>
         <header>
           <span className="eyebrow">
-            JAPAN · {topic.recordType.replaceAll('_', ' ').toUpperCase()}
+            {pair('日本 · 研究主题', 'JAPAN · RESEARCH TOPIC')}
           </span>
           <h1>{pair(...topic.title)}</h1>
           <p>
@@ -445,7 +445,11 @@ export default function JapanResearchPage({ sectionId, view }) {
           </p>
         </header>
         <ResearchNavigation />
-        <ResearchTopicList topics={japanResearchIndex} filterTypes />
+        <ResearchTopicList
+          topics={japanResearchIndex}
+          filterTypes
+          searchLabel={['搜索研究主题或都道府县', 'Search topics or prefectures']}
+        />
       </div>
     )
   if (section === 'overview')

@@ -17,8 +17,8 @@ import {
 } from '../components/research/ResearchContent'
 import NotFoundPage from './NotFoundPage'
 import SearchInput from '../components/common/SearchInput'
-import { matchesSearch, searchTerms } from '../data/search'
-import { prefectureNameInChinese } from '../data/prefectureNames'
+import { searchTerms } from '../data/search'
+import { prefectureNameInChinese, prefectureSearch } from '../data/prefectureNames'
 
 const format = (value) =>
   value === null
@@ -32,6 +32,7 @@ export default function JapanRegionsPage() {
   const [params, setParams] = useSearchParams()
   const query = params.get('q') || ''
   const terms = searchTerms(query)
+  const matchesPrefecture = prefectureSearch(report.regions.map(({ name }) => name), terms)
   const group = params.get('group') || 'all'
   const sort = [
     'capacity',
@@ -48,7 +49,7 @@ export default function JapanRegionsPage() {
         (group === 'all' ||
           !regionalGroups[Number(group)] ||
           String(region.group) === group) &&
-        matchesSearch([...region.name, prefectureNameInChinese(region.name[0])], terms),
+        matchesPrefecture(region.name),
     )
     .sort((a, b) => b.metrics[sort] - a.metrics[sort])
   const update = (key, value) => {
@@ -88,7 +89,7 @@ export default function JapanRegionsPage() {
           ← {pair('返回地区表', 'Back to regional data')}
         </Link>
         <header>
-          <span className="eyebrow">JAPAN · REGIONAL STATISTICS</span>
+          <span className="eyebrow">{pair('日本 · 地区统计', 'JAPAN · REGIONAL STATISTICS')}</span>
           <h2>{pair(prefectureNameInChinese(region.name[0]), region.name[1])}</h2>
           <p>
             {pair(...regionalGroups[region.group])} · {region.asOf} ·{' '}
@@ -107,12 +108,12 @@ export default function JapanRegionsPage() {
                     ? ' (2025–2026)'
                     : ''}
                 {['capacity', 'capacityDifference'].includes(key)
-                  ? pair(' ? \u540d\u989d', ' ? places')
+                  ? pair(' · 名额', ' · places')
                   : key === 'utilisation'
                     ? ' · %'
                     : key === 'facilities'
                       ? pair(' · 所', ' · sites')
-                      : pair(' · 人或名额', ' · children / places')}
+                      : pair(' · 儿童', ' · children')}
               </dt>
               <dd>{format(value)}</dd>
             </div>
@@ -120,7 +121,7 @@ export default function JapanRegionsPage() {
         </dl>
         <p className="research-small">
           {pair(
-            '充足率和容量差额由报告计算。所有数字按2026年4月1日口径。',
+            '充足率和容量差额由报告计算。本年数据截至2026年4月1日，上年等待人数截至2025年4月1日，年度变化比较这两个日期。',
             'Utilisation and capacity differences are calculated by the report. Current figures are as of 1 April 2026; previous waiting counts are as of 1 April 2025, and change compares those dates.',
           )}{' '}
           <ResearchSourceLinks ids={['J01']} />
@@ -314,7 +315,7 @@ export default function JapanRegionsPage() {
           className="research-table-scroll"
           role="region"
           tabIndex={0}
-          aria-label="Prefecture statistics"
+          aria-label={text('都道府县统计表', 'Prefecture statistics')}
         >
           <table className="research-region-table">
             <caption>

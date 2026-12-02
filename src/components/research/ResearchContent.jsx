@@ -68,7 +68,12 @@ export function ResearchFigure({ figure }) {
   return (
     <figure className="research-figure" id={figure.id}>
       <h3>{pair(meta[0], meta[1])}</h3>
-      {mode !== 'zh' && <TranslatedResearchFigure id={figure.id} />}
+      {mode !== 'zh' && (
+        <TranslatedResearchFigure
+          id={figure.id}
+          dataLabel={pair('查看图表数据', 'View chart data')}
+        />
+      )}
       {mode === 'zh' && (
         <img
           loading="lazy"

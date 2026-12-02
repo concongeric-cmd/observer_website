@@ -39,7 +39,10 @@ function DataTable({ columns, rows, caption }) {
   )
 }
 
-export default function TranslatedResearchFigure({ id }) {
+export default function TranslatedResearchFigure({
+  id,
+  dataLabel = 'View chart data',
+}) {
   const data = getResearchFigureSeries(id)
   if (data.table)
     return (
@@ -114,6 +117,24 @@ export default function TranslatedResearchFigure({ id }) {
             Children using services · children
           </text>
         </svg>
+        <details>
+          <summary>{dataLabel}</summary>
+          <DataTable
+            caption="Childcare capacity and usage across 47 prefectures"
+            columns={[
+              'Prefecture',
+              'Capacity (places)',
+              'Children using services',
+              'Official waiting children',
+            ]}
+            rows={data.scatter.map(({ name, metrics }) => [
+              name[1],
+              metrics.capacity.toLocaleString('en-US'),
+              metrics.children.toLocaleString('en-US'),
+              metrics.waiting.toLocaleString('en-US'),
+            ])}
+          />
+        </details>
       </div>
     )
   }
@@ -204,6 +225,14 @@ export default function TranslatedResearchFigure({ id }) {
                 ))}
               </ul>
             )}
+            <details>
+              <summary>{dataLabel}</summary>
+              <DataTable
+                caption={group.title || 'Published values'}
+                columns={[group.line ? 'Year' : 'Category', group.unit]}
+                rows={group.rows.map((row) => [row.label, format(row)])}
+              />
+            </details>
           </section>
         )
       })}

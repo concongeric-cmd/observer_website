@@ -21,6 +21,7 @@ import {
 import {
   industryChapterSources,
   loadUSIndustryVolume,
+  matchesUSStateSearch,
   usIndustryBase as base,
   usIndustryCutoff,
   usIndustrySections,
@@ -29,6 +30,7 @@ import {
   usIndustryTopics,
   usIndustryVolumes,
 } from '../data/usIndustryReport'
+import cardSummaries from '../data/usIndustryCardSummaries'
 import sources from '../data/us-industry/sources.json'
 import supplement from '../data/us-industry/supplement.json'
 import { matchesSearch, searchTerms } from '../data/search'
@@ -182,6 +184,15 @@ function Library() {
       <ResearchTopicList
         topics={usIndustryTopics}
         getTopicPath={usIndustryTopicPath}
+        matchesTopic={(topic, terms) =>
+          topic.stateId
+            ? matchesUSStateSearch(topic.stateId, topic.title, terms)
+            : matchesSearch(
+                [...topic.title, ...(cardSummaries[topic.id] || [])],
+                terms,
+              )
+        }
+        searchLabel={['搜索研究主题或州名', 'Search topics or states']}
         volumeOptions={usIndustryVolumes}
         sectionOptions={usIndustrySections}
       />
@@ -341,16 +352,7 @@ function StateDirectory() {
     : 'coverage4'
   const config = metrics[metric]
   const states = usIndustryStates
-    .filter((state) =>
-      matchesSearch(
-        [
-          ...state.name,
-          state.id,
-          state.id === 'district-of-columbia' && 'Washington DC 华盛顿特区',
-        ],
-        terms,
-      ),
-    )
+    .filter(({ id, name }) => matchesUSStateSearch(id, name, terms))
     .sort((a, b) => (b.metrics[metric] ?? -1) - (a.metrics[metric] ?? -1))
   const ranked = states
     .filter((state) => state.metrics[metric] !== null)
