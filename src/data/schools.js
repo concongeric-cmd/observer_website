@@ -6,6 +6,7 @@ import { matchesSearch, searchTerms } from './search'
 export const schools = [
   {
     id: 'fuji-kindergarten',
+    guidedVisit: true,
     caseStudy: fujiCaseStudy,
     country: 'japan',
     code: 'JPS01',
@@ -111,10 +112,23 @@ export const schools = [
       },
     ],
     checked: '2026-11-12',
-    providerClassifications: [],
+    providerClassifications: ['kindergarten', 'private-provider'].map((typeId) => ({
+      typeId,
+      status: 'verified',
+      source: {
+        title: '立川市 · 市内幼稚園一覧 / City kindergarten directory',
+        url: 'https://www.city.tachikawa.lg.jp/kosodate/m-kosodate/1004946/1004226/1004917/1019998.html',
+        checkedAt: '2026-12-14',
+        evidence: [
+          '立川市的私立幼稚园名录列出藤幼稚园，地址为上砂町2-7-1。',
+          'Tachikawa lists Fuji at 2-7-1 Kamisunacho among its private kindergartens.',
+        ],
+      },
+    })),
   },
   {
     id: 'ochanomizu-kindergarten',
+    guidedVisit: true,
     country: 'japan',
     code: 'JPS02',
     name: ['御茶水女子大学附属幼稚园', 'Ochanomizu University Kindergarten'],
@@ -216,6 +230,7 @@ export const schools = [
   },
   {
     id: 'wako-kindergarten',
+    guidedVisit: true,
     country: 'japan',
     code: 'JPS03',
     name: ['和光幼稚园', 'Wako Kindergarten'],
@@ -342,6 +357,7 @@ export const schools = [
   },
   {
     id: 'bing-nursery-school',
+    guidedVisit: true,
     country: 'united-states',
     code: 'USS01',
     name: ['宾幼儿学校', 'Bing Nursery School'],
@@ -464,6 +480,7 @@ export const schools = [
   },
   {
     id: 'boulder-journey-school',
+    guidedVisit: true,
     country: 'united-states',
     code: 'USS12',
     name: ['博尔德旅程学校', 'Boulder Journey School'],
@@ -473,7 +490,7 @@ export const schools = [
     location: ['科罗拉多州 · 博尔德', 'Boulder · Colorado'],
     approach: 'reggio',
     approachLabel: ['瑞吉欧启发式', 'Reggio-inspired'],
-    ages: ['8周–5岁', '8 weeks–5 years'],
+    ages: ['至5岁 · 起始周龄有6周和8周两种说明', 'Through age 5 · Infant entry listed at 6 or 8 weeks'],
     summary: [
       '孩子通过动手尝试和小组项目探索自己的想法。',
       'Children explore their ideas through hands-on activities and group projects.',
@@ -551,6 +568,7 @@ export const schools = [
   },
   {
     id: 'greenspring-montessori',
+    guidedVisit: true,
     country: 'united-states',
     code: 'USS07',
     name: [
@@ -567,8 +585,8 @@ export const schools = [
     approach: 'montessori',
     approachLabel: ['蒙台梭利', 'Montessori'],
     ages: [
-      '儿童之家：项目页列3–6岁，招生页列3–5岁',
-      'Children’s House: programme page says ages 3–6; admissions page says 3–5',
+      '儿童之家：项目页列3–6岁，参观页列3–5岁',
+      'Children’s House: ages 3–6 on the programme page, 3–5 on the visit page',
     ],
     summary: [
       '儿童之家让孩子动手学习，也有空间到户外探索。',

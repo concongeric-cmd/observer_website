@@ -1,7 +1,6 @@
-﻿import useLanguage from '../../hooks/useLanguage'
-import ResearchNavigation from './ResearchNavigation'
+import useLanguage from '../../hooks/useLanguage'
 
-export default function NationalDataHeader({ navigation } = {}) {
+export default function NationalDataHeader({ navigation }) {
   const { pair } = useLanguage()
   return (
     <header className="national-data-header">
@@ -11,7 +10,7 @@ export default function NationalDataHeader({ navigation } = {}) {
           <h2>{pair('全国与地区数据', 'National & Regional Data')}</h2>
         </div>
       </div>
-      {navigation ?? <ResearchNavigation />}
+      {navigation}
     </header>
   )
 }

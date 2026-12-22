@@ -1,4 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router'
+import { localPhoto, pagePhoto } from '../components/visit/visitPhotos'
+import { visitPhotoSets } from '../data/visitPhotoSets'
 import { schools } from '../data/schools'
 import { caseSections, schoolCaseMedia } from '../data/schoolCaseLayout'
 import useCountry from '../hooks/useCountry'
@@ -8,7 +10,40 @@ import SchoolReferences from '../components/directory/SchoolReferences'
 import SchoolDataVisuals from '../components/directory/SchoolDataVisuals'
 import SchoolCaseHeroVisual from '../components/directory/SchoolCaseHeroVisual'
 import SchoolCaseBlocks from '../components/directory/SchoolCaseBlocks'
+import { lazy, Suspense } from 'react'
 import MissingData from '../components/common/MissingData'
+
+const SchoolVisit = lazy(() => import('../components/visit/SchoolVisit'))
+
+// Reuse the tour photographs and captions when reviewing the long-form profile.
+const localVisits = import.meta.env.DEV
+  ? import.meta.glob('../data/schoolVisits.js', { eager: true, import: 'visits' })['../data/schoolVisits.js']
+  : null
+const previewFiles = import.meta.env.DEV ? import.meta.glob('/*-preview.local/*.{jpg,png}') : {}
+function researchPhotos(school) {
+  const defaults = schoolCaseMedia[school.id] || []
+  const visit = localVisits?.[school.id]
+  if (!visit) return defaults
+  const selection = {
+    fuji: ['0481_fin', '0402_fin'],
+    bing: ['yardview', 'stumps'],
+    boulder: ['studio', 'shelves'],
+    greenspring: ['classroom', 'maths'],
+    ochanomizu: ['front', 'yard'],
+    wako: ['exterior', 'hall'],
+  }[visit.variant]
+  const items = visitPhotoSets[school.id]?.items || visit.media
+  const folder = visit.previewFolder
+  if (!selection?.every(id => previewFiles['/' + folder + '/' + items[id]?.file])) return defaults
+  return selection.map(id => {
+    const {file, caption, source, original} = items[id]
+    return {
+      ...localPhoto(folder, file), file, caption,
+      credit: school.name[1],
+      source: original || visit.sources[source].url,
+    }
+  })
+}
 
 function Value({ value, compact = false }) {
   const { pair } = useLanguage()
@@ -64,9 +99,25 @@ export default function SchoolPage() {
 
   const directoryPath =
     '/' + country.slug + (location.state?.directorySearch || '')
+  // Retain the long-form case and its historical section links.
+  const researchHash = caseSections.some(
+    ({ id }) => id !== 'day' && location.hash === '#' + id,
+  )
+  if (
+    school.guidedVisit &&
+    new URLSearchParams(location.search).get('view') !== 'research' &&
+    !researchHash
+  ) {
+    return (
+      <Suspense fallback={<p role="status">{pair('正在载入参访资料…', 'Loading visit…')}</p>}>
+        <SchoolVisit key={school.id} school={school} directoryPath={directoryPath} />
+      </Suspense>
+    )
+  }
+
   const sources = school.sources || []
   const schedule = school.dailySchedule || []
-  const media = schoolCaseMedia[school.id] || []
+  const media = researchPhotos(school)
   const operations = school.operations || {}
   const study = school.caseStudy || {}
   const sections = study.sections || {}
@@ -111,6 +162,11 @@ export default function SchoolPage() {
               <span aria-hidden="true">←</span>{' '}
               {pair('返回园所目录', 'Back to directory')}
             </Link>
+            {school.guidedVisit && (
+              <Link className="case-back-link" to={location.pathname} state={location.state}>
+                {pair('返回参访', 'Return to the guided visit')} →
+              </Link>
+            )}
           </div>
           <SchoolCaseHeroVisual school={school} />
         </div>
@@ -119,7 +175,7 @@ export default function SchoolPage() {
       <nav className="case-contents" aria-label="School profile contents">
         <div className="case-wrap">
           {caseSections.filter((section) => section.id !== 'learning' || hasLearning).map((section) => (
-            <Link key={section.id} to={'#' + section.id} state={location.state}>
+            <Link key={section.id} to={{ search: location.search, hash: '#' + section.id }} state={location.state}>
               {pair(...section.label)}
             </Link>
           ))}
@@ -218,15 +274,12 @@ export default function SchoolPage() {
               {media.map((photo) => (
                 <figure key={photo.file}>
                   <img
-                    src={
-                      import.meta.env.BASE_URL +
-                      'images/school-cases/' +
-                      photo.file
-                    }
+                    {...pagePhoto(photo.url ? photo : { url: import.meta.env.BASE_URL + 'images/school-cases/' + photo.file })}
+                    decoding="async"
                     alt={photo.caption[1]}
                     loading="lazy"
-                    width="1024"
-                    height="768"
+                    width={photo.width || 1024}
+                    height={photo.height || 768}
                   />
                   <figcaption>
                     <span>{pair(...photo.caption)}</span>

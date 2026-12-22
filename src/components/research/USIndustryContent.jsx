@@ -35,7 +35,7 @@ export function USIndustryReferences({ ids }) {
   const references = primaryReferences(ids)
   if (!references.length) return null
   return (
-    <footer className="detail-modal-references sector-modal-references">
+    <section className="detail-modal-references sector-modal-references">
       <h3>{pair('参考资料', 'References')}</h3>
       <ul>
         {references.map(([url, title]) => (
@@ -44,31 +44,16 @@ export function USIndustryReferences({ ids }) {
           </li>
         ))}
       </ul>
-    </footer>
-  )
-}
-
-export function USIndustrySources() {
-  return (
-    <div className="research-sources">
-      {Object.entries(sources).map(([id, source]) => (
-        <details key={id}>
-          <summary lang="en">{source.title}</summary>
-          <p lang="en">{source.note}</p>
-          <ul>
-            {source.urls.map((url) => (
-              <li key={url}>
-                <ReferenceLink url={url} title={url} />
-              </li>
-            ))}
-          </ul>
-        </details>
-      ))}
-    </div>
+    </section>
   )
 }
 
 const clarifiedNotes = {
+  'chart-01_revenue':
+    'These figures cover child day care businesses with paid employees. They exclude unpaid care.',
+  'chart-04_center_ci':
+    'The survey did not find a statistically significant change in the number of centers between 2019 and 2024.',
+
   'chart-17_coverage4':
     'Coverage of state-funded Pre-K as defined by NIEER across the states and DC. Other forms of care are outside this measure.',
   'chart-18_coverage3':
@@ -107,7 +92,23 @@ export function USIndustryFigure({ block, state = false, showSources = true }) {
   return (
     <figure className="research-figure us-industry-figure" id={block.id}>
       <h3 lang="en">{block.title}</h3>
-      {block.reading && <p lang="en">{block.reading}</p>}
+      {block.id === 'chart-01_revenue' ? (
+        <p>
+          {pair(
+            '比较各年的托育服务营收，以当年美元计，未扣除通胀影响。',
+            'Compare annual child care revenue in billions of dollars, before adjusting for inflation.',
+          )}
+        </p>
+      ) : block.id === 'chart-04_center_ci' ? (
+        <p>
+          {pair(
+            '两个年份的数字均为估计值。区间越宽，估计的不确定性越大。',
+            'Each year’s count is an estimate. A wider interval means more uncertainty about the number of centers.',
+          )}
+        </p>
+      ) : (
+        block.reading && <p lang="en">{block.reading}</p>
+      )}
       {!state && <USIndustryPlot id={block.id} title={block.title} />}
       <details className="us-plot-original">
         <summary>

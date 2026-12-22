@@ -6,16 +6,27 @@ import useLanguage from '../hooks/useLanguage'
 import ArticleList from '../components/articles/ArticleList'
 import NotFoundPage from './NotFoundPage'
 import ProviderTypesPage from './ProviderTypesPage'
-import PedagogyCurriculumPage from '../components/country/PedagogyCurriculumPage'
+
 import CountryEvidencePage from '../components/country/CountryEvidencePage'
 import { companyNames, companyPresentation } from '../data/companyPresentation'
 const CompanyDirectoryPage = lazy(() => import('./CompanyDirectoryPage'))
 const USCompanyDirectoryPage = lazy(() => import('./USCompanyPages'))
+const PedagogyCurriculumPage = lazy(
+  () => import('../components/country/PedagogyCurriculumPage'),
+)
+const JapanCurriculumReading = lazy(
+  () => import('../components/research/JapanCurriculumReading'),
+)
 const JapanResearchPage = lazy(() => import('./JapanResearchPage'))
 const JapanRegionsPage = lazy(() => import('./JapanRegionsPage'))
 const USIndustryPage = lazy(() => import('./USIndustryPage'))
 const USTechnologyPage = lazy(() => import('./USTechnologyPage'))
-const USIndustryTabEvidence = lazy(() => import('../components/research/USIndustryTabEvidence'))
+const USProviderOverview = lazy(
+  () => import('../components/research/USProviderOverview'),
+)
+const USIndustryTabEvidence = lazy(
+  () => import('../components/research/USIndustryTabEvidence'),
+)
 export default function CountrySectionPage() {
   const { sectionId } = useParams()
   const country = useCountry()
@@ -35,35 +46,54 @@ export default function CountrySectionPage() {
     return research(<JapanResearchPage />)
   if (country.slug === 'japan' && sectionId === 'regions')
     return research(<JapanRegionsPage />)
-  if (country.slug === 'united-states' && ['overview', 'regions'].includes(sectionId))
+  if (
+    country.slug === 'united-states' &&
+    ['overview', 'regions'].includes(sectionId)
+  )
     return research(<USIndustryPage view={sectionId} />)
   const section = sections.find((s) => s[0] === sectionId)
   if (!section) return <NotFoundPage />
   if (country.slug === 'united-states') {
     if (sectionId === 'technology') return research(<USTechnologyPage />)
     if (sectionId === 'operations')
-      return research(<CountryEvidencePage sectionId="operations" showPageHeading />)
+      return research(
+        <CountryEvidencePage sectionId="operations" showPageHeading />,
+      )
     const evidence = research(<USIndustryTabEvidence section={sectionId} />)
     const content = {
-      sector: <CountryEvidencePage sectionId="sector" showPageHeading researchContent={evidence} />,
-      types: <ProviderTypesPage researchContent={evidence} />,
-      curriculum: <PedagogyCurriculumPage researchContent={evidence} />,
-      companies: research(<USCompanyDirectoryPage researchContent={evidence} />),
+      sector: research(
+        <CountryEvidencePage
+          sectionId="sector"
+          showPageHeading
+          researchContent={evidence}
+        />,
+      ),
+      types: research(
+        <ProviderTypesPage
+          researchContent={
+            <>
+              <USProviderOverview />
+              <USIndustryTabEvidence section={sectionId} />
+            </>
+          }
+        />,
+      ),
+      curriculum: research(
+        <PedagogyCurriculumPage
+          researchContent={<USIndustryTabEvidence section={sectionId} />}
+        />,
+      ),
+      companies: research(
+        <USCompanyDirectoryPage researchContent={evidence} />,
+      ),
     }[sectionId]
     if (content) return content
   }
   if (country.slug === 'japan' && sectionId === 'sector')
-    return (
-      <>
-        {research(<JapanResearchPage sectionId="sector" />)}
-        <CountryEvidencePage sectionId="sector" policyOnly />
-      </>
-    )
+    return research(<JapanResearchPage sectionId="sector" />)
   if (
     country.slug === 'japan' &&
-    ['types', 'operations', 'technology'].includes(
-      sectionId,
-    )
+    ['types', 'operations', 'technology'].includes(sectionId)
   )
     return (
       <>
@@ -123,7 +153,11 @@ export default function CountrySectionPage() {
           showPageHeading={country.slug === 'united-states'}
         />
       ) : sectionId === 'curriculum' ? (
-        <PedagogyCurriculumPage />
+        research(
+          <PedagogyCurriculumPage
+            researchContent={<JapanCurriculumReading />}
+          />,
+        )
       ) : sectionId === 'operations' && country.slug === 'japan' ? (
         <ArticleList operations />
       ) : (

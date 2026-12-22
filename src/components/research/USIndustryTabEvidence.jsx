@@ -1,3 +1,4 @@
+import { usSectorStories } from '../../data/usSectorStories'
 import { Link } from 'react-router'
 import useLanguage from '../../hooks/useLanguage'
 import DetailModalCard from '../common/DetailModalCard'
@@ -9,11 +10,11 @@ const groupsBySection = {
   sector: [
     {
       title: ['全国市场、需求与服务可及性', 'Market, demand and access'],
-      ids: ['volume-1-s3', 'volume-2-s1', 'volume-1-s4', 'volume-6-s1'],
+      ids: ['volume-2-s1', 'volume-2-s2', 'volume-6-s1'],
     },
     {
-      title: ['制度发展与政策', 'History and policy'],
-      ids: ['volume-1-s2', 'volume-1-s11', 'volume-1-s12'],
+      title: ['政策与监管', 'Policy and oversight'],
+      ids: ['volume-1-s11', 'volume-1-s12', 'volume-3-s1', 'volume-3-s13'],
     },
   ],
   types: [
@@ -28,12 +29,27 @@ const groupsBySection = {
   ],
   curriculum: [
     {
-      title: ['从课程理念到教室实践', 'From curriculum to classroom practice'],
-      ids: ['volume-4-s3', 'volume-4-s4', 'volume-4-s9', 'volume-1-s16'],
+      title: ['课程目标与教学方法', 'Curriculum goals and teaching approaches'],
+      ids: ['volume-4-s1', 'volume-4-s2', 'volume-4-s3', 'volume-4-s4'],
     },
     {
-      title: ['如何解读教学效果', 'How to read evidence on learning'],
-      ids: ['volume-4-s10', 'volume-4-s12', 'volume-4-s16'],
+      title: ['语言、数学、科学与艺术', 'Language, math, science and the arts'],
+      ids: ['volume-4-s5', 'volume-4-s6', 'volume-4-s7', 'volume-4-s8'],
+    },
+    {
+      title: ['观察、评估与学习支持', 'Observation, assessment and inclusion'],
+      ids: ['volume-4-s9', 'volume-1-s16', 'volume-4-s16'],
+    },
+    {
+      title: ['教学研究与证据', 'Research on teaching and outcomes'],
+      ids: [
+        'volume-4-s10',
+        'volume-4-s11',
+        'volume-4-s12',
+        'volume-4-s13',
+        'volume-4-s14',
+        'volume-4-s15',
+      ],
     },
   ],
   companies: [
@@ -65,9 +81,46 @@ export default function USIndustryTabEvidence({ section }) {
   const { pair } = useLanguage()
   const groups = groupsBySection[section] || []
   const featured = new Set(groups.flatMap(({ ids }) => ids))
+  if (section === 'sector') {
+    for (const { id } of usSectorStories) featured.add(id)
+    featured.add('volume-1-s2')
+    featured.add('volume-1-s3')
+  }
   const otherTopics = usIndustryTopics.filter(
     (topic) => topic.section === section && !featured.has(topic.id),
   )
+  if (['sector', 'types', 'curriculum'].includes(section))
+    return (
+      <section className="topic-reading">
+        <h2>{pair('延伸阅读', 'Further reading')}</h2>
+        {[
+          ...groups,
+          ...(otherTopics.length
+            ? [
+                {
+                  title: ['其他研究', 'More research'],
+                  ids: otherTopics.map((t) => t.id),
+                },
+              ]
+            : []),
+        ].map(({ title, ids }) => (
+          <details key={title[1]}>
+            <summary>
+              {pair(...title)} <small>{ids.length}</small>
+            </summary>
+            {ids.map((id) => (
+              <TopicCard key={id} topic={topicsById.get(id)} />
+            ))}
+          </details>
+        ))}
+        <Link
+          className="guide-link"
+          to={usIndustryBase + '/overview?view=library&section=' + section}
+        >
+          {pair('浏览研究目录', 'Browse the research library')} →
+        </Link>
+      </section>
+    )
   return (
     <section className="us-tab-evidence">
       <header className="section-heading country-tab-heading">
