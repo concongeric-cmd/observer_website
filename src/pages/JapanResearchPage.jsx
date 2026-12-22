@@ -1,4 +1,15 @@
-import { Link, Navigate, useParams } from 'react-router'
+import PolicyGuide from '../components/country/PolicyGuide'
+import ProviderGuide from '../components/country/ProviderGuide'
+import JapanRegionsPage from './JapanRegionsPage'
+import SourceIndex from '../components/research/SourceIndex'
+import OverviewReading from '../components/research/OverviewReading'
+import {
+  Link,
+  Navigate,
+  useParams,
+  useLocation,
+  useSearchParams,
+} from 'react-router'
 import useLanguage from '../hooks/useLanguage'
 import { japanResearchReport as report } from '../data/japanResearchReport'
 import { japanResearchIndex } from '../data/japanResearchIndex'
@@ -26,26 +37,27 @@ import {
 } from '../components/research/ResearchContent'
 import NotFoundPage from './NotFoundPage'
 
+const libraryVolumes = Object.entries(researchVolumeTitles).map(
+  ([number, title]) => ({ number: Number(number), title }),
+)
+
 function NationalSnapshot() {
   const { pair } = useLanguage()
   return (
     <section>
-      <h2>{pair('2026年保育供给快照', 'Childcare provision, 2026')}</h2>
+      <h2>{pair('2026年保育供给快照', 'Childcare in Japan at a glance')}</h2>
       <p>
         {pair(
-          '2026年4月1日，保育所等统计集合。暂定值，不包含全部幼稚园名额。',
-          'As of 1 April 2026, for the report’s defined childcare-service population. Provisional; not all kindergarten places are included.',
+          '截至2026年4月1日，约87.7%的保育名额已使用。各地和不同年龄段的需求不同，仍有儿童等待入园。数据为暂定值，未涵盖所有幼儿园。',
+          'On 1 April 2026, children used 87.7% of the places counted nationwide. Families can still face a wait when local programs have no places for their child’s age group. These provisional figures exclude some kindergartens.',
         )}
       </p>
-      <dl className="research-metrics">
+      <dl className="research-metrics national-strip">
         {[
-          ['facilities', ['保育服务设施 · 所', 'Childcare facilities · sites']],
-          ['capacity', ['利用定员 · 名额', 'Capacity · places']],
-          ['children', ['利用儿童 · 人', 'Children using services · children']],
-          [
-            'waiting',
-            ['官方等待儿童 · 人', 'Official waiting list · children'],
-          ],
+          ['facilities', ['保育服务设施 · 所', 'Childcare facilities']],
+          ['capacity', ['利用定员 · 名额', 'Childcare places']],
+          ['children', ['利用儿童 · 人', 'Children enrolled']],
+          ['waiting', ['官方等待儿童 · 人', 'Children on the waiting list']],
         ].map(([key, label]) => (
           <div key={key}>
             <dt>{pair(...label)}</dt>
@@ -53,16 +65,34 @@ function NationalSnapshot() {
           </div>
         ))}
       </dl>
+      <a
+        className="snapshot-source"
+        href={report.sources.J01.urls[0]}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {pair(
+          '儿童家庭厅 · 2026年4月暂定数据',
+          'Children and Families Agency · April 2026 provisional figures',
+        )}{' '}
+        ↗
+      </a>
     </section>
   )
 }
 
-function ResearchTopicCard({ entry, eyebrow, className = 'research-topic-card' }) {
+function ResearchTopicCard({
+  entry,
+  eyebrow,
+  className = 'research-topic-card',
+}) {
   const { pair } = useLanguage()
   const topic = report.topics.find((item) => item.id === entry.id)
   if (!topic) return null
 
-  const firstParagraph = topic.blocks.find((block) => block.type === 'paragraph')
+  const firstParagraph = topic.blocks.find(
+    (block) => block.type === 'paragraph',
+  )
 
   return (
     <DetailModalCard
@@ -74,7 +104,10 @@ function ResearchTopicCard({ entry, eyebrow, className = 'research-topic-card' }
         firstParagraph ? (
           <ResearchText zh={firstParagraph.textZh} en={firstParagraph.textEn} />
         ) : (
-          pair('打开查看完整数据、图表与来源。', 'Open to view the full data, figures and sources.')
+          pair(
+            '打开查看完整数据、图表与来源。',
+            'Open to view the full data, figures and sources.',
+          )
         )
       }
     >
@@ -89,37 +122,50 @@ function ResearchTopicDetails({ topicIds }) {
     .map((id) => report.topics.find((topic) => topic.id === id))
     .filter(Boolean)
 
-  const references = [...new Set(topics.flatMap((topic) => [
-    ...(topic.sourceIds || []),
-    ...topic.blocks.flatMap((block) => block.sources || []),
-  ]))].flatMap((id) => {
-    const source = report.sources[id]
-    return (source?.urls || []).map((url, index) => ({ source, url, index }))
-  }).filter((item, index, items) => items.findIndex((other) => other.url === item.url) === index)
+  const references = [
+    ...new Set(
+      topics.flatMap((topic) => [
+        ...(topic.sourceIds || []),
+        ...topic.blocks.flatMap((block) => block.sources || []),
+      ]),
+    ),
+  ]
+    .flatMap((id) => {
+      const source = report.sources[id]
+      return (source?.urls || []).map((url, index) => ({ source, url, index }))
+    })
+    .filter(
+      (item, index, items) =>
+        items.findIndex((other) => other.url === item.url) === index,
+    )
 
-  return <>
-    {topics.map((topic) => (
-    <section className="sector-metric-modal-topic" key={topic.id}>
-      {topics.length > 1 && <h3>{pair(...topic.title)}</h3>}
-      <ResearchBlocks blocks={topic.blocks.map((block) => ({ ...block, sources: [] }))} />
-    </section>
-    ))}
-    {references.length > 0 && (
-      <footer className="detail-modal-references sector-modal-references">
-        <h3>{pair('参考资料：', 'References:')}</h3>
-        <ul>
-          {references.map(({ source, url, index }) => (
-            <li key={url}>
-              <a href={url} target="_blank" rel="noreferrer">
-                {pair(source.titleZh, source.titleEn)}
-                {source.urls.length > 1 ? ` (${index + 1})` : ''}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </footer>
-    )}
-  </>
+  return (
+    <>
+      {topics.map((topic) => (
+        <section className="sector-metric-modal-topic" key={topic.id}>
+          {topics.length > 1 && <h3>{pair(...topic.title)}</h3>}
+          <ResearchBlocks
+            blocks={topic.blocks.map((block) => ({ ...block, sources: [] }))}
+          />
+        </section>
+      ))}
+      {references.length > 0 && (
+        <footer className="detail-modal-references sector-modal-references">
+          <h3>{pair('参考资料：', 'References:')}</h3>
+          <ul>
+            {references.map(({ source, url, index }) => (
+              <li key={url}>
+                <a href={url} target="_blank" rel="noreferrer">
+                  {pair(source.titleZh, source.titleEn)}
+                  {source.urls.length > 1 ? ` (${index + 1})` : ''}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </footer>
+      )}
+    </>
+  )
 }
 
 function SectorResearchDashboard() {
@@ -149,13 +195,26 @@ function SectorResearchDashboard() {
   const systemTopics = japanResearchIndex.filter(
     (topic) => topic.volume === 1 && topic.number !== 8,
   )
-  const timelineTopic = report.topics.find((topic) => topic.id === 'volume-1-s8')
-  const timeline = timelineTopic?.blocks.find((block) => block.type === 'timeline')
+  const timelineTopic = report.topics.find(
+    (topic) => topic.id === 'volume-1-s8',
+  )
+  const timeline = timelineTopic?.blocks.find(
+    (block) => block.type === 'timeline',
+  )
   const timelineMilestones = [0, 1, 2, 4].flatMap((rowIndex) => {
     const row = timeline?.rows[rowIndex]
     const englishRow = timeline?.rowsEn?.[rowIndex]
     return row && englishRow
-      ? [{ period: row[0], periodEn: englishRow[0], title: row[1], titleEn: englishRow[1], detail: row[2], detailEn: englishRow[2] }]
+      ? [
+          {
+            period: row[0],
+            periodEn: englishRow[0],
+            title: row[1],
+            titleEn: englishRow[1],
+            detail: row[2],
+            detailEn: englishRow[2],
+          },
+        ]
       : []
   })
   timelineMilestones.push({
@@ -164,7 +223,7 @@ function SectorResearchDashboard() {
     title: '全国保育供给暂定快照',
     titleEn: 'Provisional childcare snapshot',
     detail: `官方等待儿童${report.national.waiting.toLocaleString('en-US')}人`,
-    detailEn: `${report.national.waiting.toLocaleString('en-US')} official waiting children`,
+    detailEn: `${report.national.waiting.toLocaleString('en-US')} children on the official waiting list`,
   })
   const waitingByYear = [
     { year: '2017', value: 26081 },
@@ -180,169 +239,227 @@ function SectorResearchDashboard() {
   ]
 
   return (
-    <section className="country-topic-content company-page research-page research-section sector-dashboard">
-      <header className="section-heading country-tab-heading sector-directory-heading">
-        <div>
-          <span className="eyebrow">{pair('了解他们的政策', 'UNDERSTAND THEIR POLICY')}</span>
-          <h2>{pair('行业与政策', 'Sector and Policy')}</h2>
-        </div>
-      </header>
-
-      <section className="sector-dashboard-block">
-        <header className="sector-dashboard-heading">
-          <h2>{pair(...researchVolumeTitles[2])}</h2>
-          <span>{pair('2026年暂定数据概览', 'About the 2026 provisional snapshot')} →</span>
-        </header>
-        <div className="sector-metric-grid">
-          <DetailModalCard
-            className="sector-metric-card"
-            modalClassName="detail-modal-wide"
-            ariaLabel={text('人口与需求', 'Population and demand')}
-            eyebrow={pair('人口与需求', 'POPULATION & DEMAND')}
-            title={pair('出生与未来需求', 'Births and future demand')}
-            preview={(
-              <span className="sector-metric-preview">
-                <span className="sector-metric-label">
-                  {pair('人口与需求', 'POPULATION & DEMAND')}
-                </span>
-                <span className="sector-birth-stats">
-                  <span>
-                    <strong>671,236</strong>
-                    <span>{pair('2025年出生（此前686,173）', '2025 births (vs 686,173)')}</span>
+    <section className="country-topic-content company-page research-page research-section sector-dashboard country-guide">
+      <PolicyGuide report={report}>
+        <section className="sector-dashboard-block">
+          <header className="sector-dashboard-heading">
+            <h2>{pair(...researchVolumeTitles[2])}</h2>
+            <span>
+              {pair('2026年数据为暂定值', '2026 figures are provisional')}
+            </span>
+          </header>
+          <div className="sector-metric-grid">
+            <DetailModalCard
+              className="sector-metric-card"
+              modalClassName="detail-modal-wide"
+              ariaLabel={text('人口与需求', 'Population and demand')}
+              eyebrow={pair('人口与需求', 'POPULATION & DEMAND')}
+              title={pair('出生与未来需求', 'Births and future demand')}
+              preview={
+                <span className="sector-metric-preview">
+                  <span className="sector-metric-label">
+                    {pair('人口与需求', 'POPULATION & DEMAND')}
                   </span>
-                  <span>
-                    <strong>1.14</strong>
-                    <span>{pair('生育率（此前1.15）', 'Fertility rate (vs 1.15)')}</span>
-                  </span>
-                </span>
-                <span className="sector-metric-note">
-                  {pair('出生人口减少改变学前教育容量需求，双职工家庭的照护需求仍然存在。', 'Shrinking birth cohorts alter preschool capacity while dual-earner care demand persists.')}
-                </span>
-              </span>
-            )}
-          >
-            <ResearchTopicDetails topicIds={['volume-2-s1']} />
-          </DetailModalCard>
-
-          <DetailModalCard
-            className="sector-metric-card"
-            modalClassName="detail-modal-wide"
-            ariaLabel={text('官方等待儿童', 'Official waiting lists')}
-            eyebrow={pair('官方等待儿童', 'OFFICIAL WAITING LISTS')}
-            title={pair('官方等待儿童的变化', 'Changes in official waiting lists')}
-            preview={(
-              <span className="sector-metric-preview">
-                <span className="sector-metric-label">
-                  {pair('官方等待儿童', 'OFFICIAL WAITING LISTS')}
-                </span>
-                <span className="sector-metric-total">
-                  <strong>{report.national.waiting.toLocaleString('en-US')}</strong>
-                  <span>{pair('等待入园儿童（2026）', 'waiting children (2026)')}</span>
-                </span>
-                <span className="sector-waiting-list">
-                  {waitingByYear.map((item) => (
-                    <span className="sector-waiting-row" key={item.year}>
-                      <span className="sector-waiting-column" aria-hidden="true">
-                        <span style={{ height: `${(item.value / maxWaiting) * 100}%` }} />
+                  <span className="sector-birth-stats">
+                    <span>
+                      <strong>671,236</strong>
+                      <span>
+                        {pair(
+                          '2025年出生（此前686,173）',
+                          '2025 births (vs 686,173)',
+                        )}
                       </span>
-                      <span>{item.year}: {item.value.toLocaleString('en-US')}</span>
                     </span>
-                  ))}
+                    <span>
+                      <strong>1.14</strong>
+                      <span>
+                        {pair('生育率（此前1.15）', 'Fertility rate (vs 1.15)')}
+                      </span>
+                    </span>
+                  </span>
+                  <span className="sector-metric-note">
+                    {pair(
+                      '出生人口减少改变学前教育容量需求，双职工家庭的照护需求仍然存在。',
+                      'Fewer births may change how many places schools need. Families with two working parents still need care.',
+                    )}
+                  </span>
                 </span>
-                <span className="sector-metric-note">
-                  {pair('从2017年4月的26,081人长期下降，2026年略有回升。', 'Long-term drop from 26,081 in April 2017, with a slight uptick in 2026.')}
-                </span>
-              </span>
-            )}
-          >
-            <ResearchTopicDetails topicIds={['volume-2-s2', 'volume-2-s3']} />
-          </DetailModalCard>
+              }
+            >
+              <ResearchTopicDetails topicIds={['volume-2-s1']} />
+            </DetailModalCard>
 
-          <DetailModalCard
-            className="sector-metric-card"
-            modalClassName="detail-modal-wide"
-            ariaLabel={text('地区等待儿童分布', 'Regional waiting-list concentration')}
-            eyebrow={pair('地区集中度 · 2026', 'LOCAL CONCENTRATION · 2026')}
-            title={pair('各地区官方等待儿童', 'Official waiting children by region')}
-            preview={(
-              <span className="sector-metric-preview">
-                <span className="sector-metric-label">
-                  {pair('地区集中度 · 2026', 'LOCAL CONCENTRATION · 2026')}
-                </span>
-                <span className="sector-local-waiting">
-                  {localWaiting.map((item) => {
-                    const share = (item.value / report.national.waiting) * 100
-                    return (
-                      <span className="sector-local-waiting-row" key={item.name[1]}>
-                        <span>{pair(...item.name)}</span>
-                        <span className="sector-bar-track">
-                          <span style={{ width: `${(item.value / localWaiting[0].value) * 100}%` }} />
+            <DetailModalCard
+              className="sector-metric-card"
+              modalClassName="detail-modal-wide"
+              ariaLabel={text('官方等待儿童', 'Official waiting lists')}
+              eyebrow={pair('官方等待儿童', 'OFFICIAL WAITING LISTS')}
+              title={pair(
+                '官方等待儿童的变化',
+                'Changes in official waiting lists',
+              )}
+              preview={
+                <span className="sector-metric-preview">
+                  <span className="sector-metric-label">
+                    {pair('官方等待儿童', 'OFFICIAL WAITING LISTS')}
+                  </span>
+                  <span className="sector-metric-total">
+                    <strong>
+                      {report.national.waiting.toLocaleString('en-US')}
+                    </strong>
+                    <span>
+                      {pair('等待入园儿童（2026）', 'children waiting in 2026')}
+                    </span>
+                  </span>
+                  <span className="sector-waiting-list">
+                    {waitingByYear.map((item) => (
+                      <span className="sector-waiting-row" key={item.year}>
+                        <span
+                          className="sector-waiting-column"
+                          aria-hidden="true"
+                        >
+                          <span
+                            style={{
+                              height: `${(item.value / maxWaiting) * 100}%`,
+                            }}
+                          />
                         </span>
-                        <span className="sector-local-value">
-                          <strong>{item.value.toLocaleString('en-US')}</strong>
-                          <small>({share.toFixed(1)}%)</small>
+                        <span>
+                          {item.year}: {item.value.toLocaleString('en-US')}
                         </span>
                       </span>
-                    )
-                  })}
+                    ))}
+                  </span>
+                  <span className="sector-metric-note">
+                    {pair(
+                      '从2017年4月的26,081人长期下降，2026年略有回升。',
+                      'Long-term drop from 26,081 in April 2017, with a slight uptick in 2026.',
+                    )}
+                  </span>
                 </span>
-                <span className="sector-metric-note">
-                  {pair('尽管全国仍有空余名额，东京占全部等待儿童的45.7%。', 'Tokyo accounts for 45.7% of all waiting children despite national spare seats.')}
+              }
+            >
+              <ResearchTopicDetails topicIds={['volume-2-s2', 'volume-2-s3']} />
+            </DetailModalCard>
+
+            <DetailModalCard
+              className="sector-metric-card"
+              modalClassName="detail-modal-wide"
+              ariaLabel={text(
+                '地区等待儿童分布',
+                'Regional waiting-list concentration',
+              )}
+              eyebrow={pair('地区集中度 · 2026', 'LOCAL CONCENTRATION · 2026')}
+              title={pair('各地区官方等待儿童', 'Waiting lists by region')}
+              preview={
+                <span className="sector-metric-preview">
+                  <span className="sector-metric-label">
+                    {pair('地区集中度 · 2026', 'LOCAL CONCENTRATION · 2026')}
+                  </span>
+                  <span className="sector-local-waiting">
+                    {localWaiting.map((item) => {
+                      const share = (item.value / report.national.waiting) * 100
+                      return (
+                        <span
+                          className="sector-local-waiting-row"
+                          key={item.name[1]}
+                        >
+                          <span>{pair(...item.name)}</span>
+                          <span className="sector-bar-track">
+                            <span
+                              style={{
+                                width: `${(item.value / localWaiting[0].value) * 100}%`,
+                              }}
+                            />
+                          </span>
+                          <span className="sector-local-value">
+                            <strong>
+                              {item.value.toLocaleString('en-US')}
+                            </strong>
+                            <small>({share.toFixed(1)}%)</small>
+                          </span>
+                        </span>
+                      )
+                    })}
+                  </span>
+                  <span className="sector-metric-note">
+                    {pair(
+                      '尽管全国仍有空余名额，东京占全部等待儿童的45.7%。',
+                      'Tokyo accounts for 45.7% of all waiting children despite national spare seats.',
+                    )}
+                  </span>
                 </span>
-              </span>
-            )}
-          >
-            <ResearchTopicDetails topicIds={['volume-2-s4']} />
-          </DetailModalCard>
-        </div>
-
-        <div className="research-topic-cards sector-context-grid">
-          {contextTopics.map((entry) => (
-            <ResearchTopicCard
-              key={entry.id}
-              entry={entry}
-              className="research-topic-card sector-context-card"
-              eyebrow={contextLabels[entry.id]}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section className="sector-dashboard-block sector-system-block">
-        <header className="sector-dashboard-heading">
-          <h2>{pair(...researchVolumeTitles[1])}</h2>
-          <span>{pair('时间线与9个制度主题', 'Timeline strip + 9 balanced structure & policy cards')}</span>
-        </header>
-        <div className="sector-timeline-panel">
-          <div className="sector-timeline-heading">
-            <div>
-              <span>{pair('时间线', 'TIMELINE')}</span>
-              <strong>{pair(...(timelineTopic?.title || ['制度发展时间线', 'A timeline of the system']))}</strong>
-            </div>
-            <Link to="/japan/research/volume-1-s8">
-              {pair('查看完整时间线', 'View full chronology')} →
-            </Link>
+              }
+            >
+              <ResearchTopicDetails topicIds={['volume-2-s4']} />
+            </DetailModalCard>
           </div>
-          <ol className="sector-timeline-strip">
-            {timelineMilestones.map((item) => (
-              <li key={item.periodEn}>
-                <span>{pair(item.period, item.periodEn)}</span>
-                <strong>{pair(item.title, item.titleEn)}</strong>
-                <small>{pair(item.detail, item.detailEn)}</small>
-              </li>
+
+          <div className="research-topic-cards sector-context-grid">
+            {contextTopics.map((entry) => (
+              <ResearchTopicCard
+                key={entry.id}
+                entry={entry}
+                className="research-topic-card sector-context-card"
+                eyebrow={contextLabels[entry.id]}
+              />
             ))}
-          </ol>
-        </div>
-        <div className="research-topic-cards sector-system-grid">
-          {systemTopics.map((entry) => (
-            <ResearchTopicCard
-              key={entry.id}
-              entry={entry}
-              eyebrow={systemLabels[entry.id]}
-            />
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
+
+        <section className="sector-dashboard-block sector-system-block">
+          <header className="sector-dashboard-heading">
+            <h2>{pair(...researchVolumeTitles[1])}</h2>
+            <span>
+              {pair(
+                '从制度沿革到家庭资格',
+                'From policy changes to family eligibility',
+              )}
+            </span>
+          </header>
+          <div className="sector-timeline-panel">
+            <div className="sector-timeline-heading">
+              <div>
+                <span>{pair('时间线', 'TIMELINE')}</span>
+                <strong>
+                  {pair(
+                    ...(timelineTopic?.title || [
+                      '制度发展时间线',
+                      'A timeline of the system',
+                    ]),
+                  )}
+                </strong>
+              </div>
+              <Link to="/japan/research/volume-1-s8">
+                {pair('查看完整时间线', 'View full chronology')} →
+              </Link>
+            </div>
+            <ol className="sector-timeline-strip">
+              {timelineMilestones.map((item) => (
+                <li key={item.periodEn}>
+                  <span>{pair(item.period, item.periodEn)}</span>
+                  <strong>{pair(item.title, item.titleEn)}</strong>
+                  <small>{pair(item.detail, item.detailEn)}</small>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <details className="topic-appendix">
+            <summary>
+              {pair('政策研究与资料', 'Policy research and sources')}
+            </summary>
+            <div className="research-topic-cards sector-system-grid">
+              {systemTopics.map((entry) => (
+                <ResearchTopicCard
+                  key={entry.id}
+                  entry={entry}
+                  eyebrow={systemLabels[entry.id]}
+                />
+              ))}
+            </div>
+          </details>
+        </section>
+      </PolicyGuide>
     </section>
   )
 }
@@ -350,39 +467,168 @@ function SectorResearchDashboard() {
 export default function JapanResearchPage({ sectionId, view }) {
   const { topicId, countrySlug, sectionId: routeSection } = useParams()
   const { pair } = useLanguage()
-  if (countrySlug !== 'japan') return <NotFoundPage />
   const section = sectionId || routeSection
-  if (topicId === 'sources')
-    return (
-      <div className="research-page">
-        <h1>
-          {pair('日本研究的来源与证据', 'Japan research sources and evidence')}
-        </h1>
-        <ResearchNavigation />
-        <ResearchSources />
-      </div>
+  const [params] = useSearchParams()
+  const { state } = useLocation()
+  if (countrySlug !== 'japan') return <NotFoundPage />
+  const special = ['figures', 'sources'].includes(topicId)
+  const embedded = section === 'overview'
+  if (special || view === 'all' || embedded) {
+    const requested = params.get('view')
+    const active = special
+      ? topicId
+      : view === 'all'
+        ? 'library'
+        : ['regions', 'library', 'figures', 'sources'].includes(requested)
+          ? requested
+          : 'overview'
+    const Heading = embedded ? 'h2' : 'h1'
+    const navigation = (
+      <ResearchNavigation
+        active={active}
+        japan
+        volumes={libraryVolumes.length}
+        sources={Object.keys(report.sources).length}
+      />
     )
-  if (topicId === 'figures')
     return (
-      <div className="research-page">
-        <h1>{pair('报告图表', 'Report figures')}</h1>
-        <ResearchNavigation />
-        <p>
-          {pair(
-            '25张原图保留原有口径、统计期与来源说明。',
-            'The 25 original figures retain their definitions, reporting periods and sources.',
+      <section className="country-topic-content research-page national-data-workspace">
+        {embedded ? <NationalDataHeader navigation={navigation} /> : navigation}
+        <div id="report-view">
+          {active === 'regions' && <JapanRegionsPage embedded />}
+          {active === 'library' && (
+            <>
+              <Heading>
+                {pair(
+                  '日本幼教研究目录',
+                  'Japan’s early childhood research library',
+                )}
+              </Heading>
+              <ResearchTopicList
+                topics={japanResearchIndex}
+                volumeOptions={libraryVolumes}
+                filterTypes
+                searchLabel={[
+                  '搜索研究主题或都道府县',
+                  'Search topics or prefectures',
+                ]}
+              />
+            </>
           )}
-        </p>
-        {Object.values(report.figures).map((figure) => (
-          <details key={figure.id}>
-            <summary>
-              {pair(...researchFigureMetadata[figure.id].slice(0, 2))}
-            </summary>
-            <ResearchFigure figure={figure} />
-          </details>
-        ))}
-      </div>
+          {active === 'sources' && (
+            <>
+              <Heading>{pair('日本报告来源', 'Japan report sources')}</Heading>
+              <p>
+                {pair(
+                  '按机构、标题或网站搜索。报告资料截至2026年10月21日。',
+                  'Search by publisher, title or website. The report covers sources available by October 21, 2026.',
+                )}
+              </p>
+              <SourceIndex sources={report.sources} japan />
+            </>
+          )}
+          {active === 'figures' && (
+            <>
+              <Heading>{pair('日本报告图表', 'Japan report figures')}</Heading>
+              <p>
+                {pair(
+                  '选择图表查看数据、统计期和来源。',
+                  'Choose a figure to see its data, reporting period and sources.',
+                )}
+              </p>
+              <div className="figure-collection">
+                {Object.values(report.figures).map((figure, i) => (
+                  <details key={figure.id}>
+                    <summary>
+                      <span>{String(i + 1).padStart(2, '0')}</span>
+                      {pair(...researchFigureMetadata[figure.id].slice(0, 2))}
+                    </summary>
+                    <ResearchFigure figure={figure} />
+                  </details>
+                ))}
+              </div>
+            </>
+          )}
+          {active === 'overview' && (
+            <>
+              <NationalSnapshot />
+              <div className="research-chart-grid">
+                <ResearchChart
+                  title={[
+                    '出生数：两个年度的观察',
+                    'How many babies were born?',
+                  ]}
+                  rows={[
+                    { label: '2024', year: 2024, value: 686173 },
+                    { label: '2025', year: 2025, value: 671236 },
+                  ]}
+                  unit={['出生人数', 'Live births']}
+                  period="2024–2025"
+                  scope={[
+                    '厚生劳动省所列人口动态统计序列，不能代替当年入园人数。',
+                    'The health ministry counts live births each year. These figures help explain future demand for childcare.',
+                  ]}
+                  sources={['J02']}
+                />
+                <ResearchChart
+                  title={[
+                    '官方等待儿童的选定时间点',
+                    'How many children were waiting?',
+                  ]}
+                  rows={[
+                    { label: '2017', year: 2017, value: 26081 },
+                    { label: '2025', year: 2025, value: 2254 },
+                    {
+                      label: '2026',
+                      year: 2026,
+                      value: report.national.waiting,
+                    },
+                  ]}
+                  unit={['儿童', 'Children']}
+                  period="2017 · 2025 · 2026"
+                  scope={[
+                    '官方等待定义；2026暂定。',
+                    'Children on the official waiting list on 1 April of each year shown.',
+                  ]}
+                  sources={['J01']}
+                  provisional
+                  note={[
+                    '2026年比2025年增加181名。',
+                    'The waiting list grew by 181 children from 2025 to 2026.',
+                  ]}
+                />
+              </div>
+
+              <OverviewReading
+                base="/japan"
+                japan
+                chapters={japanResearchIndex.filter((t) =>
+                  ['volume-1-s8', 'volume-2-s3', 'volume-2-s4'].includes(t.id),
+                )}
+                summaries={{
+                  'volume-1-s8': [
+                    '了解日本保育制度的演变。',
+                    'See how changes in policy shaped today’s childcare system.',
+                  ],
+                  'volume-2-s3': [
+                    '了解等待人数如何变化。',
+                    'Follow the change in waiting lists since 2017.',
+                  ],
+                  'volume-2-s4': [
+                    '了解为何有空余名额时仍有家庭排队。',
+                    'Find out why families can be waiting even when places are unused elsewhere.',
+                  ],
+                }}
+                renderDetails={(topic) => (
+                  <ResearchTopicDetails topicIds={[topic.id]} />
+                )}
+              />
+            </>
+          )}
+        </div>
+      </section>
     )
+  }
   if (topicId) {
     const topic = report.topics.find((item) => item.id === topicId)
     if (!topic) return <NotFoundPage />
@@ -391,8 +637,15 @@ export default function JapanResearchPage({ sectionId, view }) {
     const guide = researchSections[topic.section]
     return (
       <article className="research-page research-article">
-        <Link className="research-back" to={'/japan/' + topic.section}>
-          ← {pair('返回相关主题', 'Back to related topics')}
+        <Link
+          className="research-back"
+          to={state?.libraryReturn || '/japan/' + topic.section}
+          state={{ directorySearch: state?.directorySearch }}
+        >
+          ←{' '}
+          {state?.libraryReturn
+            ? pair('返回研究目录', 'Back to research library')
+            : pair('返回相关主题', 'Back to related topics')}
         </Link>
         <header>
           <span className="eyebrow">
@@ -427,104 +680,6 @@ export default function JapanResearchPage({ sectionId, view }) {
       </article>
     )
   }
-  if (view === 'all')
-    return (
-      <div className="research-page">
-        <header>
-          <h1>
-            {pair(
-              '探索日本幼教研究',
-              'Explore Japan’s early childhood research',
-            )}
-          </h1>
-          <p>
-            {pair(
-              '按主题查找八卷研究中的制度、课程、公共项目、企业和地区资料。',
-              'Browse the eight-volume report by topic, including the system, curriculum, public programmes, companies and regions.',
-            )}
-          </p>
-        </header>
-        <ResearchNavigation />
-        <ResearchTopicList
-          topics={japanResearchIndex}
-          filterTypes
-          searchLabel={['搜索研究主题或都道府县', 'Search topics or prefectures']}
-        />
-      </div>
-    )
-  if (section === 'overview')
-    return (
-      <div className="country-topic-content research-page national-data-workspace">
-        <NationalDataHeader />
-        <NationalSnapshot />
-        <div className="research-chart-grid">
-          <ResearchChart
-            title={[
-              '出生数：两个年度的观察',
-              'Births: two annual observations',
-            ]}
-            rows={[
-              { label: '2024', year: 2024, value: 686173 },
-              { label: '2025', year: 2025, value: 671236 },
-            ]}
-            unit={['出生人数', 'Live births']}
-            period="2024–2025"
-            scope={[
-              '厚生劳动省所列人口动态统计序列，不能代替当年入园人数。',
-              'The MHLW vital-statistics series used by the report; not current enrolment.',
-            ]}
-            sources={['J02']}
-            line
-          />
-          <ResearchChart
-            title={[
-              '官方等待儿童的选定时间点',
-              'Official waiting children: selected observations',
-            ]}
-            rows={[
-              { label: '2017', year: 2017, value: 26081 },
-              { label: '2025', year: 2025, value: 2254 },
-              { label: '2026', year: 2026, value: 2435 },
-            ]}
-            unit={['儿童', 'Children']}
-            period="1 April · 2017 / 2025 / 2026"
-            scope={[
-              '官方等待定义；2026暂定。',
-              'Official waiting-list definition; 2026 provisional.',
-            ]}
-            sources={['J01']}
-            line
-            provisional
-            note={[
-              '仅连接报告正文列出的观察点，不补出缺失年度。',
-              'Dashed segments connect only the observations stated in the report. Intervening years are not filled in.',
-            ]}
-          />
-        </div>
-        <h2>{pair('参考资料', 'References')}</h2>
-        <div className="national-data-resources">
-          <DetailModalCard
-            eyebrow={pair('制度背景', 'SYSTEM CONTEXT')}
-            title={pair('历史与制度时间线', 'History and system timeline')}
-            summary={pair('了解日本保育制度的演变。', 'Trace the development of Japan’s childcare system.')}
-            modalClassName="detail-modal-wide"
-          >
-            <ResearchBlocks blocks={report.topics.find((topic) => topic.id === 'volume-1-s8').blocks} />
-          </DetailModalCard>
-          <DetailModalCard
-            eyebrow={pair('研究资料', 'RESEARCH MATERIALS')}
-            title={pair('数据来源与图表', 'Sources and figures')}
-            summary={pair('查看报告的资料口径、来源与图表。', 'Find the scope, sources, and figures behind the data.')}
-            modalClassName="detail-modal-wide"
-          >
-            <Link to="/japan/research/figures">
-              {pair('浏览全部25张报告图表', 'Browse all 25 report figures')}
-            </Link>
-            <ResearchSources ids={['J01', 'J02', 'J05', 'J10', 'J11', 'J12', 'J13', 'J14', 'J06', 'J07', 'J09']} />
-          </DetailModalCard>
-        </div>
-      </div>
-    )
   const guide = researchSections[section]
   if (!guide) return <NotFoundPage />
   const topics = japanResearchIndex.filter((topic) =>
@@ -539,7 +694,7 @@ export default function JapanResearchPage({ sectionId, view }) {
           [9, 10, 11, 12, 13].includes(topic.number)) ||
         (section === 'technology' && topic.id === 'volume-4-s16'),
   )
-        if (section === 'sector') return <SectorResearchDashboard />
+  if (section === 'sector') return <SectorResearchDashboard />
   if (section === 'technology')
     return (
       <TechnologyBlueprint
@@ -548,14 +703,12 @@ export default function JapanResearchPage({ sectionId, view }) {
       />
     )
   return (
-    <section className="country-topic-content company-page research-page research-section">
+    <section
+      className="country-topic-content company-page research-page research-section"
+      data-topic={section}
+    >
       {section === 'types' ? (
-        <header className="section-heading country-tab-heading provider-types-heading">
-          <div>
-            <span className="eyebrow">{pair('了解各类机构', 'EXPLORE THE PROVIDERS')}</span>
-            <h2>{pair('机构类型', 'Provider Types')}</h2>
-          </div>
-        </header>
+        <ProviderGuide />
       ) : section === 'operations' ? (
         <JapanOperationsDashboard />
       ) : (
@@ -575,7 +728,7 @@ export default function JapanResearchPage({ sectionId, view }) {
       {section === 'types' ? (
         <section className="research-system-overview">
           <div className="research-certified-heading">
-            <h2>{pair('机构类型与服务', 'Facility Types and Services')}</h2>
+            <h2>{pair('如何确定使用资格', 'How eligibility works')}</h2>
             <p>
               {pair(
                 '先分清机构的法律类别、家庭资格和运营主体。',
@@ -586,7 +739,7 @@ export default function JapanResearchPage({ sectionId, view }) {
           <div className="research-system-grid">
             <article>
               <span className="research-card-number">01</span>
-              <h3>{pair('三种主要机构', 'Three Main Facility Types')}</h3>
+              <h3>{pair('三种主要机构', 'Three main settings')}</h3>
               <p>
                 {pair(
                   '幼稚园主要按学校教育方式为学龄前儿童提供教育。保育所主要为需要日常照护的家庭照顾孩子。认定儿童园可以同时提供教育、日常照护和家庭支援，具体服务取决于园所类别。',
@@ -596,7 +749,12 @@ export default function JapanResearchPage({ sectionId, view }) {
             </article>
             <article>
               <span className="research-card-number">02</span>
-              <h3>{pair('家庭资格：1、2、3号', 'Family Eligibility: Categories 1, 2 and 3')}</h3>
+              <h3>
+                {pair(
+                  '家庭资格：1、2、3号',
+                  'Family Eligibility: Categories 1, 2 and 3',
+                )}
+              </h3>
               <p>
                 {pair(
                   '这是日本政府用于判断家庭可以使用哪些教育和保育给付的类别。1号主要用于三岁以上儿童的教育，2号用于三岁以上需要保育的家庭，3号用于未满三岁需要保育的家庭。具体费用和可用时长还须由当地政府确认。',
@@ -606,7 +764,7 @@ export default function JapanResearchPage({ sectionId, view }) {
             </article>
             <article>
               <span className="research-card-number">03</span>
-              <h3>{pair('由谁运营', 'Who Operates the Centre')}</h3>
+              <h3>{pair('由谁运营', 'Who runs the center?')}</h3>
               <p>
                 {pair(
                   '机构可能由地方政府、学校法人、社会福祉法人或营利企业运营。“私立”并不一定等于营利企业。要了解实际运营者，还需核对园所地址、法人名称和官方登记资料，不能仅凭园名判断。',
@@ -631,7 +789,9 @@ export default function JapanResearchPage({ sectionId, view }) {
                 {section === 'sector' ? (
                   <div className="research-topic-cards">
                     {entries.map((entry) => {
-                      const topic = report.topics.find((item) => item.id === entry.id)
+                      const topic = report.topics.find(
+                        (item) => item.id === entry.id,
+                      )
                       if (!topic) return null
                       const firstParagraph = topic.blocks.find(
                         (block) => block.type === 'paragraph',
@@ -676,7 +836,9 @@ export default function JapanResearchPage({ sectionId, view }) {
                   </div>
                 ) : (
                   entries.map((entry, index) => {
-                    const topic = report.topics.find((item) => item.id === entry.id)
+                    const topic = report.topics.find(
+                      (item) => item.id === entry.id,
+                    )
                     return (
                       <details
                         key={entry.id}
@@ -685,7 +847,10 @@ export default function JapanResearchPage({ sectionId, view }) {
                       >
                         <summary>{pair(...entry.title)}</summary>
                         <div className="research-reading-body">
-                          <ResearchBlocks blocks={topic.blocks} figuresCollapsed />
+                          <ResearchBlocks
+                            blocks={topic.blocks}
+                            figuresCollapsed
+                          />
                           <ResearchSourceLinks ids={topic.sourceIds} />
                         </div>
                       </details>
@@ -713,6 +878,21 @@ export default function JapanResearchPage({ sectionId, view }) {
               <ResearchFigure key={id} figure={report.figures[id]} />
             ))}
           </div>
+          <details className="topic-appendix">
+            <summary>{pair('相关研究', 'Supporting research')}</summary>
+            <div className="reference-links">
+              {[2, 6, 9].map((n) => {
+                const topic = japanResearchIndex.find(
+                  (t) => t.volume === 1 && t.number === n,
+                )
+                return (
+                  <Link key={n} to={researchPath(topic)}>
+                    {pair(...topic.title)} →
+                  </Link>
+                )
+              })}
+            </div>
+          </details>
         </section>
       )}
     </section>

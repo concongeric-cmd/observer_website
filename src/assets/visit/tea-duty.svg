@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 640">
+<title>Barley tea duty — a pitcher and cups on a tray</title>
+<path fill="#e4eada" d="M0 0h860v640H0z"/><path fill="#d9bb89" d="M0 351 860 273v367H0Z"/>
+<g stroke="#25483c" stroke-width="5" stroke-linejoin="round">
+<rect x="126" y="357" width="610" height="159" rx="68" fill="#965039"/>
+<rect x="126" y="337" width="610" height="159" rx="68" fill="#e68854"/>
+<ellipse cx="430" cy="426" rx="244" ry="45" fill="#a24d39" stroke="none"/>
+<path d="M290 210q-162-57-105 63 21 38 105 83" fill="none" stroke-width="23"/>
+<path d="M251 164q90-30 221-3l-32 54 26 175q-103 63-232 4l30-180z" fill="#fff9e8"/>
+<path d="M258 246q80 21 188 0l20 144q-103 63-232 4Z" fill="#c78131"/>
+<ellipse cx="350" cy="247" rx="92" ry="14" fill="#86512e"/>
+<path stroke="#f9ddac" stroke-width="13" stroke-linecap="round" d="m288 279-11 93"/>
+<g id="cup"><path fill="#f7efcc" d="M474 325h91l-6 100q-43 19-76 0z"/><ellipse fill="#fff8ea" cx="520" cy="326" rx="46" ry="12"/><ellipse fill="#9d5822" stroke="none" cx="520" cy="329" rx="35" ry="7"/></g>
+<use href="#cup" x="106" y="-32"/><use href="#cup" x="59" y="27"/>
+</g></svg>

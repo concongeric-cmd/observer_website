@@ -6,7 +6,7 @@ export const providerTypes = [
     label: ['幼稚园', 'Kindergarten'],
     description: [
       '日本的幼稚園设施类别。仅收录原始资料明确支持此类别的园所；不将所有学前服务统称为幼稚园。',
-      'The Japanese yochien facility category. Includes only schools whose sources support this category, rather than treating all early childhood provision as kindergarten.',
+      'These schools are identified as yōchien in their published records. Other forms of early education have their own classifications.',
     ],
   },
   {
@@ -16,7 +16,7 @@ export const providerTypes = [
     label: ['大学附属', 'University-affiliated'],
     description: [
       '由大学原始资料确认的附属或校内园所。大学关系不代表统一的许可类别或教育质量。',
-      'A school whose university relationship is confirmed by original university material. This relationship is not a shared licensing category or a measure of quality.',
+      'The university confirms its connection with the school. Check licensing and classroom practice separately.',
     ],
   },
   {
@@ -26,7 +26,7 @@ export const providerTypes = [
     label: ['私立运营', 'Private provision'],
     description: [
       '原始资料明确标示为私立学校或私立组织的服务。私立不等于营利，也不自动表示独立园或连锁园。',
-      'Provision explicitly identified as a private school or private organisation in its sources. Private does not establish for-profit status, independence or chain membership.',
+      'School records identify a private operator. Check separately whether it runs for profit or belongs to a larger group.',
     ],
   },
 ]

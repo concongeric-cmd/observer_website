@@ -13,13 +13,13 @@ const navigation = [
 export default function Header() {
   const { pair, text, english, mode, setMode } = useLanguage()
   const location = useLocation()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState(null)
+  const menuOpen = openMenu?.location === location && openMenu.mode === mode
   const navRef = useRef(null)
   const indicatorRef = useRef(null)
   const hasPositionedIndicator = useRef(false)
 
   useLayoutEffect(() => {
-    setMenuOpen(false)
     const nav = navRef.current
     const indicator = indicatorRef.current
     if (!nav || !indicator) return
@@ -30,6 +30,12 @@ export default function Header() {
 
       const navBounds = nav.getBoundingClientRect()
       const linkBounds = activeLink.getBoundingClientRect()
+      if (nav.clientWidth && nav.scrollWidth > nav.clientWidth) {
+        if (linkBounds.left < navBounds.left)
+          nav.scrollLeft += linkBounds.left - navBounds.left
+        else if (linkBounds.right > navBounds.right)
+          nav.scrollLeft += linkBounds.right - navBounds.right
+      }
       if (!hasPositionedIndicator.current) indicator.style.transition = 'none'
       indicator.style.left = `${linkBounds.left - navBounds.left + linkBounds.width * 0.3}px`
       indicator.style.width = `${linkBounds.width * 0.4}px`
@@ -62,8 +68,9 @@ export default function Header() {
               end={!['/japan', '/united-states'].includes(path)}
               className={({ isActive }) => (isActive ? 'active' : '')}
               key={path}
+              onClick={() => setOpenMenu(null)}
             >
-              <span onClick={() => setMenuOpen(false)}>{pair(zh, en)}</span>
+              <span>{pair(zh, en)}</span>
             </NavLink>
           ))}
           <span className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
@@ -77,7 +84,7 @@ export default function Header() {
               ? text('关闭导航菜单', 'Close navigation menu')
               : text('打开导航菜单', 'Open navigation menu')
           }
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setOpenMenu(menuOpen ? null : { location, mode })}
         >
           {menuOpen ? '×' : '☰'}
         </button>

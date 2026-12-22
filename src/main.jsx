@@ -6,6 +6,8 @@ import LanguageProvider from './context/LanguageProvider'
 import './index.css'
 import './styles/japan-research.css'
 import './styles/japan-technology.css'
+import './styles/national-data.css'
+import './styles/country-topics.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

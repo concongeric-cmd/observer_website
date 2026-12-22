@@ -4,7 +4,9 @@ export const researchVolumeTitles = {
   3: ['人员、监管与安全', 'Staffing, oversight and safety'],
   4: ['教学与课程', 'Teaching and curriculum'],
   5: ['家庭与公共服务', 'Families and public services'],
+  6: ['企业与运营机构', 'Companies and operators'],
   7: ['产品、供应与技术', 'Products, supplies and technology'],
+  8: ['地区数据与都道府县档案', 'Regional data and prefecture profiles'],
 }
 
 export const researchSections = {
