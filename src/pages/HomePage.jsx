@@ -6,7 +6,7 @@ import { schoolCaseMedia } from '../data/schoolCaseLayout'
 import useLanguage from '../hooks/useLanguage'
 import SearchInput from '../components/common/SearchInput'
 import Icon from '../components/visit/VisitIcon'
-import { localPhoto } from '../components/visit/visitPhotos'
+import { schoolPhoto } from '../components/visit/visitPhotos'
 
 const base = import.meta.env.BASE_URL + 'images/'
 const visits = [
@@ -17,9 +17,7 @@ const visits = [
       '在斯坦福大学的宾幼儿学校，孩子们可以在沙地里开一家小店，也可以去露台唱歌。看看老师何时加入游戏。',
       'Follow a morning at Stanford, from a pretend shop in the sand yard to music on the patio. See when teachers join the play.',
     ],
-    photo: import.meta.env.DEV
-      ? localPhoto('bing-preview.local', 'stumps.jpg')
-      : null,
+    photo: schoolPhoto('bing', 'stumps.jpg'),
     alt: [
       '孩子们在宾幼儿学校的树桩间练习平衡',
       'Children balancing on tree stumps at Bing',
@@ -33,9 +31,7 @@ const visits = [
       '沿着环形屋顶跑一圈，再回到教室。看看孩子们午餐时怎样轮流为同伴倒麦茶。',
       'Trace the rooftop running loop, then head back to class to see how children take turns serving barley tea at lunch.',
     ],
-    photo: import.meta.env.DEV
-      ? localPhoto('fuji-preview.local', 'top.jpg')
-      : null,
+    photo: schoolPhoto('fuji', 'top.jpg'),
     alt: [
       '俯瞰藤幼儿园的环形屋顶和庭院',
       'Fuji’s oval rooftop surrounding the courtyard',
@@ -62,12 +58,12 @@ function OriginalName({ school }) {
 function FeaturedVisit({ visit }) {
   const { pair, text } = useLanguage()
   const { school, photo, archive } = visit
-  const preview = Boolean(photo?.srcSet)
+  const hasPhoto = Boolean(photo?.srcSet)
   const country = countries.find((c) => c.slug === school.country)
-  const src = preview
+  const src = hasPhoto
     ? photo.url
     : base + (archive ? 'school-cases/' + archive.file : 'home/us-studio.webp')
-  const alt = preview
+  const alt = hasPhoto
     ? visit.alt
     : archive?.caption || [
         '教室示意图',
@@ -83,14 +79,14 @@ function FeaturedVisit({ visit }) {
         <div className="pilot-photo">
           <img
             src={src}
-            srcSet={preview ? photo.srcSet : undefined}
-            sizes={preview ? '(max-width: 720px) 92vw, 45vw' : undefined}
+            srcSet={hasPhoto ? photo.srcSet : undefined}
+            sizes={hasPhoto ? '(max-width: 720px) 92vw, 45vw' : undefined}
             alt={text(...alt)}
             loading="lazy"
             decoding="async"
           />
           <span className="pilot-country">{pair(...country.name)}</span>
-          {!preview && !archive && (
+          {!hasPhoto && !archive && (
             <small>{pair('教室示意图', 'Classroom illustration')}</small>
           )}
         </div>
@@ -108,7 +104,7 @@ function FeaturedVisit({ visit }) {
           <Icon name="right" />
         </span>
       </Link>
-      {!preview && archive && (
+      {!hasPhoto && archive && (
         <small className="pilot-credit">
           {pair('历史照片（已裁切）', 'Archive photo (cropped)')} ·{' '}
           <a href={archive.source}>
