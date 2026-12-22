@@ -1,13 +1,17 @@
-import { use } from 'react'
+import { Suspense, use } from 'react'
+import ResearchNavigation from '../components/research/ResearchNavigation'
+import SourceIndex from '../components/research/SourceIndex'
+import OverviewReading from '../components/research/OverviewReading'
+import USIndustryTopicDetail from '../components/research/USIndustryTopicDetail'
 import {
   Link,
   Navigate,
-  NavLink,
+  useLocation,
   useParams,
   useSearchParams,
 } from 'react-router'
 import useLanguage from '../hooks/useLanguage'
-import SearchInput from '../components/common/SearchInput'
+import RegionalComparison from '../components/research/RegionalComparison'
 import ResearchChart from '../components/research/ResearchChart'
 import NationalDataHeader from '../components/research/NationalDataHeader'
 import ResearchTopicList from '../components/research/ResearchTopicList'
@@ -15,7 +19,6 @@ import {
   USIndustryBlocks,
   USIndustryFigure,
   USIndustryReferences,
-  USIndustrySources,
   USSourceLinks,
 } from '../components/research/USIndustryContent'
 import {
@@ -33,29 +36,21 @@ import {
 import cardSummaries from '../data/usIndustryCardSummaries'
 import sources from '../data/us-industry/sources.json'
 import supplement from '../data/us-industry/supplement.json'
-import { matchesSearch, searchTerms } from '../data/search'
+import { matchesSearch } from '../data/search'
 import { schools } from '../data/schools'
 import NotFoundPage from './NotFoundPage'
 
-const dataNavigation = [
-  ['/overview', '全国概况', 'National overview'],
-  ['/regions', '州级数据', 'State data'],
-  ['/research', '研究目录', 'Research library'],
-  ['/research/figures', '图表', 'Figures'],
-  ['/research/sources', '来源', 'Sources'],
-]
-
 const metrics = {
   coverage4: {
-    label: ['4岁公共学前教育覆盖率', 'Public Pre-K coverage at age four'],
-    short: ['4岁覆盖率', 'Age four coverage'],
+    label: ['4岁公共学前教育覆盖率', 'Four-year-olds in state-funded Pre-K'],
+    short: ['4岁覆盖率', 'Pre-K at age 4'],
     format: '%',
     period: '2024–2025',
     source: '72',
   },
   coverage3: {
-    label: ['3岁公共学前教育覆盖率', 'Public Pre-K coverage at age three'],
-    short: ['3岁覆盖率', 'Age three coverage'],
+    label: ['3岁公共学前教育覆盖率', 'Three-year-olds in state-funded Pre-K'],
+    short: ['3岁覆盖率', 'Pre-K at age 3'],
     format: '%',
     period: '2024–2025',
     source: '72',
@@ -71,14 +66,14 @@ const metrics = {
     source: '72',
   },
   statePerChild: {
-    label: ['公共学前教育人均州拨款', 'State funding per public Pre-K child'],
+    label: ['公共学前教育人均州拨款', 'State funding per Pre-K student'],
     short: ['人均州拨款', 'State funding per child'],
     format: 'USD',
     period: '2024–2025',
     source: '72',
   },
   centerInfant: {
-    label: ['中心式婴儿照护平均报价', 'Average center-based infant care price'],
+    label: ['中心式婴儿照护平均报价', 'Annual infant care price at a center'],
     short: ['中心式婴儿照护', 'Center-based infant care'],
     format: 'USD',
     period: '2025',
@@ -87,7 +82,7 @@ const metrics = {
   familyInfant: {
     label: [
       '家庭托育婴儿照护平均报价',
-      'Average family child care price for infants',
+      'Annual infant care price in a home-based program',
     ],
     short: ['家庭婴儿照护', 'Family child care for infants'],
     format: 'USD',
@@ -95,34 +90,75 @@ const metrics = {
     source: '76',
   },
 }
-const metricKeys = Object.keys(metrics)
 const priceScope = [
   '报告中的平均年度报价。各地数据采集方法可能不同。费用不代表家庭补贴后的实际支出。',
-  'Average annual quoted prices in the report. Collection methods can vary by jurisdiction. These are quoted prices before household subsidies.',
+  'Annual prices before family subsidies. States collect prices in different ways.',
 ]
 const preKScope = [
   'NIEER 年鉴所涵盖的州资助学前教育项目，分年龄按各地人口计算覆盖率。',
-  'State-funded Pre-K programs covered by the NIEER Yearbook. Coverage uses the jurisdiction’s population in each age group.',
+  'The share of children in each age group enrolled in state-funded Pre-K, as reported by NIEER.',
 ]
 const missing = ['未报告', 'Not reported']
-const pageSize = 10
 
-function DataNavigation() {
-  const { pair, text } = useLanguage()
+function DataNavigation({ active }) {
   return (
-    <nav
-      className="research-nav"
-      aria-label={text('美国研究导航', 'U.S. research navigation')}
-    >
-      {dataNavigation.map(([path, zh, en]) => (
-        <NavLink key={path} to={base + path} end={path !== '/regions'}>
-          {pair(zh, en)}
-        </NavLink>
-      ))}
-    </nav>
+    <ResearchNavigation
+      active={active}
+      sources={Object.keys(sources).length}
+      volumes={usIndustryVolumes.length}
+    />
   )
 }
 
+function OverviewWorkspace() {
+  const [params] = useSearchParams()
+  const active = ['states', 'library', 'figures', 'sources'].includes(
+    params.get('view'),
+  )
+    ? params.get('view')
+    : 'overview'
+  const Panel = {
+    overview: NationalOverview,
+    states: StateDirectory,
+    library: Library,
+    figures: FiguresPage,
+    sources: SourcesPage,
+  }[active]
+  const { pair } = useLanguage()
+  return (
+    <section className="country-topic-content research-page national-data-workspace us-industry-page">
+      <NationalDataHeader navigation={<DataNavigation active={active} />} />
+      <div id="report-view">
+        <Suspense
+          fallback={<p role="status">{pair('正在加载…', 'Loading…')}</p>}
+        >
+          <Panel embedded />
+        </Suspense>
+      </div>
+    </section>
+  )
+}
+
+function DataPanel({ embedded, title, children }) {
+  const { pair } = useLanguage()
+  if (embedded)
+    return (
+      <>
+        {title && <h2>{pair(...title)}</h2>}
+        {children}
+      </>
+    )
+  return (
+    <section className="country-topic-content research-page national-data-workspace us-industry-page">
+      {title ? (
+        <DataHeader title={title} pageHeading />
+      ) : (
+        <NationalDataHeader navigation={<DataNavigation />} />
+      )}
+      {children}
+    </section>
+  )
+}
 function DataHeader({ title, pageHeading = false }) {
   const { pair } = useLanguage()
   const Heading = pageHeading ? 'h1' : 'h2'
@@ -153,36 +189,19 @@ function ReportLanguage() {
   )
 }
 
-function TopicLinks({ topics }) {
-  const { pair } = useLanguage()
-  return (
-    <div className="research-topic-list">
-      {topics.map((topic) => (
-        <Link
-          key={topic.id}
-          to={usIndustryTopicPath(topic)}
-          className="research-topic-link"
-        >
-          <span className="research-small">
-            {pair('报告章节', 'Report chapter')} · {topic.volume}.{topic.number}
-          </span>
-          <h3>{pair(...topic.title)}</h3>
-          <span aria-hidden="true">↗</span>
-        </Link>
-      ))}
-    </div>
-  )
-}
+const overviewChapters = usIndustryTopics.filter(({ id }) =>
+  ['volume-1-s3', 'volume-2-s1', 'volume-5-s3'].includes(id),
+)
 
-function Library() {
+function Library({ embedded = false }) {
   return (
-    <section className="country-topic-content research-page national-data-workspace us-industry-page">
-      <DataHeader
-        title={['美国幼教研究目录', 'U.S. early childhood research library']}
-        pageHeading
-      />
+    <DataPanel
+      embedded={embedded}
+      title={['美国幼教研究目录', 'U.S. early childhood research library']}
+    >
       <ResearchTopicList
         topics={usIndustryTopics}
+        summaries={cardSummaries}
         getTopicPath={usIndustryTopicPath}
         matchesTopic={(topic, terms) =>
           topic.stateId
@@ -196,11 +215,12 @@ function Library() {
         volumeOptions={usIndustryVolumes}
         sectionOptions={usIndustrySections}
       />
-    </section>
+    </DataPanel>
   )
 }
 
 function Chapter({ topic }) {
+  const { state } = useLocation()
   const { pair } = useLanguage()
   const sections = use(loadUSIndustryVolume(topic.volume))
   const blocks = sections[topic.id]
@@ -209,9 +229,10 @@ function Chapter({ topic }) {
     <article className="research-page research-article us-industry-article">
       <Link
         className="research-back"
-        to={base + '/research?volume=' + topic.volume}
+        state={{ directorySearch: state?.directorySearch }}
+        to={state?.libraryReturn || base + '/research?volume=' + topic.volume}
       >
-        ← {pair('返回该卷研究目录', 'Back to this report volume')}
+        ← {pair('返回研究目录', 'Back to research library')}
       </Link>
       <header>
         <span className="eyebrow">
@@ -251,10 +272,7 @@ const overviewStats = [
       '4岁儿童参加州资助学前教育的比例',
       'Four-year-olds in state-funded Pre-K',
     ],
-    note: [
-      '2024–2025学年 · 占全美4岁儿童人口的比例',
-      '2024–2025 school year · share of the U.S. four-year-old population',
-    ],
+    note: ['2024–2025学年 · NIEER ↗', '2024–25 school year · NIEER ↗'],
     source: '13',
   },
   {
@@ -263,10 +281,7 @@ const overviewStats = [
       '3岁儿童参加州资助学前教育的比例',
       'Three-year-olds in state-funded Pre-K',
     ],
-    note: [
-      '2024–2025学年 · 占全美3岁儿童人口的比例',
-      '2024–2025 school year · share of the U.S. three-year-old population',
-    ],
+    note: ['2024–2025学年 · NIEER ↗', '2024–25 school year · NIEER ↗'],
     source: '13',
   },
   {
@@ -274,7 +289,7 @@ const overviewStats = [
     label: ['全国平均年度托育价格', 'National average annual child care price'],
     note: [
       '2025年 · 根据47个州价格数据估算，单位为美元',
-      '2025 · estimated from price data for 47 states, in USD',
+      '2025 · estimate based on 47 states ↗',
     ],
     source: '14',
   },
@@ -287,16 +302,15 @@ function NationalOverview() {
     (block) => block.type === 'figure',
   )
   return (
-    <section className="country-topic-content research-page national-data-workspace us-industry-page">
-      <NationalDataHeader navigation={<DataNavigation />} />
+    <>
       <h2>{pair('美国托育服务概况', 'U.S. child care at a glance')}</h2>
       <p>
         {pair(
-          '不同来源分别统计企业营收、托育中心和公共学前教育覆盖率。先核对每项数据的服务范围和统计期，再比较数字。',
-          'The report uses separate measures for industry revenue, child care centers and public Pre-K coverage. Each figure identifies the services and period it covers.',
+          '每100名4岁儿童中约有37名参加州资助的学前教育，3岁儿童中约有9名。全国托育价格估算涵盖更广的服务。',
+          'About 37 in 100 four-year-olds attended state-funded Pre-K, compared with 9 in 100 three-year-olds. The national price estimate covers child care more broadly.',
         )}
       </p>
-      <dl className="research-metrics us-overview-metrics">
+      <dl className="research-metrics us-overview-metrics national-strip">
         {overviewStats.map(({ value, label, note, source }) => (
           <div key={label[1]}>
             <dt>{pair(...label)}</dt>
@@ -314,260 +328,40 @@ function NationalOverview() {
           </div>
         ))}
       </dl>
+      <h2>{pair('托育行业的规模', 'How large is the child care sector?')}</h2>
       <div className="research-chart-grid">
         {figures.slice(0, 2).map((block) => (
           <USIndustryFigure block={block} key={block.id} />
         ))}
       </div>
-      <TopicLinks
-        topics={usIndustryTopics.filter(({ id }) =>
-          ['volume-1-s3', 'volume-2-s1', 'volume-5-s3'].includes(id),
-        )}
+      <OverviewReading
+        base={base}
+        chapters={overviewChapters}
+        summaries={cardSummaries}
+        renderDetails={(topic) => <USIndustryTopicDetail topic={topic} />}
       />
-      <Link className="us-industry-link" to={base + '/regions'}>
-        {pair(
-          '比较50个州和华盛顿特区',
-          'Compare the 50 states and Washington, DC',
-        )}{' '}
-        →
-      </Link>
-    </section>
+    </>
   )
 }
 
-function formatMetric(value, format) {
-  const number = value.toLocaleString('en-US', { maximumFractionDigits: 2 })
-  if (format === 'USD') return '$' + number
-  return format === '%' ? number + '%' : number
-}
-
-function StateDirectory() {
-  const { pair, text } = useLanguage()
-  const [params, setParams] = useSearchParams()
-  const query = params.get('q') || ''
-  const terms = searchTerms(query)
-  const requestedMetric = params.get('metric')
-  const metric = metricKeys.includes(requestedMetric)
-    ? requestedMetric
-    : 'coverage4'
-  const config = metrics[metric]
-  const states = usIndustryStates
-    .filter(({ id, name }) => matchesUSStateSearch(id, name, terms))
-    .sort((a, b) => (b.metrics[metric] ?? -1) - (a.metrics[metric] ?? -1))
-  const ranked = states
-    .filter((state) => state.metrics[metric] !== null)
-    .slice(0, 8)
-  const pageCount = Math.max(1, Math.ceil(states.length / pageSize))
-  const page = Math.min(
-    pageCount,
-    Math.max(1, Number.parseInt(params.get('page'), 10) || 1),
-  )
-  const update = (key, value) => {
-    const next = new URLSearchParams(params)
-    if (key !== 'page') next.delete('page')
-    if (value) next.set(key, value)
-    else next.delete(key)
-    setParams(next, { replace: true })
-  }
-  const stateLinksSearch = params.toString()
+function StateDirectory({ embedded = false }) {
+  const { pair } = useLanguage()
+  const { state } = useLocation()
   return (
-    <section className="country-topic-content research-page national-data-workspace us-industry-page">
-      <NationalDataHeader navigation={<DataNavigation />} />
-      <h2>
-        {pair('比较各州与华盛顿特区', 'Compare states and Washington, DC')}
-      </h2>
-      <p>
-        {pair(
-          '学前教育数据来自2024–2025学年，托育价格为2025年平均年度报价。未报告的价格单独标示。',
-          'Public Pre-K data cover the 2024–2025 school year. Child care prices are average annual quotes for 2025, with missing quotes marked in the table.',
-        )}
-      </p>
-      <div className="research-filters">
-        <label>
-          {pair('搜索州名', 'Search states')}
-          <SearchInput
-            type="search"
-            value={query}
-            onValueChange={(value) => update('q', value)}
-          />
-        </label>
-        <label>
-          {pair('排序与图表指标', 'Sort and chart measure')}
-          <select
-            value={metric}
-            onChange={(event) => update('metric', event.target.value)}
-          >
-            {metricKeys.map((key) => (
-              <option key={key} value={key}>
-                {text(...metrics[key].label)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button type="button" onClick={() => setParams({})}>
-          {pair('重置', 'Reset')}
-        </button>
-      </div>
-      <p role="status">
-        {pair(
-          `显示 ${states.length} / 51 个州或地区`,
-          `${states.length} of 51 jurisdictions`,
-        )}
-      </p>
-      {ranked.length > 0 && (
-        <ResearchChart
-          title={config.label}
-          rows={ranked.map((state) => ({
-            label: state.name,
-            value: state.metrics[metric],
-          }))}
-          unit={
-            config.format === '%'
-              ? ['百分比', '%']
-              : config.format === 'USD'
-                ? ['美元', 'USD']
-                : ['儿童人数', 'Children']
-          }
-          period={config.period}
-          scope={
-            config.source === '76'
-              ? priceScope
-              : metric === 'statePerChild'
-                ? [
-                    '年鉴所定义的州资助学前教育项目人均州拨款。',
-                    'State funding per child enrolled in public Pre-K, using the Yearbook denominator.',
-                  ]
-                : metric === 'enrolled34'
-                  ? [
-                      'NIEER年鉴所涵盖的州资助学前教育项目中3岁和4岁入读人数。',
-                      'Enrollment of three- and four-year-olds in state-funded Pre-K programs covered by NIEER.',
-                    ]
-                  : preKScope
-          }
-          scaleMax={config.format === '%' ? 100 : 0}
-          note={[
-            '最多显示当前筛选中已报告的前8项。',
-            'Shows up to eight of the highest reported values in the current selection.',
-          ]}
-          sourceLinks={<USSourceLinks ids={[config.source]} />}
-        />
-      )}
-      <div className="regional-data-table-card">
-        <p className="us-state-table-hint research-small">
-          {pair(
-            '横向滚动查看全部指标。',
-            'Scroll sideways to see every measure.',
-          )}
-        </p>
-        <div
-          className="research-table-scroll us-industry-table us-state-table"
-          role="region"
-          tabIndex={0}
-          aria-label={text('州级统计表', 'State statistics')}
-        >
-          <table>
-            <caption>
-              {pair(
-                '州级学前教育与托育价格',
-                'State Pre-K and child care prices',
-              )}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">{pair('州或地区', 'Jurisdiction')}</th>
-                {metricKeys.map((key) => (
-                  <th
-                    key={key}
-                    scope="col"
-                    aria-sort={metric === key ? 'descending' : undefined}
-                  >
-                    {pair(...metrics[key].short)}
-                    <small>
-                      {metrics[key].period} ·{' '}
-                      {metrics[key].format === 'count'
-                        ? text('儿童人数', 'children')
-                        : metrics[key].format}
-                    </small>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {states
-                .slice((page - 1) * pageSize, page * pageSize)
-                .map((state) => (
-                  <tr key={state.id}>
-                    <th scope="row">
-                      <Link
-                        to={
-                          base +
-                          '/regions/' +
-                          state.id +
-                          (stateLinksSearch ? '?' + stateLinksSearch : '')
-                        }
-                      >
-                        {pair(...state.name)}
-                        {' ↗'}
-                      </Link>
-                    </th>
-                    {metricKeys.map((key) => (
-                      <td key={key}>
-                        {state.metrics[key] === null
-                          ? pair(...missing)
-                          : formatMetric(
-                              state.metrics[key],
-                              metrics[key].format,
-                            )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-            </tbody>
-          </table>
+    <DataPanel embedded={embedded}>
+      <RegionalComparison
+        records={usIndustryStates}
+        metrics={metrics}
+        matches={matchesUSStateSearch}
+      >
+        <div className="data-citations">
+          <USIndustryReferences ids={['72', '76']} />
+          <Link to={base + '/research?volume=7'} state={state}>
+            {pair('浏览州级档案', 'Browse state profiles')} →
+          </Link>
         </div>
-        {!states.length && (
-          <p>{pair('没有符合条件的州。', 'No matching jurisdictions.')}</p>
-        )}
-        {pageCount > 1 && (
-          <div
-            className="national-data-pagination"
-            role="group"
-            aria-label={text('州级数据分页', 'State data pagination')}
-          >
-            <button
-              type="button"
-              disabled={page === 1}
-              onClick={() =>
-                update('page', page - 1 === 1 ? '' : String(page - 1))
-              }
-            >
-              {pair('上一页', 'Previous')}
-            </button>
-            <span role="status">
-              {pair(
-                `第 ${page} 页，共 ${pageCount} 页`,
-                `Page ${page} of ${pageCount}`,
-              )}
-            </span>
-            <button
-              type="button"
-              disabled={page === pageCount}
-              onClick={() => update('page', String(page + 1))}
-            >
-              {pair('下一页', 'Next')}
-            </button>
-          </div>
-        )}
-      </div>
-      <USIndustryReferences ids={['72', '76']} />
-      <Link className="us-industry-link" to={base + '/research?volume=7'}>
-        {pair(
-          '按报告顺序浏览全部州级档案',
-          'Browse all state profiles in report order',
-        )}{' '}
-        →
-      </Link>
-    </section>
+      </RegionalComparison>
+    </DataPanel>
   )
 }
 
@@ -580,6 +374,7 @@ const statePrices = [
 ]
 
 function StateProfile({ state }) {
+  const { state: origin } = useLocation()
   const { pair } = useLanguage()
   const [params] = useSearchParams()
   const blocks = use(loadUSIndustryVolume(7))[state.topicId]
@@ -592,9 +387,17 @@ function StateProfile({ state }) {
       <DataHeader title={['州级档案', 'State Profiles']} />
       <Link
         className="research-back"
-        to={base + '/regions' + (params.size ? '?' + params : '')}
+        state={{ directorySearch: origin?.directorySearch }}
+        to={
+          origin?.dataReturn ||
+          origin?.libraryReturn ||
+          base + '/regions' + (params.size ? '?' + params : '')
+        }
       >
-        ← {pair('返回州级数据表', 'Back to state data')}
+        ←{' '}
+        {origin?.libraryReturn
+          ? pair('返回研究目录', 'Back to research library')
+          : pair('返回州级数据表', 'Back to state data')}
       </Link>
       <h2>{pair(...state.name)}</h2>
       <div className="research-chart-grid">
@@ -646,7 +449,7 @@ function StateProfile({ state }) {
   )
 }
 
-function FiguresPage() {
+function FiguresPage({ embedded = false }) {
   const { pair } = useLanguage()
   const market = use(loadUSIndustryVolume(2))
   const workforce = use(loadUSIndustryVolume(3))
@@ -657,40 +460,50 @@ function FiguresPage() {
     .concat(supplement)
     .sort((a, b) => a.id.localeCompare(b.id))
   return (
-    <section className="country-topic-content research-page national-data-workspace us-industry-page">
-      <DataHeader title={['美国报告图表', 'U.S. report figures']} pageHeading />
+    <DataPanel
+      embedded={embedded}
+      title={['美国报告图表', 'U.S. report figures']}
+    >
       <ReportLanguage />
       <p>
         <Link className="us-industry-link" to={base + '/regions'}>
           {pair(
-            '各州原图见对应的州级档案',
-            'See original state figures in each state profile',
+            '查看各州图表',
+            'View charts by state',
           )}{' '}
           →
         </Link>
       </p>
-      <div className="research-chart-grid">
-        {figures.map((block) => (
-          <USIndustryFigure key={block.id} block={block} />
+      <div className="figure-collection">
+        {figures.map((block, i) => (
+          <details key={block.id}>
+            <summary>
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              {block.title}
+            </summary>
+            <USIndustryFigure block={block} />
+          </details>
         ))}
       </div>
-    </section>
+    </DataPanel>
   )
 }
 
-function SourcesPage() {
+function SourcesPage({ embedded = false }) {
   const { pair } = useLanguage()
   return (
-    <section className="country-topic-content research-page national-data-workspace us-industry-page">
-      <DataHeader title={['美国报告来源', 'U.S. report sources']} pageHeading />
+    <DataPanel
+      embedded={embedded}
+      title={['美国报告来源', 'U.S. report sources']}
+    >
       <p>
         {pair(
-          '报告资料基准日为2026年10月15日，汇编日期为10月16日。来源说明区分官方统计、企业披露、行业资料和研究证据。',
-          'The report’s reference date is October 15, 2026, and its compilation date is October 16. Source notes distinguish government data, company disclosures, professional frameworks and research evidence.',
+          '按出版机构、标题或网站搜索。报告资料截至2026年10月15日。',
+          'Search by publisher, title or website. The report covers sources available by October 15, 2026.',
         )}
       </p>
-      <USIndustrySources />
-    </section>
+      <SourceIndex sources={sources} />
+    </DataPanel>
   )
 }
 
@@ -698,7 +511,7 @@ export default function USIndustryPage({ view }) {
   const { countrySlug, regionId, topicId } = useParams()
   const [params] = useSearchParams()
   if (countrySlug !== 'united-states') return <NotFoundPage />
-  if (view === 'overview') return <NationalOverview />
+  if (view === 'overview') return <OverviewWorkspace />
   if (view === 'regions' && !regionId) return <StateDirectory />
   if (regionId) {
     const state = usIndustryStates.find(({ id }) => id === regionId)

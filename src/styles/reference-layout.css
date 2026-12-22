@@ -1,4 +1,4 @@
-﻿/* Page composition translated from the supplied Gemini React components. */
+/* Page composition translated from the supplied Gemini React components. */
 html,
 body {
   background: #fafaf7;
@@ -367,7 +367,7 @@ h4,
 .country-topic-content.curriculum-content .curriculum-source small { color: var(--page-muted); font-size: var(--text-small); }
 .country-topic-content.curriculum-content .curriculum-source strong { color: var(--page-ink); font-family: 'Fraunces', Georgia, serif; font-size: 16px; }
 .country-topic-content.curriculum-content .curriculum-source > span:last-child { color: var(--page-green); }
-.provider-types-content { margin-top: 0; }
+.research-section + .provider-types-page .provider-types-content { margin-top: 0; }
 .provider-types-content > .provider-types-note { padding: 0; }
 .provider-types-content .provider-landscape { margin: 0 0 28px; padding: 0; border: 0; background: transparent; }
 .provider-types-content .provider-landscape article { padding: 18px 20px; border: 1px solid #dfddd2; border-radius: 8px; background: #fff; }
@@ -655,6 +655,7 @@ h4,
   .header,
   .home-opening-grid,
   .home-wide-wrap,
+  .journey-wrap,
   .home-stat-strip,
   .country-workspace-inner,
   .country-layout-directory > .directory-section,
@@ -682,7 +683,7 @@ h4,
 
 @media (max-width: 760px) {
   .header { width: calc(100% - 36px); min-height: 68px; flex-wrap: wrap; gap: 8px; }
-  .header nav { display: flex; position: static; order: 3; width: 100%; height: 42px; flex-direction: row; align-items: center; gap: 20px; margin: 0; padding: 0 0 2px; overflow-x: auto; border: 0; background: transparent; box-shadow: none; }
+  .header nav { display: flex; position: static; order: 3; width: 100%; height: 42px; flex-direction: row; align-items: center; justify-content: safe center; gap: 20px; margin: 0; padding: 0 0 2px; overflow-x: auto; border: 0; background: transparent; box-shadow: none; }
   .header nav a { min-height: 40px; height: 40px; padding: 0; font-size: var(--text-small); }
   .header nav .nav-indicator { display: none; }
   .header .language-button { min-height: 36px; padding: 0 10px; }
@@ -692,6 +693,7 @@ h4,
   .country-workspace-description { font-size: 14px; }
   .country-nav { width: calc(100% - 36px); margin: 0 auto; padding: 0; gap: 6px; }
   .country-nav > a { min-height: 52px; padding: 10px 12px 19px; font-size: var(--text-small); }
+  .journey-wrap,
   .country-layout-directory > .directory-section,
   .country-layout-directory > .country-overview { width: calc(100% - 36px); }
   .country-layout-directory > .directory-section { margin-top: 26px; }

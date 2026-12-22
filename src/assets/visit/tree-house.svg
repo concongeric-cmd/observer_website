@@ -1,0 +1,10 @@
+<svg viewBox="0 0 840 580" xmlns="http://www.w3.org/2000/svg">
+<title>Editorial sketch of Fuji's tree house</title>
+<rect width="840" height="580" fill="#dcecdc"/>
+<ellipse cx="420" cy="513" rx="355" ry="41" fill="#8ab58d"/>
+<g fill="#6ba56a"><circle cx="520" cy="48" r="162"/><circle cx="275" cy="70" r="130"/><circle cx="160" cy="139" r="84"/><circle cx="669" cy="154" r="110"/></g>
+<g fill="#376e4a"><circle cx="378" cy="40" r="112"/><circle cx="123" cy="30" r="103"/><circle cx="724" cy="33" r="119"/></g>
+<path d="M425 512 396 189 212 66m184 123L602 18M398 196 350 0" fill="none" stroke="#654833" stroke-width="42"/>
+<g id="storey" stroke="#18372d" stroke-width="6"><path d="m199 379 421-15v121q-180 81-421-5Z" fill="#628f89" fill-opacity=".72"/><path d="M221 375v110m50-110v122m70-107v120m88-120v120m90-120v120m65-135v121" fill="none"/><path d="M139 339q244 52 554-7v30q-298 61-554 7Z" fill="#db9e60"/></g>
+<use href="#storey" transform="translate(0 -135)"/><path d="M162 459 652 263 627 252 166 427Z" fill="#eb7740" stroke="#253c2e" stroke-width="5"/>
+<path d="M420 519 393 191 339 109" fill="none" stroke="#634633" stroke-width="25" opacity=".67"/></svg>
