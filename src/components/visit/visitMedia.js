@@ -1,4 +1,4 @@
-import { localPhoto } from './visitPhotos'
+import { schoolPhoto } from './visitPhotos'
 import { visitPhotoSets } from '../../data/visitPhotoSets'
 import { schoolIllustrations } from './schoolIllustrations'
 import { schoolCaseMedia } from '../../data/schoolCaseLayout'
@@ -7,12 +7,6 @@ import tea from '../../assets/visit/tea-duty.svg'
 import tree from '../../assets/visit/tree-house.svg'
 import { bingDiagrams } from './bingDiagrams'
 
-const previews = import.meta.env.DEV
-  ? import.meta.glob('/*-preview.local/manifest.json', {
-      eager: true,
-      import: 'default',
-    })
-  : {}
 const illustrations = {
   ...bingDiagrams,
   loop: {
@@ -42,16 +36,9 @@ function archival(item) {
 }
 const archive = { room: archival(room), walk: archival(walk) }
 export function prepareVisit(visit) {
-  const manifest = previews['/' + visit.previewFolder + '/manifest.json']
   const existing = new Set(
-    import.meta.env.DEV
-      ? schoolCaseMedia[visit.schoolId]?.map((photo) => photo.file)
-      : [],
+    schoolCaseMedia[visit.schoolId]?.map((photo) => photo.file),
   )
-  const review =
-    import.meta.env.DEV &&
-    (Array.isArray(manifest) ||
-      Object.values(visit.media).some((item) => existing.has(item.file)))
   const visitMedia = Object.fromEntries(
     Object.entries(visit.media).map(([id, item]) => {
       if (existing.has(item.file))
@@ -64,11 +51,12 @@ export function prepareVisit(visit) {
             type: 'school',
           },
         ]
-      if (review && item.file && manifest?.includes(id))
+      const photo = schoolPhoto(visit.variant, item.file)
+      if (photo)
         return [
           id,
           {
-            ...localPhoto(visit.previewFolder, item.file),
+            ...photo,
             caption: item.caption,
             source: item.original,
             type: 'school',
@@ -112,13 +100,14 @@ export function prepareVisit(visit) {
   const set = visitPhotoSets[visit.schoolId]
   const photoUrl = set && visit.sources[set.official].url
   const photos = {}
-  if (import.meta.env.DEV && set && Array.isArray(manifest)) {
+  if (set) {
     for (const [id, photo] of Object.entries(set.items)) {
       const key = 'photo-' + id
-      if (!manifest.includes(key)) continue
+      const optimized = schoolPhoto(visit.variant, photo.file)
+      if (!optimized) continue
       photos[id] = key
       visitMedia[key] = {
-        ...localPhoto(visit.previewFolder, photo.file),
+        ...optimized,
         source: visit.sources[photo.source].url,
         caption: photo.caption,
         type: 'school',
@@ -127,9 +116,12 @@ export function prepareVisit(visit) {
   }
   const available = (ids) => (ids || []).map((id) => photos[id]).filter(Boolean)
   const curated = available(set?.hero)
+  const hasSchoolPhotos = Object.values(visitMedia).some(
+    (item) => item.type === 'school',
+  )
   const gallery = curated.length
     ? curated
-    : unique(review ? visit.gallery : visit.publicGallery)
+    : unique(hasSchoolPhotos ? visit.gallery : visit.publicGallery)
   const photoIndex = curated.length
     ? unique([...gallery, ...Object.values(photos)])
     : unique([...gallery, ...Object.keys(visitMedia)])
@@ -157,7 +149,7 @@ export function prepareVisit(visit) {
     visitMedia,
     photoIndex,
     gallery,
-    review,
+    hasSchoolPhotos,
     groups,
     forRow,
     photoUrl,

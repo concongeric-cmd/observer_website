@@ -218,7 +218,7 @@ export function Questions({ open }) {
   )
 }
 export function Credits() {
-  const { visit, visitMedia, photoIndex, review } = useVisit()
+  const { visit, visitMedia, photoIndex, hasSchoolPhotos } = useVisit()
   const { pair } = useLanguage()
   return (
     <>
@@ -235,10 +235,10 @@ export function Credits() {
       </div>
       <h3>{pair('图片与署名', 'Images & credits')}</h3>
       <p className="note">
-        {review
+        {hasSchoolPhotos
           ? pair(
-              '本地设计预览使用园方官网照片及注明的示意图。园方照片公开使用前须取得授权。',
-              'This local preview uses school photographs for design review. Permission is required before publication.',
+              '园所照片的出处列于下方，示意图已单独标注。',
+              'School photographs are linked to their sources below. Illustrations are labeled separately.',
             )
           : pair(
               '编辑示意图未按比例绘制。档案照片按页面裁切。',
@@ -270,7 +270,7 @@ export function Credits() {
           )
         })}
       </div>
-      {!review && Object.values(visit.media).some((m) => m.original) && (
+      {!hasSchoolPhotos && Object.values(visit.media).some((m) => m.original) && (
         <>
           <h3>{pair('园方原图', 'Original school photographs')}</h3>
           <div className="sourceList">

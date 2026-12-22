@@ -37,17 +37,17 @@ Keep questions in this order across schools — admissions, size, staff, fees, c
 
 ## Image use / 图片使用
 
-Original drawings are educational illustrations. The Fuji archive photos by scarletgreen are attributed under CC BY 2.0. School website images are linked for verification. The new visits use them locally only when an ignored review folder is present. Never publish the local review folders. A clean checkout uses the public fallbacks. The original research pages have separate pre-existing media records.
+Original drawings are educational illustrations. The Fuji archive photos by scarletgreen are credited under CC BY 2.0. School photo sources and rights notes are recorded below. The production build includes the indexed WebPs. A review-only label records the original sourcing status. Confirm publication rights before sharing these assets publicly.
 
-示意图由项目制作，仅供解释。藤园历史照片署名 scarletgreen，许可为 CC BY 2.0。园方图片使用原图链接供核验，本地预览用图不进入新参访页的发布包。旧研究页的图片应另行核查。
+项目保留示意图及藤园历史照片的署名。正式构建包含索引中的 WebP 文件。标注为仅供核验的图片仍需在公开分享前确认授权。
 
-### Responsive review images / 本地响应式图片
+### Responsive school images / 园所响应式图片
 
 Keep each school's originals and manifest.json together in its ignored preview folder. After replacing an original, run `node scripts/prepare-visit-photos.mjs` (append a school variant such as `bing` to process one folder). This optional tool uses Sharp 0.35.6. If needed install it locally with `npm install --no-save --package-lock=false sharp@0.35.6`. Normal builds and previews do not require Sharp.
 
-The script writes WebP thumbnails and up to three display sizes to web/ with an index in responsive.json. No image is enlarged. Thumbnails use 176 px and the expanded viewer is capped at 1600 × 1920. The tour and research page choose files according to screen size. Review photos and derivatives stay out of public builds. Run `node scripts/check-school-visits.mjs` to check resolution and file sizes. Use the original photo link or the enlarged gallery file on the school website when sourcing new photographs.
+The script writes WebP thumbnails and up to three display sizes to web/ with an index in responsive.json. No image is enlarged. Thumbnails use 176 px and the expanded viewer is capped at 1600 × 1920. The tour and research page choose files according to screen size. After preparing the photos, run `node scripts/sync-school-photos.mjs` (or add a variant such as `bing`). Commit `src/data/schoolPhotos.json` and the indexed WebPs in `public/images/schools/` together. The *.local originals stay ignored. Remove obsolete public copies when retiring a photo. Run `npm run build` and `npm run check:pages` to verify the exported assets. Run `node scripts/check-school-visits.mjs` to check resolution and file sizes. Use the original photo link or the enlarged gallery file on the school website when sourcing new photographs.
 
-原图与 manifest.json 存放在同一个本地预览目录。更新原图后，运行上述脚本生成缩略图和自适应尺寸的 WebP 文件。原图及衍生图片均仅供本地核验，不进入发布包。
+原图与 manifest.json 存放在同一个本地预览目录。更新原图后，运行上述脚本生成缩略图和自适应尺寸的 WebP 文件。原图保留在本地。使用 `node scripts/sync-school-photos.mjs` 同步优化后的图片，同时提交图片及其索引。
 
 ## Media inventory / 图片清单
 
@@ -84,9 +84,9 @@ Fuji archive / 藤园档案照片 · scarletgreen, 2007 · [room](https://www.fl
 
 ## Four additional visits / 其余四所园
 
-The four visits below use the image sets in `src/data/visitPhotoSets.js` during local review. Each school has an ignored `*-preview.local` folder with a manifest of photo IDs. Campus groups, time entries and teaching scenes point to those IDs. The table below describes base images and fallback art. A complete photo list follows. The earlier research pages still use existing assets in `public/images/school-cases`. Check their permissions before publishing.
+The four visits below use the image sets in `src/data/visitPhotoSets.js` for tours and classroom examples. Each school has an ignored `*-preview.local` folder with a manifest of photo IDs. Campus groups, time entries and teaching scenes point to those IDs. The table below describes base images and fallback art. A complete photo list follows. Research profiles use the same collection, with fallbacks in `public/images/school-cases`. Check their permissions before publishing.
 
-以下四所园的预览照片按场地、时间和教学场景归类。原图放在本地预览目录，未获发布许可前正式参访页面使用示意图，并提供学校原页面链接。旧版研究页面的已有图片需另行核实授权。
+以下四所园的预览照片按场地、时间和教学场景归类。本地预览目录存放原图，参访和研究页面共用优化后的图片，公开发布前需核实授权。
 
 ### Ochanomizu University Kindergarten · 2026-12-14
 
@@ -131,7 +131,7 @@ The four visits below use the image sets in `src/data/visitPhotoSets.js` during 
 
 ## Local review photographs / 本地预览照片
 
-Each link leads to the source page or school briefing. Keep these files outside the public directory. Check rights for each original before publication.
+Each link leads to the source page or school briefing. Keep original files outside the public directory. Check rights for each original before publication.
 
 ### Wako Kindergarten
 

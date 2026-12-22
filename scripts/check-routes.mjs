@@ -461,6 +461,24 @@ try {
         (s) => s.country === country.slug && visits[s.id],
       )) {
         const path = base + '/centres/' + s.id
+        const photoRoot =
+          '/observer_website/images/schools/' + visits[s.id].variant + '/'
+        for (const page of [base, path, path + '?view=research']) {
+          const rendered = await render(page)
+          assert.ok(
+            rendered.includes(photoRoot),
+            page + ' school photos: ' + s.id,
+          )
+          assert.ok(
+            !rendered.includes('-preview.local/'),
+            page + ' must not require local photos',
+          )
+        }
+        if (['fuji', 'bing'].includes(visits[s.id].variant))
+          assert.ok(
+            (await render('/')).includes(photoRoot),
+            s.id + ' homepage photo',
+          )
         const policy = await render(
           base + '/sector?school=' + s.id + '#school-policy-example',
         )

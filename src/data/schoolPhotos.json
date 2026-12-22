@@ -1,0 +1,1639 @@
+{
+  "fuji": {
+    "7.jpg": {
+      "thumb": "a2d41eaa9be2-176.webp",
+      "variants": [
+        [
+          740,
+          555,
+          "a2d41eaa9be2-740.webp"
+        ]
+      ]
+    },
+    "top.jpg": {
+      "thumb": "f03fd7dde903-176.webp",
+      "variants": [
+        [
+          720,
+          613,
+          "f03fd7dde903-720.webp"
+        ],
+        [
+          1080,
+          920,
+          "f03fd7dde903-1080.webp"
+        ],
+        [
+          1600,
+          1363,
+          "f03fd7dde903-1600.webp"
+        ]
+      ]
+    },
+    "0481_fin.jpg": {
+      "thumb": "fabce43b19fb-176.webp",
+      "variants": [
+        [
+          720,
+          485,
+          "fabce43b19fb-720.webp"
+        ],
+        [
+          1080,
+          727,
+          "fabce43b19fb-1080.webp"
+        ],
+        [
+          1600,
+          1077,
+          "fabce43b19fb-1600.webp"
+        ]
+      ]
+    },
+    "0402_fin.jpg": {
+      "thumb": "56c91df1d7d8-176.webp",
+      "variants": [
+        [
+          720,
+          473,
+          "56c91df1d7d8-720.webp"
+        ],
+        [
+          1080,
+          710,
+          "56c91df1d7d8-1080.webp"
+        ],
+        [
+          1600,
+          1052,
+          "56c91df1d7d8-1600.webp"
+        ]
+      ]
+    },
+    "room.jpg": {
+      "thumb": "85bcc1347149-176.webp",
+      "variants": [
+        [
+          740,
+          555,
+          "85bcc1347149-740.webp"
+        ]
+      ]
+    },
+    "corridor.jpg": {
+      "thumb": "633a98d27ac1-176.webp",
+      "variants": [
+        [
+          740,
+          555,
+          "633a98d27ac1-740.webp"
+        ]
+      ]
+    },
+    "rooftop.jpg": {
+      "thumb": "52175f804281-176.webp",
+      "variants": [
+        [
+          740,
+          555,
+          "52175f804281-740.webp"
+        ]
+      ]
+    },
+    "tree-house.jpg": {
+      "thumb": "0888885eea4e-176.webp",
+      "variants": [
+        [
+          740,
+          555,
+          "0888885eea4e-740.webp"
+        ]
+      ]
+    },
+    "photo2.jpg": {
+      "thumb": "4e51cdcaf1c9-176.webp",
+      "variants": [
+        [
+          740,
+          555,
+          "4e51cdcaf1c9-740.webp"
+        ]
+      ]
+    },
+    "300200-copy-8.jpg": {
+      "thumb": "8ad5de8111f8-176.webp",
+      "variants": [
+        [
+          740,
+          442,
+          "8ad5de8111f8-740.webp"
+        ]
+      ]
+    },
+    "long-beach.jpg": {
+      "thumb": "a7347ef76112-176.webp",
+      "variants": [
+        [
+          740,
+          555,
+          "a7347ef76112-740.webp"
+        ]
+      ]
+    }
+  },
+  "bing": {
+    "yardview.jpg": {
+      "thumb": "1580a336bc9a-176.webp",
+      "variants": [
+        [
+          720,
+          480,
+          "1580a336bc9a-720.webp"
+        ],
+        [
+          900,
+          600,
+          "1580a336bc9a-900.webp"
+        ],
+        [
+          1200,
+          800,
+          "1580a336bc9a-1200.webp"
+        ]
+      ]
+    },
+    "arrival.jpg": {
+      "thumb": "2886563fe81e-176.webp",
+      "variants": [
+        [
+          720,
+          294,
+          "2886563fe81e-720.webp"
+        ],
+        [
+          1080,
+          441,
+          "2886563fe81e-1080.webp"
+        ],
+        [
+          1600,
+          654,
+          "2886563fe81e-1600.webp"
+        ]
+      ]
+    },
+    "room.jpg": {
+      "thumb": "3764c402faa4-176.webp",
+      "variants": [
+        [
+          720,
+          875,
+          "3764c402faa4-720.webp"
+        ],
+        [
+          1080,
+          1313,
+          "3764c402faa4-1080.webp"
+        ],
+        [
+          1579,
+          1920,
+          "3764c402faa4-1579.webp"
+        ]
+      ]
+    },
+    "sand-area.jpg": {
+      "thumb": "9be231865e49-176.webp",
+      "variants": [
+        [
+          750,
+          565,
+          "9be231865e49-750.webp"
+        ]
+      ]
+    },
+    "musicTime.jpg": {
+      "thumb": "1b17f32ade61-176.webp",
+      "variants": [
+        [
+          720,
+          919,
+          "1b17f32ade61-720.webp"
+        ],
+        [
+          1080,
+          1378,
+          "1b17f32ade61-1080.webp"
+        ],
+        [
+          1505,
+          1920,
+          "1b17f32ade61-1505.webp"
+        ]
+      ]
+    },
+    "stumps.jpg": {
+      "thumb": "21e0a8fcc643-176.webp",
+      "variants": [
+        [
+          720,
+          540,
+          "21e0a8fcc643-720.webp"
+        ],
+        [
+          1080,
+          810,
+          "21e0a8fcc643-1080.webp"
+        ],
+        [
+          1600,
+          1200,
+          "21e0a8fcc643-1600.webp"
+        ]
+      ]
+    }
+  },
+  "ochanomizu": {
+    "oguide-06.jpg": {
+      "thumb": "c1e037cd3047-176.webp",
+      "variants": [
+        [
+          720,
+          386,
+          "c1e037cd3047-720.webp"
+        ],
+        [
+          1080,
+          579,
+          "c1e037cd3047-1080.webp"
+        ],
+        [
+          1464,
+          785,
+          "c1e037cd3047-1464.webp"
+        ]
+      ]
+    },
+    "oguide-07.jpg": {
+      "thumb": "c5ec65c3f88e-176.webp",
+      "variants": [
+        [
+          720,
+          1080,
+          "c5ec65c3f88e-720.webp"
+        ],
+        [
+          910,
+          1365,
+          "c5ec65c3f88e-910.webp"
+        ]
+      ]
+    },
+    "oguide-12.jpg": {
+      "thumb": "4cabf380388d-176.webp",
+      "variants": [
+        [
+          720,
+          488,
+          "4cabf380388d-720.webp"
+        ],
+        [
+          940,
+          637,
+          "4cabf380388d-940.webp"
+        ]
+      ]
+    },
+    "oguide-04.jpg": {
+      "thumb": "2e5771082251-176.webp",
+      "variants": [
+        [
+          720,
+          480,
+          "2e5771082251-720.webp"
+        ],
+        [
+          973,
+          648,
+          "2e5771082251-973.webp"
+        ]
+      ]
+    },
+    "oguide-13.jpg": {
+      "thumb": "b176a9ebbe6a-176.webp",
+      "variants": [
+        [
+          720,
+          513,
+          "b176a9ebbe6a-720.webp"
+        ],
+        [
+          1080,
+          770,
+          "b176a9ebbe6a-1080.webp"
+        ],
+        [
+          1521,
+          1084,
+          "b176a9ebbe6a-1521.webp"
+        ]
+      ]
+    },
+    "oguide-14.jpg": {
+      "thumb": "1e0b9a09bb96-176.webp",
+      "variants": [
+        [
+          720,
+          405,
+          "1e0b9a09bb96-720.webp"
+        ],
+        [
+          900,
+          506,
+          "1e0b9a09bb96-900.webp"
+        ],
+        [
+          1175,
+          661,
+          "1e0b9a09bb96-1175.webp"
+        ]
+      ]
+    },
+    "oguide-15.jpg": {
+      "thumb": "778d3715ce10-176.webp",
+      "variants": [
+        [
+          720,
+          540,
+          "778d3715ce10-720.webp"
+        ],
+        [
+          900,
+          675,
+          "778d3715ce10-900.webp"
+        ],
+        [
+          1061,
+          796,
+          "778d3715ce10-1061.webp"
+        ]
+      ]
+    },
+    "oguide-16.jpg": {
+      "thumb": "93effc2fae92-176.webp",
+      "variants": [
+        [
+          720,
+          405,
+          "93effc2fae92-720.webp"
+        ],
+        [
+          1080,
+          607,
+          "93effc2fae92-1080.webp"
+        ],
+        [
+          1341,
+          754,
+          "93effc2fae92-1341.webp"
+        ]
+      ]
+    },
+    "oguide-17.jpg": {
+      "thumb": "68ee48bbd119-176.webp",
+      "variants": [
+        [
+          720,
+          475,
+          "68ee48bbd119-720.webp"
+        ],
+        [
+          1005,
+          663,
+          "68ee48bbd119-1005.webp"
+        ]
+      ]
+    },
+    "oguide-19.jpg": {
+      "thumb": "632222ce99eb-176.webp",
+      "variants": [
+        [
+          720,
+          836,
+          "632222ce99eb-720.webp"
+        ],
+        [
+          837,
+          972,
+          "632222ce99eb-837.webp"
+        ]
+      ]
+    },
+    "oguide-05.jpg": {
+      "thumb": "72f5332f977e-176.webp",
+      "variants": [
+        [
+          720,
+          480,
+          "72f5332f977e-720.webp"
+        ],
+        [
+          973,
+          648,
+          "72f5332f977e-973.webp"
+        ]
+      ]
+    }
+  },
+  "wako": {
+    "wcampus-02.png": {
+      "thumb": "412d427dde1d-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "412d427dde1d-720.webp"
+        ]
+      ]
+    },
+    "wscampus-03.jpg": {
+      "thumb": "6b94a70754a8-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "6b94a70754a8-720.webp"
+        ],
+        [
+          1080,
+          674,
+          "6b94a70754a8-1080.webp"
+        ],
+        [
+          1600,
+          999,
+          "6b94a70754a8-1600.webp"
+        ]
+      ]
+    },
+    "wcampus-04.png": {
+      "thumb": "7a22ab74d399-176.webp",
+      "variants": [
+        [
+          724,
+          450,
+          "7a22ab74d399-724.webp"
+        ]
+      ]
+    },
+    "wcampus-05.png": {
+      "thumb": "7d81e32d7587-176.webp",
+      "variants": [
+        [
+          728,
+          450,
+          "7d81e32d7587-728.webp"
+        ]
+      ]
+    },
+    "wcampus-06.jpg": {
+      "thumb": "15ecb16888f6-176.webp",
+      "variants": [
+        [
+          720,
+          445,
+          "15ecb16888f6-720.webp"
+        ],
+        [
+          1080,
+          667,
+          "15ecb16888f6-1080.webp"
+        ],
+        [
+          1280,
+          791,
+          "15ecb16888f6-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-07.jpg": {
+      "thumb": "a8583899cc00-176.webp",
+      "variants": [
+        [
+          720,
+          442,
+          "a8583899cc00-720.webp"
+        ],
+        [
+          1080,
+          663,
+          "a8583899cc00-1080.webp"
+        ],
+        [
+          1280,
+          786,
+          "a8583899cc00-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-08.png": {
+      "thumb": "664956ca7269-176.webp",
+      "variants": [
+        [
+          728,
+          450,
+          "664956ca7269-728.webp"
+        ]
+      ]
+    },
+    "wcampus-09.jpg": {
+      "thumb": "e3402d1ad986-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "e3402d1ad986-720.webp"
+        ],
+        [
+          1080,
+          675,
+          "e3402d1ad986-1080.webp"
+        ],
+        [
+          1280,
+          800,
+          "e3402d1ad986-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-10.jpg": {
+      "thumb": "d160970aa622-176.webp",
+      "variants": [
+        [
+          720,
+          446,
+          "d160970aa622-720.webp"
+        ],
+        [
+          1080,
+          669,
+          "d160970aa622-1080.webp"
+        ],
+        [
+          1280,
+          793,
+          "d160970aa622-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-11.jpg": {
+      "thumb": "ec1414b39326-176.webp",
+      "variants": [
+        [
+          720,
+          460,
+          "ec1414b39326-720.webp"
+        ],
+        [
+          1080,
+          689,
+          "ec1414b39326-1080.webp"
+        ],
+        [
+          1280,
+          817,
+          "ec1414b39326-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-12.png": {
+      "thumb": "30a98b3aa107-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "30a98b3aa107-720.webp"
+        ]
+      ]
+    },
+    "wcampus-13.jpg": {
+      "thumb": "76c76bcdd9ac-176.webp",
+      "variants": [
+        [
+          720,
+          453,
+          "76c76bcdd9ac-720.webp"
+        ],
+        [
+          1080,
+          680,
+          "76c76bcdd9ac-1080.webp"
+        ],
+        [
+          1280,
+          806,
+          "76c76bcdd9ac-1280.webp"
+        ]
+      ]
+    },
+    "wscampus-14.jpg": {
+      "thumb": "0ae5a8a26dc4-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "0ae5a8a26dc4-720.webp"
+        ],
+        [
+          1080,
+          675,
+          "0ae5a8a26dc4-1080.webp"
+        ],
+        [
+          1600,
+          1000,
+          "0ae5a8a26dc4-1600.webp"
+        ]
+      ]
+    },
+    "wcampus-15.jpg": {
+      "thumb": "bfa7cd9456da-176.webp",
+      "variants": [
+        [
+          720,
+          454,
+          "bfa7cd9456da-720.webp"
+        ],
+        [
+          1080,
+          681,
+          "bfa7cd9456da-1080.webp"
+        ],
+        [
+          1280,
+          807,
+          "bfa7cd9456da-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-16.jpg": {
+      "thumb": "06813ba116d2-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "06813ba116d2-720.webp"
+        ],
+        [
+          1080,
+          675,
+          "06813ba116d2-1080.webp"
+        ],
+        [
+          1280,
+          800,
+          "06813ba116d2-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-17.jpg": {
+      "thumb": "c18b67f64159-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "c18b67f64159-720.webp"
+        ],
+        [
+          1080,
+          675,
+          "c18b67f64159-1080.webp"
+        ],
+        [
+          1280,
+          800,
+          "c18b67f64159-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-18.jpg": {
+      "thumb": "f719c8e7da85-176.webp",
+      "variants": [
+        [
+          720,
+          453,
+          "f719c8e7da85-720.webp"
+        ],
+        [
+          1080,
+          680,
+          "f719c8e7da85-1080.webp"
+        ],
+        [
+          1280,
+          806,
+          "f719c8e7da85-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-19.jpg": {
+      "thumb": "ab0e5a5af731-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "ab0e5a5af731-720.webp"
+        ],
+        [
+          1080,
+          675,
+          "ab0e5a5af731-1080.webp"
+        ],
+        [
+          1280,
+          800,
+          "ab0e5a5af731-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-20.jpg": {
+      "thumb": "3b2ddf23dd05-176.webp",
+      "variants": [
+        [
+          720,
+          453,
+          "3b2ddf23dd05-720.webp"
+        ],
+        [
+          1080,
+          680,
+          "3b2ddf23dd05-1080.webp"
+        ],
+        [
+          1280,
+          806,
+          "3b2ddf23dd05-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-21.jpg": {
+      "thumb": "4cb5047aea1c-176.webp",
+      "variants": [
+        [
+          720,
+          450,
+          "4cb5047aea1c-720.webp"
+        ],
+        [
+          1080,
+          675,
+          "4cb5047aea1c-1080.webp"
+        ],
+        [
+          1280,
+          800,
+          "4cb5047aea1c-1280.webp"
+        ]
+      ]
+    },
+    "wcampus-22.jpg": {
+      "thumb": "62fd3f7e90a0-176.webp",
+      "variants": [
+        [
+          720,
+          453,
+          "62fd3f7e90a0-720.webp"
+        ],
+        [
+          1080,
+          680,
+          "62fd3f7e90a0-1080.webp"
+        ],
+        [
+          1280,
+          806,
+          "62fd3f7e90a0-1280.webp"
+        ]
+      ]
+    },
+    "wlife-02.jpg": {
+      "thumb": "4c8ce03d6529-176.webp",
+      "variants": [
+        [
+          720,
+          592,
+          "4c8ce03d6529-720.webp"
+        ],
+        [
+          1080,
+          888,
+          "4c8ce03d6529-1080.webp"
+        ],
+        [
+          1280,
+          1053,
+          "4c8ce03d6529-1280.webp"
+        ]
+      ]
+    },
+    "wlife-03.jpg": {
+      "thumb": "67c9e785c052-176.webp",
+      "variants": [
+        [
+          720,
+          592,
+          "67c9e785c052-720.webp"
+        ],
+        [
+          1080,
+          888,
+          "67c9e785c052-1080.webp"
+        ],
+        [
+          1280,
+          1053,
+          "67c9e785c052-1280.webp"
+        ]
+      ]
+    },
+    "wslife-04.jpg": {
+      "thumb": "ad2938e74609-176.webp",
+      "variants": [
+        [
+          720,
+          592,
+          "ad2938e74609-720.webp"
+        ],
+        [
+          1080,
+          888,
+          "ad2938e74609-1080.webp"
+        ],
+        [
+          1600,
+          1316,
+          "ad2938e74609-1600.webp"
+        ]
+      ]
+    },
+    "wlife-05.jpg": {
+      "thumb": "1cce7999b365-176.webp",
+      "variants": [
+        [
+          720,
+          592,
+          "1cce7999b365-720.webp"
+        ],
+        [
+          1080,
+          888,
+          "1cce7999b365-1080.webp"
+        ],
+        [
+          1280,
+          1053,
+          "1cce7999b365-1280.webp"
+        ]
+      ]
+    },
+    "wlife-06.jpg": {
+      "thumb": "af086f00c96f-176.webp",
+      "variants": [
+        [
+          720,
+          592,
+          "af086f00c96f-720.webp"
+        ],
+        [
+          1080,
+          888,
+          "af086f00c96f-1080.webp"
+        ],
+        [
+          1280,
+          1053,
+          "af086f00c96f-1280.webp"
+        ]
+      ]
+    },
+    "wlife-08.jpg": {
+      "thumb": "5cd9382e2477-176.webp",
+      "variants": [
+        [
+          720,
+          592,
+          "5cd9382e2477-720.webp"
+        ],
+        [
+          1080,
+          888,
+          "5cd9382e2477-1080.webp"
+        ],
+        [
+          1280,
+          1053,
+          "5cd9382e2477-1280.webp"
+        ]
+      ]
+    }
+  },
+  "boulder": {
+    "bjcampus-12.jpg": {
+      "thumb": "dfdf05c3f445-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "dfdf05c3f445-720.webp"
+        ],
+        [
+          900,
+          596,
+          "dfdf05c3f445-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "dfdf05c3f445-1100.webp"
+        ]
+      ]
+    },
+    "bjtech-00.jpg": {
+      "thumb": "ee8e2098deda-176.webp",
+      "variants": [
+        [
+          720,
+          540,
+          "ee8e2098deda-720.webp"
+        ],
+        [
+          900,
+          675,
+          "ee8e2098deda-900.webp"
+        ],
+        [
+          1066,
+          800,
+          "ee8e2098deda-1066.webp"
+        ]
+      ]
+    },
+    "bjcampus-16.jpg": {
+      "thumb": "a12be5ce056d-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "a12be5ce056d-720.webp"
+        ],
+        [
+          900,
+          596,
+          "a12be5ce056d-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "a12be5ce056d-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-14.jpg": {
+      "thumb": "d3810ccef870-176.webp",
+      "variants": [
+        [
+          720,
+          540,
+          "d3810ccef870-720.webp"
+        ],
+        [
+          900,
+          675,
+          "d3810ccef870-900.webp"
+        ],
+        [
+          1066,
+          800,
+          "d3810ccef870-1066.webp"
+        ]
+      ]
+    },
+    "bjcampus-15.jpg": {
+      "thumb": "e418b971b239-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "e418b971b239-720.webp"
+        ],
+        [
+          900,
+          596,
+          "e418b971b239-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "e418b971b239-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-18.jpg": {
+      "thumb": "20b6712f924b-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "20b6712f924b-720.webp"
+        ],
+        [
+          900,
+          596,
+          "20b6712f924b-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "20b6712f924b-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-19.jpg": {
+      "thumb": "a1bb15a38875-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "a1bb15a38875-720.webp"
+        ],
+        [
+          900,
+          596,
+          "a1bb15a38875-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "a1bb15a38875-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-20.jpg": {
+      "thumb": "2abfa87f8ab6-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "2abfa87f8ab6-720.webp"
+        ],
+        [
+          900,
+          596,
+          "2abfa87f8ab6-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "2abfa87f8ab6-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-07.jpg": {
+      "thumb": "cb1ce604b7e9-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "cb1ce604b7e9-720.webp"
+        ],
+        [
+          900,
+          596,
+          "cb1ce604b7e9-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "cb1ce604b7e9-1100.webp"
+        ]
+      ]
+    },
+    "bjtour-22.jpg": {
+      "thumb": "fd0559f681f6-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "fd0559f681f6-720.webp"
+        ],
+        [
+          900,
+          596,
+          "fd0559f681f6-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "fd0559f681f6-1100.webp"
+        ]
+      ]
+    },
+    "bjtour-23.jpg": {
+      "thumb": "6cf98f6f63bb-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "6cf98f6f63bb-720.webp"
+        ],
+        [
+          900,
+          596,
+          "6cf98f6f63bb-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "6cf98f6f63bb-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-00.jpg": {
+      "thumb": "b99804f68059-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "b99804f68059-720.webp"
+        ],
+        [
+          900,
+          596,
+          "b99804f68059-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "b99804f68059-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-01.jpg": {
+      "thumb": "88c38360c7cd-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "88c38360c7cd-720.webp"
+        ],
+        [
+          900,
+          596,
+          "88c38360c7cd-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "88c38360c7cd-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-02.jpg": {
+      "thumb": "9906093904bb-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "9906093904bb-720.webp"
+        ],
+        [
+          900,
+          596,
+          "9906093904bb-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "9906093904bb-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-04.jpg": {
+      "thumb": "00f2aa3a0595-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "00f2aa3a0595-720.webp"
+        ],
+        [
+          900,
+          596,
+          "00f2aa3a0595-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "00f2aa3a0595-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-05.jpg": {
+      "thumb": "9b2d8e5b2726-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "9b2d8e5b2726-720.webp"
+        ],
+        [
+          900,
+          596,
+          "9b2d8e5b2726-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "9b2d8e5b2726-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-11.jpg": {
+      "thumb": "0a2584a66ae5-176.webp",
+      "variants": [
+        [
+          720,
+          540,
+          "0a2584a66ae5-720.webp"
+        ],
+        [
+          900,
+          675,
+          "0a2584a66ae5-900.webp"
+        ],
+        [
+          1066,
+          800,
+          "0a2584a66ae5-1066.webp"
+        ]
+      ]
+    },
+    "bjcampus-08.jpg": {
+      "thumb": "4e25ef378d11-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "4e25ef378d11-720.webp"
+        ],
+        [
+          900,
+          596,
+          "4e25ef378d11-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "4e25ef378d11-1100.webp"
+        ]
+      ]
+    },
+    "bjcampus-06.jpg": {
+      "thumb": "06b87b33e961-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "06b87b33e961-720.webp"
+        ],
+        [
+          900,
+          596,
+          "06b87b33e961-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "06b87b33e961-1100.webp"
+        ]
+      ]
+    },
+    "bjtech-17.jpg": {
+      "thumb": "5c9d8d537a0b-176.webp",
+      "variants": [
+        [
+          720,
+          539,
+          "5c9d8d537a0b-720.webp"
+        ],
+        [
+          900,
+          674,
+          "5c9d8d537a0b-900.webp"
+        ],
+        [
+          1065,
+          797,
+          "5c9d8d537a0b-1065.webp"
+        ]
+      ]
+    },
+    "bjtech-22.jpg": {
+      "thumb": "437bd1473e30-176.webp",
+      "variants": [
+        [
+          720,
+          477,
+          "437bd1473e30-720.webp"
+        ],
+        [
+          900,
+          596,
+          "437bd1473e30-900.webp"
+        ],
+        [
+          1100,
+          728,
+          "437bd1473e30-1100.webp"
+        ]
+      ]
+    },
+    "bjtech-20.jpg": {
+      "thumb": "28347c9ac4ce-176.webp",
+      "variants": [
+        [
+          720,
+          480,
+          "28347c9ac4ce-720.webp"
+        ],
+        [
+          900,
+          600,
+          "28347c9ac4ce-900.webp"
+        ],
+        [
+          1100,
+          733,
+          "28347c9ac4ce-1100.webp"
+        ]
+      ]
+    },
+    "bjtech-26.jpg": {
+      "thumb": "7e84a07638d6-176.webp",
+      "variants": [
+        [
+          720,
+          480,
+          "7e84a07638d6-720.webp"
+        ],
+        [
+          900,
+          600,
+          "7e84a07638d6-900.webp"
+        ],
+        [
+          1100,
+          733,
+          "7e84a07638d6-1100.webp"
+        ]
+      ]
+    }
+  },
+  "greenspring": {
+    "gsroom-06.jpg": {
+      "thumb": "45d48233aece-176.webp",
+      "variants": [
+        [
+          720,
+          480,
+          "45d48233aece-720.webp"
+        ],
+        [
+          1080,
+          720,
+          "45d48233aece-1080.webp"
+        ],
+        [
+          1600,
+          1067,
+          "45d48233aece-1600.webp"
+        ]
+      ]
+    },
+    "gentry-02.jpg": {
+      "thumb": "619b86a8e900-176.webp",
+      "variants": [
+        [
+          800,
+          493,
+          "619b86a8e900-800.webp"
+        ]
+      ]
+    },
+    "gentry-03.jpg": {
+      "thumb": "2a560ec3588d-176.webp",
+      "variants": [
+        [
+          720,
+          506,
+          "2a560ec3588d-720.webp"
+        ],
+        [
+          996,
+          700,
+          "2a560ec3588d-996.webp"
+        ]
+      ]
+    },
+    "gentry-04.jpg": {
+      "thumb": "becaf58022ed-176.webp",
+      "variants": [
+        [
+          720,
+          503,
+          "becaf58022ed-720.webp"
+        ],
+        [
+          1002,
+          700,
+          "becaf58022ed-1002.webp"
+        ]
+      ]
+    },
+    "gentry-05.jpg": {
+      "thumb": "771a895a5e04-176.webp",
+      "variants": [
+        [
+          720,
+          480,
+          "771a895a5e04-720.webp"
+        ],
+        [
+          1080,
+          720,
+          "771a895a5e04-1080.webp"
+        ],
+        [
+          1600,
+          1066,
+          "771a895a5e04-1600.webp"
+        ]
+      ]
+    },
+    "gentry-01.jpg": {
+      "thumb": "62771cd6b1c8-176.webp",
+      "variants": [
+        [
+          720,
+          480,
+          "62771cd6b1c8-720.webp"
+        ],
+        [
+          1080,
+          720,
+          "62771cd6b1c8-1080.webp"
+        ],
+        [
+          1600,
+          1067,
+          "62771cd6b1c8-1600.webp"
+        ]
+      ]
+    },
+    "gsprogram-04.jpg": {
+      "thumb": "c970bb0aaff5-176.webp",
+      "variants": [
+        [
+          720,
+          1034,
+          "c970bb0aaff5-720.webp"
+        ],
+        [
+          996,
+          1430,
+          "c970bb0aaff5-996.webp"
+        ]
+      ]
+    },
+    "gsprogram-03.jpg": {
+      "thumb": "0b9c2afdb79a-176.webp",
+      "variants": [
+        [
+          720,
+          960,
+          "0b9c2afdb79a-720.webp"
+        ],
+        [
+          1080,
+          1440,
+          "0b9c2afdb79a-1080.webp"
+        ],
+        [
+          1440,
+          1920,
+          "0b9c2afdb79a-1440.webp"
+        ]
+      ]
+    },
+    "gsprogram-05.jpg": {
+      "thumb": "a3b1ebcefea0-176.webp",
+      "variants": [
+        [
+          720,
+          540,
+          "a3b1ebcefea0-720.webp"
+        ],
+        [
+          1080,
+          810,
+          "a3b1ebcefea0-1080.webp"
+        ],
+        [
+          1600,
+          1200,
+          "a3b1ebcefea0-1600.webp"
+        ]
+      ]
+    },
+    "gsprogram-06.jpg": {
+      "thumb": "5868db1bf2fd-176.webp",
+      "variants": [
+        [
+          720,
+          540,
+          "5868db1bf2fd-720.webp"
+        ],
+        [
+          1080,
+          810,
+          "5868db1bf2fd-1080.webp"
+        ],
+        [
+          1600,
+          1200,
+          "5868db1bf2fd-1600.webp"
+        ]
+      ]
+    },
+    "gsprogram-16.jpg": {
+      "thumb": "91f58237abe3-176.webp",
+      "variants": [
+        [
+          720,
+          405,
+          "91f58237abe3-720.webp"
+        ],
+        [
+          1080,
+          608,
+          "91f58237abe3-1080.webp"
+        ],
+        [
+          1600,
+          900,
+          "91f58237abe3-1600.webp"
+        ]
+      ]
+    },
+    "gsmath-04.jpg": {
+      "thumb": "a87e5dd20e57-176.webp",
+      "variants": [
+        [
+          720,
+          393,
+          "a87e5dd20e57-720.webp"
+        ],
+        [
+          1080,
+          589,
+          "a87e5dd20e57-1080.webp"
+        ],
+        [
+          1600,
+          873,
+          "a87e5dd20e57-1600.webp"
+        ]
+      ]
+    },
+    "gsmath-05.jpg": {
+      "thumb": "5120dd852068-176.webp",
+      "variants": [
+        [
+          720,
+          350,
+          "5120dd852068-720.webp"
+        ],
+        [
+          1080,
+          525,
+          "5120dd852068-1080.webp"
+        ],
+        [
+          1600,
+          778,
+          "5120dd852068-1600.webp"
+        ]
+      ]
+    }
+  }
+}
