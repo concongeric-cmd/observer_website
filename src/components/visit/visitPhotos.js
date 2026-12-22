@@ -1,15 +1,9 @@
-// These files are only present on machines with a local review collection.
-const sizes = import.meta.env.DEV
-  ? import.meta.glob('/*-preview.local/responsive.json', {
-      eager: true,
-      import: 'default',
-    })
-  : {}
+import schoolPhotos from '../../data/schoolPhotos.json'
 
-export function localPhoto(folder, file) {
-  const base = import.meta.env.BASE_URL + folder + '/'
-  const entry = sizes['/' + folder + '/responsive.json']?.[file]
-  if (!entry) return { url: base + file }
+export function schoolPhoto(variant, file) {
+  const entry = schoolPhotos[variant]?.[file]
+  if (!entry) return null
+  const base = import.meta.env.BASE_URL + 'images/schools/' + variant + '/'
   const [width, height, full] = entry.variants.at(-1)
   return {
     url: base + full,

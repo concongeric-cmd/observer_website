@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router'
-import { localPhoto, pagePhoto } from '../components/visit/visitPhotos'
+import { visits } from '../data/schoolVisits'
+import { schoolPhoto, pagePhoto } from '../components/visit/visitPhotos'
 import { visitPhotoSets } from '../data/visitPhotoSets'
 import { schools } from '../data/schools'
 import { caseSections, schoolCaseMedia } from '../data/schoolCaseLayout'
@@ -15,14 +16,10 @@ import MissingData from '../components/common/MissingData'
 
 const SchoolVisit = lazy(() => import('../components/visit/SchoolVisit'))
 
-// Reuse the tour photographs and captions when reviewing the long-form profile.
-const localVisits = import.meta.env.DEV
-  ? import.meta.glob('../data/schoolVisits.js', { eager: true, import: 'visits' })['../data/schoolVisits.js']
-  : null
-const previewFiles = import.meta.env.DEV ? import.meta.glob('/*-preview.local/*.{jpg,png}') : {}
+// Research profiles and visits use the same optimized collection.
 function researchPhotos(school) {
   const defaults = schoolCaseMedia[school.id] || []
-  const visit = localVisits?.[school.id]
+  const visit = visits[school.id]
   if (!visit) return defaults
   const selection = {
     fuji: ['0481_fin', '0402_fin'],
@@ -33,12 +30,14 @@ function researchPhotos(school) {
     wako: ['exterior', 'hall'],
   }[visit.variant]
   const items = visitPhotoSets[school.id]?.items || visit.media
-  const folder = visit.previewFolder
-  if (!selection?.every(id => previewFiles['/' + folder + '/' + items[id]?.file])) return defaults
-  return selection.map(id => {
-    const {file, caption, source, original} = items[id]
+  const photos = selection?.map((id) => schoolPhoto(visit.variant, items[id]?.file))
+  if (!photos?.every(Boolean)) return defaults
+  return selection.map((id, index) => {
+    const { file, caption, source, original } = items[id]
     return {
-      ...localPhoto(folder, file), file, caption,
+      ...photos[index],
+      file,
+      caption,
       credit: school.name[1],
       source: original || visit.sources[source].url,
     }
